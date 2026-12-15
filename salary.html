@@ -16,15 +16,82 @@
 <meta property="og:description" content="연봉·월급에서 4대보험과 소득세를 뺀 실제 입금액을 2026년 요율로 계산합니다.">
 <meta property="og:url" content="https://cjm3570-dot.github.io/salary.html">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/style.css?v=20261215c">
+<link rel="stylesheet" href="assets/style.css?v=20261215d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
-    { "@type": "ListItem", "position": 2, "name": "월급 실수령액 계산기", "item": "https://cjm3570-dot.github.io/salary.html" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "똑똑한 생활계산기",
+          "item": "https://cjm3570-dot.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "월급 실수령액 계산기",
+          "item": "https://cjm3570-dot.github.io/salary.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연봉에 식대가 포함되어 있으면 어떻게 입력하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "식대를 포함한 계약 연봉을 그대로 넣고 '월 20만원 포함'을 체크하세요. 계산기가 월 20만원(연 240만원)을 과세 대상에서 빼고 4대보험료도 그만큼 낮춰 계산합니다. 이미 식대를 뺀 과세 급여만 알고 있다면 체크를 해제하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비과세 식대 20만원을 넘으면 얼마나 더 빠지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "식대 비과세 한도는 월 20만원입니다. 20만원을 넘는 식대는 과세 급여에 합쳐져 소득세와 4대보험료가 함께 붙습니다. 근로자 부담 4대보험료율은 국민연금 4.5%, 건강보험 3.595%, 장기요양 0.4724%(건강보험료의 13.14%), 고용보험 0.9%로 합계 9.4674%입니다. 그래서 식대가 월 30만원이면 초과한 10만원에 매달 약 9,470원의 보험료가 더 빠지고, 연 120만원만큼 과세소득이 늘어 소득세도 붙습니다. 식대는 20만원 이하로 두고 나머지를 다른 비과세 항목(자가운전 보조금 월 20만원, 출산·보육수당 월 20만원)으로 받으면 같은 연봉이라도 실수령액이 늘어납니다. 비과세 항목은 4대보험료 부과 대상에서도 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부양가족 수는 누구를 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본인을 뺀 나머지 기본공제 대상자입니다. 연간 소득 100만원 이하인 배우자, 20세 이하 자녀, 60세 이상 부모, 장애인 등이 해당합니다. 계산기에는 1명당 150만원으로 단순 반영했고, 자녀 수에 따른 추가 공제나 경로우대 공제는 넣지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 매달 떼는 세금과 연말정산 결과가 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "회사는 국세청 간이세액표로 매달 세금을 미리 뗍니다. 이때는 연간 카드 사용액, 의료비, 연금저축 납입액을 모르기 때문에 실제 세금보다 많이 뗄 수 있습니다. 그 차액을 이듬해 2월 연말정산에서 돌려받는 것이 '환급'입니다. 연말정산 계산기에서 환급액을 미리 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4대보험료에 상한액이나 하한액이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금에만 기준소득월액 상·하한이 있습니다. 2025년 7월~2026년 6월 기준 상한 637만원, 하한 40만원이라, 월 과세 급여가 637만원을 넘어도 연금보험료는 637만원의 4.5%인 286,650원에서 더 늘지 않습니다. 반대로 월 급여가 40만원보다 적으면(아르바이트 등) 40만원의 4.5%인 18,000원이 최소 부담액입니다. 건강보험료(3.595%)와 장기요양보험료(건강보험료의 13.14%), 고용보험료(0.9%)에는 상한이 없어 보수가 늘면 그대로 늘어납니다. 이 계산기는 국민연금 상·하한을 반영합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "성과급·상여금을 받는 달은 왜 실수령액이 적나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "성과급·상여금을 받는 달에는 4대보험료와 소득세가 그 달에 몰려 실수령액이 크게 줄어듭니다. 회사는 상여금을 준 달의 과세 급여로 간이세액표를 적용해 세금을 더 떼고, 4대보험료도 그 달 보수에 붙습니다(국민연금은 상한 637만원까지만). 다만 연말정산에서 1년 총급여로 세금을 다시 계산하므로 연간 합계는 연봉에 상여금을 더한 금액을 12개월로 나눈 값과 비슷해집니다. 이 계산기는 연간 총액의 월평균을 보여 주기 때문에, 상여금이 몰린 달의 실제 입금액은 여기 나온 금액보다 적을 수 있습니다."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
@@ -201,12 +268,24 @@
         <div class="a"><p>식대를 포함한 계약 연봉을 그대로 넣고 '월 20만원 포함'을 체크하세요. 계산기가 월 20만원(연 240만원)을 과세 대상에서 빼고 4대보험료도 그만큼 낮춰 계산합니다. 이미 식대를 뺀 과세 급여만 알고 있다면 체크를 해제하세요.</p></div>
       </details>
       <details>
+        <summary>비과세 식대 20만원을 넘으면 얼마나 더 빠지나요?</summary>
+        <div class="a"><p>식대 비과세 한도는 월 20만원입니다. 20만원을 넘는 식대는 과세 급여에 합쳐져 소득세와 4대보험료가 함께 붙습니다. 근로자 부담 4대보험료율은 국민연금 4.5%, 건강보험 3.595%, 장기요양 0.4724%(건강보험료의 13.14%), 고용보험 0.9%로 합계 9.4674%입니다. 그래서 식대가 월 30만원이면 초과한 10만원에 매달 약 9,470원의 보험료가 더 빠지고, 연 120만원만큼 과세소득이 늘어 소득세도 붙습니다.</p><p>식대는 20만원 이하로 두고 나머지를 다른 비과세 항목(자가운전 보조금 월 20만원, 출산·보육수당 월 20만원)으로 받으면 같은 연봉이라도 실수령액이 늘어납니다. 비과세 항목은 4대보험료 부과 대상에서도 빠집니다.</p></div>
+      </details>
+      <details>
         <summary>부양가족 수는 누구를 세나요?</summary>
         <div class="a"><p>본인을 뺀 나머지 기본공제 대상자입니다. 연간 소득 100만원 이하인 배우자, 20세 이하 자녀, 60세 이상 부모, 장애인 등이 해당합니다. 계산기에는 1명당 150만원으로 단순 반영했고, 자녀 수에 따른 추가 공제나 경로우대 공제는 넣지 않았습니다.</p></div>
       </details>
       <details>
         <summary>왜 매달 떼는 세금과 연말정산 결과가 다른가요?</summary>
         <div class="a"><p>회사는 국세청 간이세액표로 매달 세금을 미리 뗍니다. 이때는 연간 카드 사용액, 의료비, 연금저축 납입액을 모르기 때문에 실제 세금보다 많이 뗄 수 있습니다. 그 차액을 이듬해 2월 연말정산에서 돌려받는 것이 '환급'입니다. <a href="year-end-tax.html">연말정산 계산기</a>에서 환급액을 미리 볼 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>4대보험료에 상한액이나 하한액이 있나요?</summary>
+        <div class="a"><p>국민연금에만 기준소득월액 상·하한이 있습니다. 2025년 7월~2026년 6월 기준 상한 637만원, 하한 40만원이라, 월 과세 급여가 637만원을 넘어도 연금보험료는 637만원의 4.5%인 286,650원에서 더 늘지 않습니다. 반대로 월 급여가 40만원보다 적으면(아르바이트 등) 40만원의 4.5%인 18,000원이 최소 부담액입니다.</p><p>건강보험료(3.595%)와 장기요양보험료(건강보험료의 13.14%), 고용보험료(0.9%)에는 상한이 없어 보수가 늘면 그대로 늘어납니다. 이 계산기는 국민연금 상·하한을 반영합니다.</p></div>
+      </details>
+      <details>
+        <summary>성과급·상여금을 받는 달은 왜 실수령액이 적나요?</summary>
+        <div class="a"><p>성과급·상여금을 받는 달에는 4대보험료와 소득세가 그 달에 몰려 실수령액이 크게 줄어듭니다. 회사는 상여금을 준 달의 과세 급여로 간이세액표를 적용해 세금을 더 떼고, 4대보험료도 그 달 보수에 붙습니다(국민연금은 상한 637만원까지만).</p><p>다만 연말정산에서 1년 총급여로 세금을 다시 계산하므로 연간 합계는 연봉에 상여금을 더한 금액을 12개월로 나눈 값과 비슷해집니다. 이 계산기는 연간 총액의 월평균을 보여 주기 때문에, 상여금이 몰린 달의 실제 입금액은 여기 나온 금액보다 적을 수 있습니다. <a href="year-end-tax.html">연말정산 계산기</a>에서 1년 합계를 따로 확인해 보세요.</p></div>
       </details>
     </div>
   </section>
@@ -218,6 +297,20 @@
       <a href="stock-avg.html">주식 평단가·물타기 계산 <span>수수료·세금 반영</span></a>
     </div>
   </section>
+
+  <section class="feedback" aria-labelledby="feedback-h">
+    <div class="feedback-box">
+      <h2 id="feedback-h" class="section-head">💬 오류 제보 · 새 계산기 요청</h2>
+      <p class="feedback-lede">계산 결과가 이상하거나 이런 계산기가 있었으면 싶으면 알려 주세요. 아래 버튼을 누르면 GitHub 이슈 작성 창이 열리고, 제목에 '<strong>월급 실수령액 계산기</strong>' 표시가 자동으로 붙습니다.</p>
+      <div class="feedback-actions">
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=bug&amp;title=[오류제보]+월급+실수령액+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">🐞</span><span>계산 오류 제보</span></a>
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[개선요청]+월급+실수령액+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">💡</span><span>기능 개선 의견</span></a>
+        <a class="fb-btn fb-btn--accent" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[새계산기]+원하는+계산기+이름" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">➕</span><span>새 계산기 요청</span></a>
+      </div>
+      <p class="hint">올리려면 GitHub 로그인이 필요합니다. 주민등록번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -243,9 +336,9 @@
   </div>
 </footer>
 
-<script src="assets/ui.js?v=20261215c"></script>
-<script src="assets/tax-core.js?v=20261215c"></script>
-<script src="assets/salary.js?v=20261215c"></script>
+<script src="assets/ui.js?v=20261215d"></script>
+<script src="assets/tax-core.js?v=20261215d"></script>
+<script src="assets/salary.js?v=20261215d"></script>
 <script>
 (function () {
   "use strict";

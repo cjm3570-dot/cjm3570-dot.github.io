@@ -21,6 +21,8 @@
 
 ## 구성
 
+모든 페이지(홈·계산기 10종) 하단에는 **💬 오류 제보 · 새 계산기 요청** 섹션이 있습니다. 개인 이메일 대신 GitHub 이슈로 연결되며, 페이지 이름이 이슈 제목에 자동으로 들어갑니다(`?labels=bug&title=[오류제보]+…)`.
+
 ```
 index.html             홈(계산기 10종 목록·상황별 추천·사용 안내·FAQ)
 year-end-tax.html      연말정산 환급금 계산기
@@ -47,7 +49,7 @@ test/                  계산 로직·렌더·사이트 검증 스크립트
 ```bash
 python3 test/run_quickjs.py   # 계산 로직 검사 (QuickJS, 178개)
 python3 test/render-test.py   # 페이지 인라인 스크립트 렌더 검사 (DOM 스텁, 38개)
-python3 test/check_site.py    # 인라인 JS 문법·링크·SEO·내비/사이트맵 일관성 검사
+python3 test/check_site.py    # 인라인 JS 문법·링크·SEO·내비/사이트맵 일관성 + 의견함 3버튼·FAQ/JSON-LD 동기화 검사
 ```
 
 ## 기준 자료

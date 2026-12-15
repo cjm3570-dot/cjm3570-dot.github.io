@@ -159,6 +159,63 @@ for page in CALCS:
           f"{page} FAQ {faq_count}개·계산 기준 포함 (기준 {need}개)")
     check("application/ld+json" in html, f"{page} 구조화 데이터")
 
+print("\n[L] 의견함(오류 제보·새 계산기 요청) — GitHub 이슈 연결")
+ISSUE_NEW = "https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new"
+PAGE_NAMES = {
+    "index.html": "홈",
+    "salary.html": "월급 실수령액 계산기",
+    "year-end-tax.html": "연말정산 계산기",
+    "severance.html": "퇴직금 계산기",
+    "unemployment.html": "실업급여 계산기",
+    "loan.html": "대출이자 계산기",
+    "savings.html": "예적금 이자 계산기",
+    "rent-convert.html": "전월세 전환 계산기",
+    "brokerage.html": "중개수수료 계산기",
+    "dividend.html": "배당소득 계산기",
+    "stock-avg.html": "주식 평단가 계산기",
+}
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+for page in ["index.html"] + CALCS:
+    html = (root / page).read_text(encoding="utf-8")
+    m = re.search(r'<section class="feedback".*?</section>', html, re.S)
+    body = m.group(0) if m else ""
+    links = re.findall(r'href="([^"]*issues/new[^"]*)"', body)
+    check(bool(m), f"{page} 의견함 섹션")
+    check(len(links) == 3, f"{page} 이슈 버튼 3개 (찾음 {len(links)})")
+    check(len(re.findall(r'rel="noopener"', body)) == 3 and len(re.findall(r'target="_blank"', body)) == 3,
+          f"{page} 새 창·noopener")
+    tag = PAGE_NAMES.get(page, "")
+    want = "[" + "오류제보" + "]+" + tag.replace(" ", "+")
+    check(all(l.startswith(ISSUE_NEW) for l in links), f"{page} 이슈 주소 형식")
+    check(any("labels=bug" in l and want in l for l in links), f"{page} 오류 제보 제목에 페이지명")
+    check(any("labels=enhancement" in l and ("[개선요청]+" + tag.replace(" ", "+")) in l for l in links),
+          f"{page} 개선 요청 제목에 페이지명")
+    check(any("title=[새계산기]+원하는+계산기+이름" in l for l in links), f"{page} 새 계산기 요청 버튼")
+    check(not EMAIL_RE.search(body) and "mailto:" not in body, f"{page} 의견함에 이메일 미노출")
+    check(m is not None and m.start() < html.find("<footer"), f"{page} 의견함이 푸터 위")
+for page in pages + ["404.html"]:
+    html = (root / page).read_text(encoding="utf-8")
+    check(not EMAIL_RE.search(html) and "mailto:" not in html, f"{page} 개인 이메일 미노출")
+
+print("\n[M] FAQ 화면 문항 == FAQPage JSON-LD 문항")
+for page in pages:
+    html = (root / page).read_text(encoding="utf-8")
+    m = re.search(r'<div class="faq">(.*?)</section>', html, re.S)
+    visible = [re.sub(r"<[^>]+>", "", s).strip()
+               for s in re.findall(r"<summary>(.*?)</summary>", m.group(1) if m else "", re.S)]
+    names = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        data = json.loads(block)
+        for node in (data.get("@graph") or [data]):
+            if node.get("@type") == "FAQPage":
+                names = [q["name"] for q in node["mainEntity"]]
+    if '<div class="faq">' not in html:
+        continue
+    check(bool(visible) and visible == names,
+          f"{page} FAQ {len(visible)}문항 동기화" +
+          (f" (불일치: {[s for s in visible if s not in names]} / {[n for n in names if n not in visible]})"
+           if visible != names else ""))
+
 print()
 if problems:
     print(f"문제 {len(problems)}건")

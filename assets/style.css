@@ -663,6 +663,81 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .also a:hover { border-color: var(--accent); }
 .also a span { color: var(--muted); font-size: 12.5px; font-weight: 600; }
 
+/* ── 의견함(오류 제보·새 계산기 요청 → GitHub 이슈) ────── */
+.feedback { margin: 44px 0 0; }
+.feedback-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px 20px;
+}
+.feedback-box .section-head {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 4.6vw, 22px);
+}
+.feedback-lede {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.feedback-lede strong { color: var(--ink); font-weight: 800; }
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.fb-btn {
+  flex: 1 1 176px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.fb-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+.fb-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fb-btn .fb-ico { flex: none; font-size: 16px; line-height: 1; }
+.fb-btn--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.fb-btn--accent:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  filter: brightness(1.1);
+}
+.fb-btn--accent:focus-visible { outline-color: var(--line-2); }
+.feedback .hint { margin: 12px 0 0; }
+
+/* 좁은 휴대폰(375px 안팎)에서는 버튼을 한 줄에 하나씩 */
+@media (max-width: 430px) {
+  .feedback-box { padding: 18px 16px 16px; }
+  .feedback-actions { flex-direction: column; gap: 8px; }
+  .fb-btn { flex: 1 1 auto; width: 100%; }
+}
+
 /* ── 푸터 ─────────────────────────────────────────────── */
 .site-footer {
   margin-top: 48px;
