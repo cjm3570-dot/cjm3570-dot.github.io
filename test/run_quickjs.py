@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """assets/*.js 를 QuickJS 로 실행해 계산 로직을 검증합니다 (Node 불필요)."""
+import json
 import pathlib
 import sys
 
@@ -12,12 +13,7 @@ ctx = quickjs.Context()
 for name in assets:
     ctx.eval((root / "assets" / name).read_text(encoding="utf-8"))
 ctx.eval((root / "test" / "logic-test.js").read_text(encoding="utf-8"))
-result = ctx.get("__RESULT")
-if not result:
-    print("결과를 가져오지 못했습니다.")
-    sys.exit(2)
-lines = ctx.eval("__RESULT.lines")
-fail_count = int(ctx.eval("__RESULT.fail"))
-for line in lines:
+res = json.loads(ctx.eval("JSON.stringify(__RESULT)"))
+for line in res["lines"]:
     print(line)
-sys.exit(0 if fail_count == 0 else 1)
+sys.exit(0 if res["fail"] == 0 else 1)

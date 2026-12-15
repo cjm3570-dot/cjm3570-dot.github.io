@@ -56,8 +56,8 @@
   log("   4대보험 " + w(s1.contributionTotal) + " (연금 " + w(s1.pension) + "·건강 " + w(s1.health) + "·요양 " + w(s1.ltc) + "·고용 " + w(s1.employ) + ")");
   log("   소득세 " + w(s1.incomeTax) + " + 지방 " + w(s1.localTax) + " → 실수령 " + w(s1.netMonthly) + " (" + s1.netRate.toFixed(1) + "%)");
   check("국민연금 4.5%", close(s1.pension, 3133333 * 0.045));
-  check("건강보험 3.545%", close(s1.health, 3133333 * 0.03545));
-  check("장기요양 = 건강보험료×12.95%", close(s1.ltc, s1.health * 0.1295));
+  check("건강보험 3.595%", close(s1.health, 3133333 * 0.03595));
+  check("장기요양 = 건강보험료×13.14%", close(s1.ltc, s1.health * 0.1314));
   check("고용보험 0.9%", close(s1.employ, 3133333 * 0.009));
   check("실수령 280~295만원", s1.netMonthly > 2800000 && s1.netMonthly < 2950000, w(s1.netMonthly));
   check("공제합계 = 급여 − 실수령", close(s1.monthlyGross - s1.netMonthly, s1.deductionTotal));
