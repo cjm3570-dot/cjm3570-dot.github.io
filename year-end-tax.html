@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 환급금 미리보기 계산기 | 카드·연금저축·월세 반영</title>
+<meta name="description" content="2026년 귀속 연말정산 예상 환급액(또는 추가납부액)을 미리 계산합니다. 총급여, 부양가족, 신용카드·체크카드, 연금저축·IRP, 월세, 의료비, 교육비를 넣으면 소득공제와 세액공제를 반영한 결정세액을 보여 줍니다.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/year-end-tax.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 연말정산 환급금 미리보기 계산기">
+<meta property="og:description" content="카드·연금저축·월세·의료비·교육비를 반영한 예상 환급액을 2026년 기준으로 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/year-end-tax.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "2026 연말정산 환급금 미리보기", "item": "https://cjm3570-dot.github.io/year-end-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "기납부세액을 모르면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "비워 두세요. 계산기가 같은 조건(총급여·부양가족)으로 근로소득세를 추정해 대신 넣습니다. 이때 환급액은 0원 근처로 나오는데, 실제로는 회사가 간이세액표로 조금 더 떼는 경우가 많아 2월에 환급을 받는 일이 흔합니다. 정확히 알려면 급여명세서의 소득세와 지방소득세를 1월부터 12월까지 더한 금액을 넣으세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "환급금은 언제 들어오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "근로소득자는 이듬해 2월 연말정산을 거쳐 보통 2월 말에서 3월 초 급여와 함께 지급받습니다. 2026년 귀속분은 2027년 2월에 정산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 공제는 왜 총급여의 25%를 넘어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "신용카드 등 사용액 소득공제는 총급여의 25%를 초과하는 사용분에만 적용됩니다. 그래서 연봉이 높을수록 공제를 받기 위한 기준선도 높아집니다. 기준선을 넘긴 금액에 대해 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 적용하고, 공제 한도는 총급여에 따라 300만·250만·200만원(전통시장·대중교통 100만원 추가)입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "연금저축과 IRP는 얼마까지 넣어야 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세액공제 한도는 연금저축과 IRP를 합쳐 연 900만원입니다(연금저축만 넣으면 600만원). 총급여 5,500만원 이하이면 15%, 초과하면 12%를 돌려받으므로 한도를 채우면 연 108만~135만원의 세금을 아낄 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="year-end-tax.html" aria-current="page">연말정산</a>
+      <a href="stock-avg.html">주식 평단가</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">환급금 미리보기</p>
+    <h1>2026 연말정산 환급금 계산기</h1>
+    <p class="lede">1년 동안 낸 세금과 실제로 내야 할 세금의 차이를 미리 봅니다. 카드·연금저축·월세·의료비·교육비를 넣으면 얼마를 돌려받는지, 어디를 더 챙기면 좋은지 바로 나옵니다.</p>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>소득</legend>
+        <div class="grid grid--2">
+          <label class="field" for="gross">
+            <span class="field-label">총급여 (연, 과세 급여)</span>
+            <span class="input-wrap">
+              <input type="text" id="gross" data-num inputmode="numeric" value="4,000" aria-describedby="grossHint">
+              <span class="unit">만원</span>
+            </span>
+          </label>
+          <label class="field" for="paid">
+            <span class="field-label">기납부세액 (연, 선택)</span>
+            <span class="input-wrap">
+              <input type="text" id="paid" data-num inputmode="numeric" placeholder="비우면 자동 추정">
+              <span class="unit">만원</span>
+            </span>
+          </label>
+        </div>
+        <p class="hint" id="grossHint">원천징수영수증의 '총급여'는 비과세(식대 등)를 뺀 금액입니다. 기납부세액은 급여명세서의 소득세+지방소득세를 12개월 더한 값입니다.</p>
+
+        <label class="field" for="dependents">
+          <span class="field-label">부양가족 수 (본인 제외)</span>
+          <select id="dependents">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명 이상</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <details class="advanced" open>
+        <summary>카드·연금·월세·의료비·교육비 (아는 항목만)</summary>
+        <fieldset>
+          <legend class="sr-only">공제 항목</legend>
+          <div class="grid grid--2">
+            <label class="field" for="card">
+              <span class="field-label">신용카드 사용액 (연)</span>
+              <span class="input-wrap"><input type="text" id="card" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+            <label class="field" for="check">
+              <span class="field-label">체크카드·현금영수증 (연)</span>
+              <span class="input-wrap"><input type="text" id="check" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+            <label class="field" for="market">
+              <span class="field-label">전통시장·대중교통 (연)</span>
+              <span class="input-wrap"><input type="text" id="market" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+            <label class="field" for="pension">
+              <span class="field-label">연금저축·IRP 납입액 (연)</span>
+              <span class="input-wrap"><input type="text" id="pension" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+            <label class="field" for="rent">
+              <span class="field-label">월세 (월)</span>
+              <span class="input-wrap"><input type="text" id="rent" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+            <label class="field" for="medical">
+              <span class="field-label">의료비 (연, 본인·부양가족)</span>
+              <span class="input-wrap"><input type="text" id="medical" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+            <label class="field" for="education">
+              <span class="field-label">교육비 (연, 한도 내 금액)</span>
+              <span class="input-wrap"><input type="text" id="education" data-num inputmode="numeric" placeholder="0"><span class="unit">만원</span></span>
+            </label>
+          </div>
+          <p class="hint">월세는 무주택 세대주 요건이 있습니다. 교육비는 자녀 1인당 300만원(대학생 900만원) 한도가 있으니 한도 안의 금액을 넣으세요. 안경·보청기 같은 의료비도 포함됩니다.</p>
+        </fieldset>
+      </details>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title" id="resultTitle">예상 환급액</p>
+          <p class="receipt-sub" id="resultSub">총급여 4,000만원 · 부양가족 0명</p>
+        </div>
+        <span class="stamp" id="resultStamp">환급</span>
+      </div>
+      <p class="amount positive" id="resultAmount">0<span class="unit-sm">원</span></p>
+      <p class="amount-note" id="resultNote">1년 동안 낸 세금과 실제 세금이 같으면 환급액은 0원입니다.</p>
+      <dl class="rows" id="rows"></dl>
+      <p class="receipt-foot" id="foot"></p>
+    </div>
+
+    <div class="card" id="tipsCard" hidden>
+      <h2 style="font-size:17px;margin:0 0 10px">지금 조건에서 챙길 수 있는 것</h2>
+      <ul class="prose" id="tips" style="margin:0;padding-left:20px"></ul>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="flow-h">
+    <h2 id="flow-h" class="section-head">환급금은 왜 생길까</h2>
+    <p>회사는 매달 국세청 <strong>간이세액표</strong>대로 세금을 미리 뗍니다. 이때는 1년치 카드 사용액, 의료비, 연금저축 납입액을 알 수 없어 실제 세금보다 많이 떼는 경우가 많습니다. 이듬해 2월에 1년치를 다시 계산해 <strong>실제 내야 할 세금(결정세액)</strong>과 이미 낸 세금을 비교하고, 더 냈으면 돌려받고(환급) 덜 냈으면 더 냅니다(추가납부).</p>
+    <p>계산식은 다음 순서입니다.</p>
+    <ol>
+      <li>총급여 − 근로소득공제 = <strong>근로소득금액</strong></li>
+      <li>근로소득금액 − (인적공제 + 연금보험료 + 건강보험료 + 신용카드 등) = <strong>과세표준</strong></li>
+      <li>과세표준 × 기본세율 − 누진공제 = <strong>산출세액</strong></li>
+      <li>산출세액 − (근로소득세액공제 + 연금저축 + 월세 + 의료비 + 교육비) = <strong>결정세액</strong></li>
+      <li>결정세액 + 지방소득세(10%) − 기납부세액 = <strong>환급 또는 추가납부</strong></li>
+    </ol>
+
+    <h3>소득공제와 세액공제는 다릅니다</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>두 공제의 차이</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">빼는 곳</th><th scope="col">효과</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">소득공제</th><td>과세표준을 줄임</td><td>세율만큼(6~45%) 세금이 줄어듦</td></tr>
+          <tr><th scope="row">세액공제</th><td>계산된 세금에서 직접 뺌</td><td>금액 그대로(15% 등) 세금이 줄어듦</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>그래서 연봉이 높아 세율이 높은 사람은 소득공제(카드·주택자금)가, 세율이 낮은 사람은 세액공제(연금저축·월세)가 상대적으로 유리합니다. 두 가지를 모두 챙기는 것이 가장 좋습니다.</p>
+
+    <h3>환급액을 늘리는 체크리스트</h3>
+    <ul>
+      <li><strong>연금저축·IRP 한도 채우기</strong> — 연 900만원까지 15%(총급여 5,500만원 초과 시 12%) 세액공제. 연 108만~135만원 절세.</li>
+      <li><strong>부양가족 빠짐없이 등록</strong> — 배우자, 20세 이하 자녀, 60세 이상 부모, 장애인. 1명당 150만원 소득공제.</li>
+      <li><strong>월세 세액공제 신청</strong> — 총급여 8,000만원 이하 무주택 세대주, 연 1,000만원 한도로 15~17%.</li>
+      <li><strong>의료비 영수증 모으기</strong> — 총급여 3%를 넘는 금액의 15%. 안경·콘택트렌즈(1인 50만원), 보청기, 임플란트도 포함됩니다.</li>
+      <li><strong>체크카드·현금영수증 비중 늘리기</strong> — 공제율이 신용카드 15%보다 두 배인 30%입니다.</li>
+      <li><strong>전통시장·대중교통 사용분 확인</strong> — 공제율 40%, 한도 100만원 추가.</li>
+      <li><strong>기부금·주택자금도 잊지 않기</strong> — 이 계산기에는 포함되어 있지 않으니 홈택스 간소화 자료로 따로 확인하세요.</li>
+    </ul>
+
+    <div class="callout warn">
+      <p><strong>이 계산기가 반영하지 않은 것</strong> — 주택청약·주택임차차입금 원리금 상환액, 기부금, 자녀세액공제, 중소기업 취업자 감면, 성과공유 중소기업 경영성과급, 외국인 근로자 단일세율 등. 실제 환급액은 홈택스 '연말정산 미리보기'나 회사 제출용 간소화 자료가 더 정확합니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>기납부세액을 모르면 어떻게 하나요?</summary>
+        <div class="a"><p>비워 두세요. 계산기가 같은 조건(총급여·부양가족)으로 근로소득세를 추정해 대신 넣습니다. 이때 환급액은 0원 근처로 나오는데, 실제로는 회사가 간이세액표로 조금 더 떼는 경우가 많아 2월에 환급을 받는 일이 흔합니다. 정확히 알려면 급여명세서의 소득세와 지방소득세를 1월부터 12월까지 더한 금액을 넣으세요.</p></div>
+      </details>
+      <details>
+        <summary>환급금은 언제 들어오나요?</summary>
+        <div class="a"><p>근로소득자는 이듬해 2월 연말정산을 거쳐 보통 2월 말에서 3월 초 급여와 함께 지급받습니다. 2026년 귀속분은 2027년 2월에 정산합니다.</p></div>
+      </details>
+      <details>
+        <summary>카드 공제는 왜 총급여의 25%를 넘어야 하나요?</summary>
+        <div class="a"><p>신용카드 등 사용액 소득공제는 총급여의 25%를 초과하는 사용분에만 적용됩니다. 그래서 연봉이 높을수록 공제를 받기 위한 기준선도 높아집니다. 기준선을 넘긴 금액에 대해 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 적용하고, 공제 한도는 총급여에 따라 300만·250만·200만원(전통시장·대중교통 100만원 추가)입니다.</p></div>
+      </details>
+      <details>
+        <summary>연금저축과 IRP는 얼마까지 넣어야 유리한가요?</summary>
+        <div class="a"><p>세액공제 한도는 연금저축과 IRP를 합쳐 연 900만원입니다(연금저축만 넣으면 600만원). 총급여 5,500만원 이하이면 15%, 초과하면 12%를 돌려받으므로 한도를 채우면 연 108만~135만원의 세금을 아낄 수 있습니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">다른 계산기</h2>
+    <div class="also">
+      <a href="salary.html">월급 실수령액 계산 <span>4대보험·소득세</span></a>
+      <a href="stock-avg.html">주식 평단가·물타기 계산 <span>수수료·세금 반영</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 2026년 귀속 기준 법령을 반영한 예상치이며, 세무 자문이 아닙니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/tax-core.js"></script>
+<script src="assets/year-end-tax.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ids = ["gross", "paid", "dependents", "card", "check", "market", "pension", "rent", "medical", "education"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  UI.bindNumberInputs(document);
+
+  function man(id) { return UI.num(el[id].value) * 10000; }
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function fmtMan(n) { return UI.comma(Math.round(n / 10000)); }
+
+  function render() {
+    var gross = man("gross");
+    var paidRaw = UI.num(el.paid.value);
+    var input = {
+      gross: gross,
+      paidTax: paidRaw > 0 ? paidRaw * 10000 : null,
+      dependents: Number(el.dependents.value) || 0,
+      card: man("card"),
+      check: man("check"),
+      market: man("market"),
+      pension: man("pension"),
+      rentMonthly: man("rent"),
+      medical: man("medical"),
+      education: man("education")
+    };
+
+    var amountEl = document.getElementById("resultAmount");
+    var rowsEl = document.getElementById("rows");
+    var footEl = document.getElementById("foot");
+    var noteEl = document.getElementById("resultNote");
+    var tipsEl = document.getElementById("tips");
+
+    if (gross <= 0) {
+      document.getElementById("resultTitle").textContent = "예상 환급액";
+      document.getElementById("resultSub").textContent = "총급여를 입력해 주세요";
+      amountEl.innerHTML = '0<span class="unit-sm">원</span>';
+      noteEl.textContent = "";
+      rowsEl.innerHTML = "";
+      footEl.textContent = "";
+      document.getElementById("tipsCard").hidden = true;
+      return;
+    }
+
+    var r = YearendTax.compute(input);
+    var refund = Math.round(r.refund);
+    var isRefund = refund >= 0;
+
+    document.getElementById("resultTitle").textContent = isRefund ? "예상 환급액" : "예상 추가납부액";
+    document.getElementById("resultSub").textContent =
+      "총급여 " + fmt(gross) + "원 · 부양가족 " + input.dependents + "명" +
+      (r.paidEstimated ? " · 기납부세액 추정" : "");
+    amountEl.className = "amount " + (isRefund ? "positive" : "negative");
+    amountEl.innerHTML = (isRefund ? "" : "−") + fmt(Math.abs(refund)) + '<span class="unit-sm">원</span>';
+    var stamp = document.getElementById("resultStamp");
+    stamp.textContent = isRefund ? "환급" : "추가납부";
+    stamp.className = "stamp" + (isRefund ? "" : " is-cool");
+
+    noteEl.textContent = isRefund
+      ? "1년 동안 낸 세금이 실제 세금보다 많아 돌려받는 금액입니다."
+      : "1년 동안 낸 세금이 실제 세금보다 적어 더 내야 하는 금액입니다.";
+
+    var rows = [
+      ["row", "총급여", fmt(gross) + "원", ""],
+      ["row", "근로소득공제", "−" + fmt(r.earnedDeduction) + "원", "minus"],
+      ["row", "근로소득금액", fmt(r.earnedIncome) + "원", ""],
+      ["row", "소득공제 합계", "−" + fmt(r.deductions.total) + "원", "minus"],
+      ["row", "과세표준", fmt(r.taxBase) + "원", ""],
+      ["row", "산출세액 (" + r.marginalRate + "%)", fmt(r.calcTax) + "원", ""],
+      ["row", "세액공제 합계", "−" + fmt(r.credits.total) + "원", "minus"],
+      ["row total", "결정세액", fmt(r.decided) + "원", ""],
+      ["row", "지방소득세 (10%)", fmt(r.localTax) + "원", ""],
+      ["row", "기납부세액" + (r.paidEstimated ? " (추정)" : ""), fmt(r.paid) + "원", ""],
+      ["row total", isRefund ? "환급액" : "추가납부액", fmt(Math.abs(refund)) + "원", isRefund ? "plus" : "minus"]
+    ];
+    var html = "";
+    for (var i = 0; i < rows.length; i++) {
+      html += '<div class="' + rows[i][0] + '"><dt class="k">' + rows[i][1] + '</dt><dd class="v ' + rows[i][3] + '">' + rows[i][2] + '</dd></div>';
+    }
+    rowsEl.innerHTML = html;
+
+    footEl.innerHTML =
+      "소득공제 — 인적 " + fmt(r.deductions.personal) + "원 · 국민연금 " + fmt(r.deductions.pension) +
+      "원 · 건강·장기요양 " + fmt(r.deductions.health) + "원 · 카드 " + fmt(r.deductions.card) + "원<br>" +
+      "세액공제 — 근로소득 " + fmt(r.credits.earned) + "원 · 연금저축 " + fmt(r.credits.pension) +
+      "원 · 월세 " + fmt(r.credits.rent) + "원 · 의료비 " + fmt(r.credits.medical) +
+      "원 · 교육비 " + fmt(r.credits.education) + "원<br>" +
+      "<code>총급여의 " + r.effectiveRate.toFixed(1) + "%</code>를 세금으로 냅니다 (지방소득세 포함).";
+
+    // 절세 팁 (조건에 따라)
+    var tips = [];
+    if (r.pensionRoom > 0) {
+      var roomCredit = Math.min(r.pensionRoom, 9000000) * (r.credits.pensionRate / 100);
+      tips.push("연금저축·IRP에 <strong>" + fmtMan(r.pensionRoom) + "만원</strong>을 더 넣으면 세금을 약 <strong>" +
+        fmt(roomCredit * 1.1) + "원</strong> 더 돌려받습니다 (한도 900만원, 공제율 " + r.credits.pensionRate + "%).");
+    } else {
+      tips.push("연금저축·IRP 세액공제 한도(900만원)를 이미 채웠습니다. 이만큼은 매년 확정으로 돌려받는 셈입니다.");
+    }
+    if (r.cardUsage < r.cardThreshold) {
+      tips.push("카드 소득공제는 총급여의 25%(<strong>" + fmtMan(r.cardThreshold) + "만원</strong>)를 넘는 사용분부터입니다. 지금은 " +
+        fmtMan(r.cardThreshold - r.cardUsage) + "만원 모자랍니다. 억지로 쓰기보다는 체크카드로 바꿔 쓰는 편이 낫습니다.");
+    } else {
+      tips.push("카드 사용액이 기준선(총급여 25%)을 <strong>" + fmtMan(r.cardUsage - r.cardThreshold) +
+        "만원</strong> 넘었습니다. 남은 기간 결제는 공제율이 높은 체크카드·현금영수증(30%)으로 하면 유리합니다.");
+    }
+    if (r.deductions.capped) {
+      tips.push("소득공제가 종합한도 2,500만원에 걸렸습니다. 더 넣어도 공제되지 않으니 연금저축 같은 세액공제 항목으로 옮기세요.");
+    }
+    if (input.medical > 0 && r.credits.medicalBase > 0) {
+      tips.push("의료비는 총급여 3%를 넘은 " + fmtMan(r.credits.medicalBase) + "만원에 15%를 적용했습니다. 안경·보청기·임플란트 영수증도 챙기세요.");
+    }
+    tipsEl.innerHTML = tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    document.getElementById("tipsCard").hidden = tips.length === 0;
+  }
+
+  ids.forEach(function (id) {
+    el[id].addEventListener("input", render);
+    el[id].addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

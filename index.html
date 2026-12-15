@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>똑똑한 생활계산기 | 연말정산 환급금·월급 실수령액·주식 평단가 무료 계산</title>
+<meta name="description" content="2026년 기준 연말정산 환급금 미리보기, 월급 실수령액, 주식 물타기 평단가를 회원가입 없이 무료로 계산합니다. 4대보험 요율과 근로소득세 공식을 그대로 반영한 생활 계산기 3종.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="똑똑한 생활계산기">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="똑똑한 생활계산기 | 연말정산·월급 실수령액·주식 평단가 무료 계산">
+<meta property="og:description" content="연말정산 환급금, 월급 실수령액, 주식 물타기 평단가를 2026년 기준 요율로 바로 계산해 보세요. 회원가입·앱 설치 없이 무료.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="똑똑한 생활계산기">
+<meta name="twitter:description" content="연말정산 환급금·월급 실수령액·주식 평단가 무료 계산기">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://cjm3570-dot.github.io/#website",
+      "url": "https://cjm3570-dot.github.io/",
+      "name": "똑똑한 생활계산기",
+      "inLanguage": "ko-KR",
+      "description": "연말정산 환급금, 월급 실수령액, 주식 물타기 평단가를 2026년 기준으로 계산하는 무료 생활 계산기 모음."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계산 결과가 실제 금액과 똑같이 나오나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 각 계산기는 2026년 기준 세율·4대보험 요율과 법에서 정한 공제 구조를 그대로 코드로 옮겨 '예상 금액'을 보여 줍니다. 회사의 급여 규정, 비과세 항목, 부양가족 인정 여부 등에 따라 실제 금액은 달라질 수 있어 참고용으로만 사용하시고, 정확한 금액은 회사 급여명세서나 국세청 홈택스, 연말정산 간소화 자료로 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보가 저장되거나 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력값을 서버로 보내거나 저장하지 않습니다. 페이지를 새로 고치면 입력값도 사라집니다. 회원가입이나 로그인도 필요 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "무료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네, 모든 계산기를 무료로 쓸 수 있습니다. 운영 비용은 사이트에 표시되는 광고로 충당하며, 광고가 계산 결과에 영향을 주지는 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "휴대폰에서도 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 휴대폰 화면을 먼저 기준으로 만들었고, 태블릿이나 PC에서도 화면 폭에 맞춰 넓게 보입니다. 앱을 설치하지 않아도 브라우저에서 바로 열립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 기준은 언제 자료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 귀속 기준입니다. 국민연금 4.5%, 건강보험 3.545%, 장기요양보험(건강보험료의 12.95%), 고용보험 0.9%와 소득세법상 기본세율·근로소득공제를 반영했습니다. 요율이 바뀌면 계산기도 함께 고칩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산이 틀렸거나 의견을 보내고 싶어요.",
+          "acceptedAnswer": { "@type": "Answer", "text": "사이트 아래 '오류 제보' 링크(GitHub 이슈)로 알려 주세요. 어떤 계산기에서 어떤 값을 넣었을 때 어느 숫자가 이상한지 적어 주시면 확인해 고치겠습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="stock-avg.html">주식 평단가</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">2026년 기준 · 무료</p>
+    <h1>돈 계산, 이제 3초면 끝납니다.</h1>
+    <p class="lede">월급에서 얼마가 빠지는지, 연말정산에서 얼마를 돌려받는지, 물타기를 하면 평단가가 어디까지 내려가는지. 광고성 숫자 없이 법에 정해진 요율로만 계산합니다.</p>
+    <ul class="hero-points">
+      <li>회원가입 없음</li>
+      <li>입력값 서버 전송 없음</li>
+      <li>모바일·PC 모두 지원</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h" class="section-head">지금 바로 쓰는 계산기</h2>
+    <div class="tool-grid">
+      <a class="tool" href="year-end-tax.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/>
+            <path d="M9 8h6M9 12h6M9 16h3"/>
+          </svg>
+        </span>
+        <span class="tool-body">
+          <span class="tool-kicker">환급금 미리보기</span>
+          <h3>2026 연말정산 계산기</h3>
+          <p>총급여와 카드·연금저축·월세·의료비를 넣으면 예상 환급액(또는 추가납부액)과 절세 포인트를 보여 줍니다.</p>
+          <span class="tool-go">계산하러 가기 →</span>
+        </span>
+      </a>
+
+      <a class="tool" href="salary.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
+            <circle cx="12" cy="12" r="2.6"/>
+            <path d="M6 9.5v5M18 9.5v5"/>
+          </svg>
+        </span>
+        <span class="tool-body">
+          <span class="tool-kicker">월급명세서</span>
+          <h3>2026 월급 실수령액 계산기</h3>
+          <p>연봉이나 월급을 넣으면 4대보험·소득세·지방소득세를 뺀 실제 통장에 들어오는 금액이 나옵니다.</p>
+          <span class="tool-go">계산하러 가기 →</span>
+        </span>
+      </a>
+
+      <a class="tool" href="stock-avg.html">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20h18"/>
+            <path d="M6 20V9M11 20V4M16 20v-7M21 20V7"/>
+            <path d="M3 12l4-3 5 2 4-4 5 1"/>
+          </svg>
+        </span>
+        <span class="tool-body">
+          <span class="tool-kicker">물타기·스윙</span>
+          <h3>주식 평단가 계산기</h3>
+          <p>추가 매수·분할 매도 후 재매수·목표 수익률 매도가까지. 수수료와 2026년 증권거래세를 넣어 세후 기준으로 계산합니다.</p>
+          <span class="tool-go">계산하러 가기 →</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="basis-h">
+    <h2 id="basis-h" class="section-head">숫자의 근거</h2>
+    <p class="section-head" style="margin-bottom:14px">계산기에 쓰인 요율과 공식입니다. 감으로 만든 숫자가 아니라 법령과 고시에 적힌 값을 그대로 씁니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>2026년 기준 근로자 부담 요율</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col" class="num">근로자 부담</th><th scope="col">기준</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">국민연금</th><td class="num">4.5%</td><td>기준소득월액 (상한 637만원)</td></tr>
+          <tr><th scope="row">건강보험</th><td class="num">3.545%</td><td>보수월액</td></tr>
+          <tr><th scope="row">장기요양보험</th><td class="num">건강보험료의 12.95%</td><td>건강보험료에 연동</td></tr>
+          <tr><th scope="row">고용보험</th><td class="num">0.9%</td><td>보수월액</td></tr>
+          <tr><th scope="row">소득세</th><td class="num">6~45%</td><td>과세표준 × 기본세율 − 누진공제</td></tr>
+          <tr><th scope="row">지방소득세</th><td class="num">소득세의 10%</td><td>결정세액 기준</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <p><strong>참고한 자료</strong> — 소득세법상 근로소득공제·기본세율(국세청), 보건복지부 고시 제2025-24호 국민연금 기준소득월액 상·하한(2025.7~2026.6), 2026년 1월 2일 시행 증권거래세율(코스피·코스닥 0.20%).</p>
+    </div>
+    <div class="callout warn">
+      <p><strong>모든 금액은 '예상치'입니다.</strong> 회사의 급여 규정, 상여 지급 시점, 부양가족 인정 여부, 비과세 항목에 따라 실제 금액과 차이가 날 수 있습니다. 세금 신고나 투자 판단의 최종 근거로 쓰지 마세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h" class="section-head">사용 안내</h2>
+    <ol class="steps">
+      <li><strong>계산기를 고릅니다</strong><span>월급·연말정산·주식 중 지금 궁금한 것을 누르세요.</span></li>
+      <li><strong>아는 값만 넣습니다</strong><span>모르는 항목은 비워 두세요. 비운 항목은 0원으로 계산됩니다.</span></li>
+      <li><strong>영수증처럼 정리된 결과를 봅니다</strong><span>총액, 빠지는 항목, 최종 금액 순서로 보여 주고 그 아래에 계산 과정을 적어 둡니다.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>계산 결과가 실제 금액과 똑같이 나오나요?</summary>
+        <div class="a"><p>아니요. 각 계산기는 2026년 기준 세율·4대보험 요율과 법에서 정한 공제 구조를 그대로 코드로 옮겨 '예상 금액'을 보여 줍니다. 회사의 급여 규정, 비과세 항목, 부양가족 인정 여부 등에 따라 실제 금액은 달라질 수 있어 참고용으로만 사용하시고, 정확한 금액은 회사 급여명세서나 국세청 홈택스, 연말정산 간소화 자료로 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>입력한 정보가 저장되거나 전송되나요?</summary>
+        <div class="a"><p>아니요. 모든 계산은 이용자의 브라우저 안에서만 이루어지며, 입력값을 서버로 보내거나 저장하지 않습니다. 페이지를 새로 고치면 입력값도 사라집니다. 회원가입이나 로그인도 필요 없습니다.</p></div>
+      </details>
+      <details>
+        <summary>무료인가요?</summary>
+        <div class="a"><p>네, 모든 계산기를 무료로 쓸 수 있습니다. 운영 비용은 사이트에 표시되는 광고로 충당하며, 광고가 계산 결과에 영향을 주지는 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>휴대폰에서도 쓸 수 있나요?</summary>
+        <div class="a"><p>네. 휴대폰 화면을 먼저 기준으로 만들었고, 태블릿이나 PC에서도 화면 폭에 맞춰 넓게 보입니다. 앱을 설치하지 않아도 브라우저에서 바로 열립니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 기준은 언제 자료인가요?</summary>
+        <div class="a"><p>2026년 귀속 기준입니다. 국민연금 4.5%, 건강보험 3.545%, 장기요양보험(건강보험료의 12.95%), 고용보험 0.9%와 소득세법상 기본세율·근로소득공제를 반영했습니다. 요율이 바뀌면 계산기도 함께 고칩니다.</p></div>
+      </details>
+      <details>
+        <summary>계산이 틀렸거나 의견을 보내고 싶어요.</summary>
+        <div class="a"><p>사이트 아래 '오류 제보' 링크(GitHub 이슈)로 알려 주세요. 어떤 계산기에서 어떤 값을 넣었을 때 어느 숫자가 이상한지 적어 주시면 확인해 고치겠습니다.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">이 사이트의 모든 계산 결과는 2026년 기준 법령·고시를 반영한 예상치이며, 세무·투자 자문이 아닙니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+</body>
+</html>

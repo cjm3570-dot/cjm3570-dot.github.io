@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식 평단가·물타기 계산기 | 분할 매도·재매수·목표 수익률 (2026)</title>
+<meta name="description" content="보유 수량과 평단가를 넣고 추가 매수(물타기), 분할 매도 후 재매수, 목표 수익률 매도가, 손익분기 매도가를 한 번에 계산합니다. 수수료와 2026년 증권거래세 0.20%를 반영한 세후 손익까지.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/stock-avg.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주식 평단가·물타기 계산기">
+<meta property="og:description" content="물타기 후 평단가, 목표 수익률 매도가, 분할 매도 후 재매수를 수수료·거래세까지 반영해 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/stock-avg.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "주식 평단가 계산기", "item": "https://cjm3570-dot.github.io/stock-avg.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "물타기 평단가는 어떻게 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "새 평단가 = (기존 보유 수량 × 기존 평단가 + 추가 매수 수량 × 매수 단가) ÷ (기존 수량 + 추가 수량)입니다. 예를 들어 10,000원에 100주를 갖고 있을 때 8,000원에 100주를 더 사면 평단가는 9,000원으로 10% 내려갑니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 매도가는 왜 평단가보다 높나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "매도할 때 수수료와 증권거래세가 빠지기 때문입니다. 2026년 1월 2일부터 코스피·코스닥 증권거래세는 0.20%이고, 증권사 온라인 수수료는 보통 0.015% 안팎입니다. 평단가 그대로 팔면 이 비용만큼 손해이므로, 본전이 되는 가격은 평단가보다 조금 높습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "물타기는 언제 하는 게 좋은가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "평단가를 낮추면 본전까지 필요한 상승률이 줄어드는 것은 사실이지만, 하락하는 종목에 돈을 더 넣는 만큼 손실 규모도 커집니다. 매수 전에 '왜 떨어졌는지'에 대한 답이 있고, 총 투자금과 손절 기준을 정해 두었을 때만 분할로 접근하는 편이 안전합니다. 이 계산기는 결과를 보여 줄 뿐 매수·매도 판단을 대신하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "분할 매도 후 재매수는 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "먼저 판 수량만큼의 매도 손익을 확정하고, 남은 수량의 매입금액에 재매수 금액을 더해 새 평단가를 냅니다. 매도 대금과 재매수 금액의 차이는 현금으로 남거나 추가로 들어간 돈입니다. 세금과 수수료는 매도·매수 각각에 반영합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="stock-avg.html" aria-current="page">주식 평단가</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">물타기 · 스윙</p>
+    <h1>주식 평단가·물타기 계산기</h1>
+    <p class="lede">추가로 사면 평단가가 어디까지 내려가는지, 얼마에 팔아야 본전인지, 목표 수익률까지 얼마나 올라야 하는지. 수수료와 2026년 증권거래세를 넣어 세후 기준으로 계산합니다.</p>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>1. 지금 보유</legend>
+        <div class="grid grid--2">
+          <label class="field" for="qty">
+            <span class="field-label">보유 수량</span>
+            <span class="input-wrap"><input type="text" id="qty" data-num inputmode="decimal" value="100"><span class="unit">주</span></span>
+          </label>
+          <label class="field" for="avg">
+            <span class="field-label">평균 단가</span>
+            <span class="input-wrap"><input type="text" id="avg" data-num inputmode="numeric" value="10,000"><span class="unit">원</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-top:22px">
+        <legend>2. 추가 매수 (물타기)</legend>
+        <div class="grid grid--2">
+          <label class="field" for="addPrice">
+            <span class="field-label">매수 단가</span>
+            <span class="input-wrap"><input type="text" id="addPrice" data-num inputmode="numeric" value="8,000"><span class="unit">원</span></span>
+          </label>
+          <label class="field" for="addQty">
+            <span class="field-label">매수 수량</span>
+            <span class="input-wrap"><input type="text" id="addQty" data-num inputmode="numeric" value="100"><span class="unit">주</span></span>
+          </label>
+        </div>
+        <p class="hint">예시 값이 채워져 있습니다. 본인 숫자로 바꾸면 바로 다시 계산됩니다.</p>
+      </fieldset>
+
+      <fieldset style="margin-top:22px">
+        <legend>3. 목표 수익률로 팔 때</legend>
+        <div class="grid grid--2">
+          <label class="field" for="targetPct">
+            <span class="field-label">목표 수익률</span>
+            <span class="input-wrap"><input type="text" id="targetPct" data-num inputmode="decimal" value="10"><span class="unit">%</span></span>
+          </label>
+          <label class="field" for="targetAvg">
+            <span class="field-label">평단가를 여기까지 낮추려면</span>
+            <span class="input-wrap"><input type="text" id="targetAvg" data-num inputmode="numeric" placeholder="예: 9,000"><span class="unit">원</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-top:22px">
+        <legend>4. 분할 매도 후 재매수 (스윙)</legend>
+        <div class="grid grid--2">
+          <label class="field" for="sellQty">
+            <span class="field-label">매도 수량</span>
+            <span class="input-wrap"><input type="text" id="sellQty" data-num inputmode="numeric" placeholder="0"><span class="unit">주</span></span>
+          </label>
+          <label class="field" for="sellPrice">
+            <span class="field-label">매도 단가</span>
+            <span class="input-wrap"><input type="text" id="sellPrice" data-num inputmode="numeric" placeholder="0"><span class="unit">원</span></span>
+          </label>
+          <label class="field" for="rebuyPrice">
+            <span class="field-label">재매수 단가</span>
+            <span class="input-wrap"><input type="text" id="rebuyPrice" data-num inputmode="numeric" placeholder="0"><span class="unit">원</span></span>
+          </label>
+        </div>
+        <p class="hint">판 수량만큼 같은 수량을 다시 산다고 가정합니다. 매도 대금에서 세금·수수료를 뺀 뒤 재매수합니다.</p>
+      </fieldset>
+
+      <details class="advanced">
+        <summary>수수료·세금 직접 바꾸기</summary>
+        <div class="grid grid--2">
+          <label class="field" for="feePct">
+            <span class="field-label">매매 수수료율 (편도)</span>
+            <span class="input-wrap"><input type="text" id="feePct" data-num inputmode="decimal" value="0.015"><span class="unit">%</span></span>
+          </label>
+          <label class="field" for="taxPct">
+            <span class="field-label">증권거래세 (매도 시)</span>
+            <span class="input-wrap"><input type="text" id="taxPct" data-num inputmode="decimal" value="0.2"><span class="unit">%</span></span>
+          </label>
+        </div>
+        <p class="hint">2026년 1월 2일부터 코스피·코스닥 증권거래세는 0.20%(코스피는 거래세 0.05% + 농어촌특별세 0.15%)입니다. 모바일 수수료가 다르면 직접 고치세요.</p>
+      </details>
+    </form>
+
+    <div class="receipt" id="mainResult" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title">추가 매수 후 평단가</p>
+          <p class="receipt-sub" id="mainSub">100주 · 10,000원 보유</p>
+        </div>
+        <span class="stamp is-cool" id="avgStamp">−10.0%</span>
+      </div>
+      <p class="amount" id="newAvg">9,000<span class="unit-sm">원</span></p>
+      <p class="amount-note" id="newAvgNote">본전 매도가(수수료·세금 포함) 9,019원 · 목표 10% 매도가 9,900원</p>
+      <dl class="rows" id="mainRows"></dl>
+      <p class="receipt-foot" id="mainFoot"></p>
+    </div>
+
+    <div class="card" id="swingCard" hidden>
+      <h2 style="font-size:17px;margin:0 0 4px">분할 매도 후 재매수</h2>
+      <p class="hint" style="margin:0 0 10px" id="swingSub"></p>
+      <dl class="rows" id="swingRows"></dl>
+    </div>
+
+    <div class="card" id="lowerCard" hidden>
+      <h2 style="font-size:17px;margin:0 0 4px">목표 평단가까지 필요한 추가 매수</h2>
+      <p class="hint" style="margin:0 0 10px" id="lowerSub"></p>
+      <dl class="rows" id="lowerRows"></dl>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="how-h">
+    <h2 id="how-h" class="section-head">평단가는 이렇게 계산합니다</h2>
+    <p><strong>새 평단가 = (기존 수량 × 기존 평단가 + 추가 수량 × 매수 단가) ÷ (기존 수량 + 추가 수량)</strong></p>
+    <p>10,000원에 100주(100만원)를 갖고 있을 때 8,000원에 100주(80만원)를 더 사면 총 200주·180만원이 되어 평단가는 9,000원이 됩니다. 평단가가 10% 내려가면 본전까지 필요한 상승률도 11.1%에서 10%로 줄어듭니다. 이것이 물타기의 유일한 효과입니다.</p>
+
+    <h3>물타기 전에 확인할 것</h3>
+    <ul>
+      <li><strong>총 투자금 한도를 먼저 정하세요.</strong> "얼마까지 넣을 것인가"를 정하지 않으면 하락할 때마다 감정적으로 추가 매수하게 됩니다. 계산기로 3~4회 분할 시나리오를 미리 만들어 두면 판단이 쉬워집니다.</li>
+      <li><strong>평단가가 내려가도 손실 금액은 커집니다.</strong> 100주가 200주가 되면 같은 하락률에서 평가손실은 두 배입니다. 본전 매도가가 낮아진다는 말은 손실이 줄어든다는 뜻이 아닙니다.</li>
+      <li><strong>떨어진 이유를 확인하세요.</strong> 실적 악화나 구조적 문제로 떨어지는 종목은 평단가를 낮춰도 회복이 어렵습니다. 지수·업종 대비 낙폭인지, 개별 악재인지 구분해 보세요.</li>
+      <li><strong>현금 비중을 남기세요.</strong> 전 재산을 한 번에 넣으면 이후 기회도, 대응도 없습니다.</li>
+    </ul>
+
+    <h3>수수료와 세금 — 세후로 봐야 진짜 수익률입니다</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>2026년 국내 주식 매매 비용 (개인 기준)</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col" class="num">요율</th><th scope="col">부과 시점</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">증권거래세 (코스피)</th><td class="num">0.20%</td><td>매도 (거래세 0.05% + 농특세 0.15%)</td></tr>
+          <tr><th scope="row">증권거래세 (코스닥)</th><td class="num">0.20%</td><td>매도</td></tr>
+          <tr><th scope="row">증권사 수수료</th><td class="num">0.015% 안팎</td><td>매수·매도 각각</td></tr>
+          <tr><th scope="row">배당소득세</th><td class="num">15.4%</td><td>배당 지급 시 (원천징수)</td></tr>
+          <tr><th scope="row">대주주 양도소득세</th><td class="num">22~27.5%</td><td>지분율·금액 기준 충족 시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>1% 수익을 내도 비용으로 0.23%가 빠지면 실제 수익은 0.77%입니다. 단타를 자주 할수록 이 비용이 쌓입니다. 그래서 이 계산기는 목표가 옆에 <strong>세후 수익률</strong>과 <strong>본전 매도가</strong>를 함께 보여 줍니다.</p>
+
+    <div class="callout warn">
+      <p><strong>투자 판단은 본인 몫입니다.</strong> 이 계산기는 산수를 도와주는 도구이며, 특정 종목의 매수·매도를 권하지 않습니다. 수수료율·세율은 증권사와 시장에 따라 다르니 직접 확인하세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>물타기 평단가는 어떻게 계산되나요?</summary>
+        <div class="a"><p>새 평단가 = (기존 보유 수량 × 기존 평단가 + 추가 매수 수량 × 매수 단가) ÷ (기존 수량 + 추가 수량)입니다. 예를 들어 10,000원에 100주를 갖고 있을 때 8,000원에 100주를 더 사면 평단가는 9,000원으로 10% 내려갑니다.</p></div>
+      </details>
+      <details>
+        <summary>손익분기 매도가는 왜 평단가보다 높나요?</summary>
+        <div class="a"><p>매도할 때 수수료와 증권거래세가 빠지기 때문입니다. 2026년 1월 2일부터 코스피·코스닥 증권거래세는 0.20%이고, 증권사 온라인 수수료는 보통 0.015% 안팎입니다. 평단가 그대로 팔면 이 비용만큼 손해이므로, 본전이 되는 가격은 평단가보다 조금 높습니다.</p></div>
+      </details>
+      <details>
+        <summary>물타기는 언제 하는 게 좋은가요?</summary>
+        <div class="a"><p>평단가를 낮추면 본전까지 필요한 상승률이 줄어드는 것은 사실이지만, 하락하는 종목에 돈을 더 넣는 만큼 손실 규모도 커집니다. 매수 전에 '왜 떨어졌는지'에 대한 답이 있고, 총 투자금과 손절 기준을 정해 두었을 때만 분할로 접근하는 편이 안전합니다. 이 계산기는 결과를 보여 줄 뿐 매수·매도 판단을 대신하지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>분할 매도 후 재매수는 어떻게 계산하나요?</summary>
+        <div class="a"><p>먼저 판 수량만큼의 매도 손익을 확정하고, 남은 수량의 매입금액에 재매수 금액을 더해 새 평단가를 냅니다. 매도 대금과 재매수 금액의 차이는 현금으로 남거나 추가로 들어간 돈입니다. 세금과 수수료는 매도·매수 각각에 반영합니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">다른 계산기</h2>
+    <div class="also">
+      <a href="salary.html">월급 실수령액 계산 <span>4대보험·소득세</span></a>
+      <a href="year-end-tax.html">연말정산 환급금 미리보기 <span>2026 귀속</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 예상치이며 투자 자문이 아닙니다. 투자 판단과 그 결과는 투자자 본인에게 있습니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/stock-avg.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ids = ["qty", "avg", "addPrice", "addQty", "targetPct", "targetAvg", "sellQty", "sellPrice", "rebuyPrice", "feePct", "taxPct"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  UI.bindNumberInputs(document);
+
+  function v(id) { return UI.num(el[id].value); }
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function fmtQty(n) {
+    var r = Math.round(n * 1000) / 1000;
+    return r.toLocaleString("ko-KR", { maximumFractionDigits: 3 });
+  }
+  function row(k, val, cls) {
+    return '<div class="row"><dt class="k">' + k + '</dt><dd class="v ' + (cls || "") + '">' + val + '</dd></div>';
+  }
+  function totalRow(k, val, cls) {
+    return '<div class="row total"><dt class="k">' + k + '</dt><dd class="v ' + (cls || "") + '">' + val + '</dd></div>';
+  }
+
+  function render() {
+    var input = {
+      qty: v("qty"), avg: v("avg"),
+      addQty: v("addQty"), addPrice: v("addPrice"),
+      targetPct: v("targetPct"),
+      feePct: el.feePct.value === "" ? 0.015 : v("feePct"),
+      taxPct: el.taxPct.value === "" ? 0.2 : v("taxPct"),
+      sellQty: v("sellQty"), sellPrice: v("sellPrice"), rebuyPrice: v("rebuyPrice"),
+      targetAvg: v("targetAvg")
+    };
+    var r = StockAvg.compute(input);
+    var b = r.afterBuy, t = r.target;
+
+    document.getElementById("mainSub").textContent =
+      fmtQty(input.qty) + "주 · " + fmt(input.avg) + "원 보유" + (input.addQty > 0 ? " → " + fmtQty(input.addQty) + "주 @" + fmt(input.addPrice) + "원 추가" : "");
+
+    if (b.qty <= 0 || b.avg <= 0) {
+      document.getElementById("newAvg").innerHTML = '0<span class="unit-sm">원</span>';
+      document.getElementById("newAvgNote").textContent = "보유 수량과 평단가를 입력해 주세요.";
+      document.getElementById("mainRows").innerHTML = "";
+      document.getElementById("mainFoot").textContent = "";
+      document.getElementById("avgStamp").textContent = "—";
+      document.getElementById("swingCard").hidden = true;
+      document.getElementById("lowerCard").hidden = true;
+      return;
+    }
+
+    document.getElementById("newAvg").innerHTML = fmt(b.avg) + '<span class="unit-sm">원</span>';
+    document.getElementById("avgStamp").textContent = (b.avgDelta >= 0 ? "+" : "") + b.avgDelta.toFixed(1) + "%";
+    document.getElementById("newAvgNote").textContent =
+      "본전 매도가(수수료·세금 포함) " + fmt(b.breakeven) + "원 · 목표 " + t.pct + "% 매도가 " + fmt(t.price) + "원";
+
+    var html = "";
+    html += row("보유 수량", fmtQty(input.qty) + "주");
+    html += row("보유 매입금액", fmt(r.base.cost) + "원");
+    html += row("추가 매수", fmtQty(b.addQty) + "주 × " + fmt(b.addPrice) + "원");
+    html += row("추가 매수 금액", fmt(b.addCost) + "원");
+    html += totalRow("총 보유 수량", fmtQty(b.qty) + "주");
+    html += row("총 매입금액", fmt(b.cost) + "원");
+    html += row("평단가 변화", (b.avgDelta >= 0 ? "+" : "") + b.avgDelta.toFixed(2) + "%", b.avgDelta < 0 ? "plus" : "minus");
+    document.getElementById("mainRows").innerHTML = html;
+
+    document.getElementById("mainFoot").innerHTML =
+      "목표 " + t.pct + "% 매도 시 — 매도대금 " + fmt(t.grossProceeds) + "원 · 수수료 " + fmt(t.fee) +
+      "원 · 거래세 " + fmt(t.tax) + "원 · 세후 수령 " + fmt(t.netProceeds) + "원<br>" +
+      "세후 손익 " + (t.profit >= 0 ? "+" : "−") + fmt(Math.abs(t.profit)) + "원 (세후 수익률 " +
+      t.profitPct.toFixed(2) + "%) · 적용 수수료 " + r.fee + "% / 거래세 " + r.tax + "%";
+
+    // 분할 매도 후 재매수
+    var swingCard = document.getElementById("swingCard");
+    if (r.swing) {
+      var s = r.swing;
+      swingCard.hidden = false;
+      document.getElementById("swingSub").textContent =
+        fmtQty(input.sellQty) + "주를 " + fmt(input.sellPrice) + "원에 매도 → " + fmt(input.rebuyPrice) + "원에 같은 수량 재매수";
+      var sh = "";
+      sh += row("매도 대금 (세후)", fmt(s.soldNet) + "원", "plus");
+      sh += row("매도 실현손익", (s.realized >= 0 ? "+" : "−") + fmt(Math.abs(s.realized)) + "원 (" + s.realizedPct.toFixed(2) + "%)", s.realized >= 0 ? "plus" : "minus");
+      sh += row("재매수 금액 (수수료 포함)", fmt(s.rebuyCost) + "원", "minus");
+      sh += totalRow("재매수 후 평단가", fmt(s.afterAvg) + "원");
+      sh += row("평단가 변화", (s.afterAvgDelta >= 0 ? "+" : "") + s.afterAvgDelta.toFixed(2) + "%", s.afterAvgDelta < 0 ? "plus" : "minus");
+      sh += row("남는 현금 (또는 추가 투입)", (s.cashAfter >= 0 ? "+" : "−") + fmt(Math.abs(s.cashAfter)) + "원", s.cashAfter >= 0 ? "plus" : "minus");
+      document.getElementById("swingRows").innerHTML = sh;
+    } else {
+      swingCard.hidden = true;
+    }
+
+    // 목표 평단까지
+    var lowerCard = document.getElementById("lowerCard");
+    if (r.lower) {
+      var l = r.lower;
+      lowerCard.hidden = false;
+      var lh = "";
+      if (l.possible) {
+        document.getElementById("lowerSub").textContent =
+          "현재 평단 " + fmt(b.avg) + "원을 " + fmt(input.targetAvg) + "원까지 낮추려면 (매수 단가 " + fmt(input.addPrice) + "원 기준)";
+        lh += totalRow("필요 추가 매수 수량", fmtQty(l.needQty) + "주");
+        lh += row("필요 금액", fmt(l.needCost) + "원", "minus");
+        lh += row("필요 금액 (수수료 포함)", fmt(l.needCostWithFee) + "원", "minus");
+        lh += row("최종 보유 수량", fmtQty(l.finalQty) + "주");
+        lh += row("최종 평단가", fmt(l.finalAvg) + "원");
+        lh += row("현재 수량 대비", l.multiple.toFixed(2) + "배", l.multiple >= 2 ? "minus" : "");
+      } else {
+        document.getElementById("lowerSub").textContent = "";
+        lh += '<div class="row"><dt class="k">' + l.reason + '</dt><dd></dd></div>';
+      }
+      document.getElementById("lowerRows").innerHTML = lh;
+    } else {
+      lowerCard.hidden = true;
+    }
+  }
+
+  ids.forEach(function (id) {
+    el[id].addEventListener("input", render);
+    el[id].addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
