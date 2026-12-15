@@ -121,8 +121,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav a:hover,
 .nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
 
-/* ── 히어로 ───────────────────────────────────────────── */
-.hero { padding: 40px 0 8px; }
+/* ── 히어로 ───────────────────────────────────────────── */.hero { padding: 40px 0 8px; }
 .eyebrow {
   display: inline-block;
   font-size: 12px;
@@ -673,6 +672,27 @@ button.btn {
   font-weight: 800;
   cursor: pointer;
 }
+/* ── 좁은 화면(휴대폰) ────────────────────────────────── */
+@media (max-width: 600px) {
+  .site-header .wrap {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 10px;
+    padding-bottom: 4px;
+  }
+  .nav {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    margin: 0 0 0 -7px;
+  }
+  .nav a { font-size: 13px; padding: 6px 7px; }
+  .hero { padding: 26px 0 4px; }
+  .card { padding: 16px; }
+  .receipt { padding: 18px 16px 22px; }
+  .row { font-size: 13.5px; }
+  .field-label { font-size: 12.5px; }
+}
+
 @media print {
   .site-header, .site-footer, form { display: none; }
   body { background: #fff; }
