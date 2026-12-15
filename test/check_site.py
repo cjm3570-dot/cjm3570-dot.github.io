@@ -60,7 +60,7 @@ for page in pages:
     local = [r for r in refs if not r.startswith(("http", "#", "data:", "mailto:", "tel:"))]
     missing = []
     for r in local:
-        target = r.split("#")[0]
+        target = r.split("#")[0].split("?")[0]
         if not target:
             continue
         p = root / target
