@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배당소득 세후 계산기 | 배당금·배당소득세·배당수익률 계산</title>
+<meta name="description" content="보유 주식수와 주당 배당금, 매수가를 넣으면 세전 배당금과 배당소득세 15.4%, 세후 실수령 배당금, 배당수익률을 계산합니다. 금융소득 2,000만원 종합과세 여부도 확인.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/dividend.html">
+<meta name="robots" content="index,follow">
+<meta name="author" content="똑똑한 생활계산기">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배당소득 세후 계산기 | 15.4% 원천징수 반영">
+<meta property="og:description" content="배당금에서 세금을 뺀 실수령액과 배당수익률을 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/dividend.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=20261215b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "배당소득 계산기", "item": "https://cjm3570-dot.github.io/dividend.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "배당소득세는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내 주식 배당금에는 소득세 14%와 지방소득세 1.4%를 합친 15.4%가 원천징수됩니다. 배당금 100만원이면 세금 15만 4천원, 실수령액 84만 6천원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "금융소득 2,000만원을 넘으면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이자와 배당을 합친 금융소득이 연 2,000만원을 넘으면 다음 해 5월 종합소득세 신고 때 근로소득 등 다른 소득과 합산해 6~45% 세율로 과세됩니다. 2,000만원까지는 원천징수로 납세가 끝납니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "고배당기업 배당 분리과세는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 지급받는 고배당기업 배당소득에 대해, 금융소득이 2,000만원을 넘어도 14~30%의 낮은 세율로 분리과세할 수 있는 한시 제도입니다. 자동 적용이 아니라 종합소득세 신고 때 분리과세 신청서를 내야 하며, 2026~2029년 지급분이 대상입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당수익률은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1년 동안 받은 주당 배당금을 주가로 나눈 비율입니다. 3만원짜리 주식이 1,000원을 배당하면 3.33%이고, 세후로는 2.82%입니다. 배당수익률은 매수 시점 주가가 아니라 현재 주가로도 계산해 비교합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배당락일과 배당기준일은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "배당을 받을 권리가 확정되는 날이 배당기준일이고, 그 하루 전날이 배당락일입니다. 배당락일에는 배당만큼 주가가 떨어지는 경우가 많아, 배당 직전 매수해 받는 금액은 세금을 빼면 실익이 크지 않을 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "ISA나 연금저축에서 받는 배당은 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ISA는 계좌 안에서 발생한 배당·이자에 대해 비과세 한도(일반형 200만원, 서민형 400만원)를 넘는 금액만 9.9%로 분리과세합니다. 연금저축·IRP는 과세가 연금 수령 시점으로 미뤄집니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출이자</a>
+      <a href="savings.html">예적금</a>
+      <a href="rent-convert.html">전월세</a>
+      <a href="brokerage.html">복비</a>
+      <a href="dividend.html" aria-current="page">배당</a>
+      <a href="stock-avg.html">주식 평단가</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">배당 투자</p>
+    <h1>배당소득 세후 계산기</h1>
+    <p class="lede">보유 주식수와 주당 배당금을 넣으면 세전 배당금, 원천징수 15.4%, 세후 실수령 배당금과 배당수익률이 나옵니다. 금융소득 2,000만원 종합과세 기준도 함께 확인하세요.</p>
+    <ul class="hero-points">
+      <li>소득세 14% + 지방세 1.4%</li>
+      <li>배당수익률 세전·세후</li>
+      <li>입력값 서버 전송 없음</li>
+    </ul>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>보유 종목</legend>
+        <label class="field" for="shares">
+          <span class="field-label">보유 주식수</span>
+          <span class="input-wrap">
+            <input type="text" id="shares" data-num inputmode="numeric" value="100">
+            <span class="unit">주</span>
+          </span>
+        </label>
+        <div class="field-row field-row--2">
+          <label class="field" for="dps">
+            <span class="field-label">주당 배당금 (세전)</span>
+            <span class="input-wrap">
+              <input type="text" id="dps" data-num inputmode="numeric" value="1,000">
+              <span class="unit">원</span>
+            </span>
+          </label>
+          <label class="field" for="buy">
+            <span class="field-label">1주 매수가</span>
+            <span class="input-wrap">
+              <input type="text" id="buy" data-num inputmode="numeric" value="30,000">
+              <span class="unit">원</span>
+            </span>
+          </label>
+        </div>
+        <p class="hint">배당금은 1주당 지급액입니다. 중간배당·분기배당을 받았다면 합계를 넣으세요. 매수가는 배당수익률 계산에만 쓰입니다.</p>
+
+        <details class="advanced">
+          <summary>올해 다른 금융소득 (선택)</summary>
+          <label class="field" for="other">
+            <span class="field-label">이자·다른 배당 합계</span>
+            <span class="input-wrap">
+              <input type="text" id="other" data-num inputmode="numeric" value="0">
+              <span class="unit">만원</span>
+            </span>
+          </label>
+          <p class="hint">이자소득과 배당소득을 합쳐 연 2,000만원을 넘으면 종합과세 대상입니다.</p>
+        </details>
+      </fieldset>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title">세후 배당금</p>
+          <p class="receipt-sub" id="dSub">계산 중</p>
+        </div>
+        <span class="stamp is-cool" id="dStamp">—</span>
+      </div>
+      <p class="amount" id="dAmt">0<span class="unit-sm">원</span></p>
+      <p class="amount-note" id="dNote"></p>
+      <dl class="mini-stats">
+        <div><dt>세전 배당금</dt><dd class="v" id="dGross">—</dd></div>
+        <div><dt>세금 (15.4%)</dt><dd class="v warn" id="dTax">—</dd></div>
+        <div><dt>세후 배당수익률</dt><dd class="v accent" id="dYield">—</dd></div>
+      </dl>
+      <dl class="rows" id="dRows"></dl>
+      <div class="callout amber" id="dWarn" style="display:none">
+        <p id="dWarnText"></p>
+      </div>
+      <p class="receipt-foot" id="dFoot"></p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="how-h">
+    <h2 id="how-h" class="section-head">배당소득에 붙는 세금</h2>
+    <p>국내 상장주식 배당금은 지급할 때 <strong>소득세 14%와 지방소득세 1.4%</strong>를 합친 15.4%가 원천징수됩니다. 배당금 100만원이면 15만 4천원이 빠지고 84만 6천원이 들어옵니다. 연간 이자·배당을 합친 금융소득이 2,000만원을 넘지 않으면 이 원천징수로 납세가 끝납니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>배당금 구간별 세금 (일반과세)</caption>
+        <thead><tr><th scope="col">세전 배당금</th><th scope="col" class="num">소득세 14%</th><th scope="col" class="num">지방세 1.4%</th><th scope="col" class="num">세후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10만원</th><td class="num">14,000원</td><td class="num">1,400원</td><td class="num">84,600원</td></tr>
+          <tr><th scope="row">100만원</th><td class="num">140,000원</td><td class="num">14,000원</td><td class="num">846,000원</td></tr>
+          <tr><th scope="row">500만원</th><td class="num">700,000원</td><td class="num">70,000원</td><td class="num">4,230,000원</td></tr>
+          <tr><th scope="row">2,000만원</th><td class="num">2,800,000원</td><td class="num">280,000원</td><td class="num">16,920,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2,000만원을 넘으면 세율이 달라집니다</h3>
+    <p>금융소득(이자+배당)이 연 2,000만원을 넘으면 다음 해 5월 종합소득세 신고 때 근로소득·사업소득과 합산해 6~45% 기본세율이 적용됩니다. 다만 2,000만원까지는 원천징수세율(14%)로 계산한 금액을 빼주고, 종합과세 세액과 분리과세 세액 중 큰 금액을 냅니다. 배당이 큰 해에는 미리 세금을 계산해 두는 것이 안전합니다.</p>
+
+    <h3>2026년부터 고배당기업 배당은 분리과세 선택 가능</h3>
+    <p>2026년 1월 1일 이후 지급받는 <strong>고배당기업</strong> 배당소득은 금융소득이 2,000만원을 넘어도 다른 소득과 합산하지 않고 14~30% 세율로 분리과세할 수 있습니다(2026~2029년 지급분, 신청 필요). 고배당기업 여부는 거래소 KIND의 ‘고배당기업 공시내역’에서 확인할 수 있고, 종합과세와 분리과세 중 유리한 쪽을 골라 2027년 5월 신고 때 분리과세 신청서를 내면 됩니다.</p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>고배당 분리과세 세율 (특례배당소득)</caption>
+        <thead><tr><th scope="col">금액</th><th scope="col" class="num">세율</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2,000만원 이하</th><td class="num">14%</td></tr>
+          <tr><th scope="row">2,000만원 초과 ~ 3억원</th><td class="num">20%</td></tr>
+          <tr><th scope="row">3억원 초과 ~ 50억원</th><td class="num">25%</td></tr>
+          <tr><th scope="row">50억원 초과</th><td class="num">30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>배당수익률을 볼 때의 함정</h3>
+    <ul>
+      <li><strong>배당락을 빼고 보면 안 됩니다.</strong> 배당기준일 다음 날 주가는 배당만큼 떨어지는 경우가 많습니다. 3% 배당을 받고 주가가 3% 빠지면 손에 남는 것은 세금을 뺀 2.5%뿐입니다.</li>
+      <li><strong>매수 단가를 함께 보세요.</strong> 같은 배당이라도 싸게 산 사람은 수익률이 높습니다. 이 계산기의 배당수익률은 입력한 매수가 기준입니다.</li>
+      <li><strong>배당성향과 현금흐름을 확인하세요.</strong> 이익이 줄어도 배당을 유지하면 다음 해에 삭감될 수 있습니다. 배당성향(배당금÷순이익)이 지나치게 높으면 지속성이 낮습니다.</li>
+      <li><strong>절세 계좌를 활용하세요.</strong> ISA는 비과세 한도(200만원·서민형 400만원)를 넘는 금액만 9.9%로 과세하고, 연금저축·IRP는 과세를 수령 시점으로 미룹니다.</li>
+      <li><strong>해외주식 배당은 다릅니다.</strong> 미국 주식은 현지에서 15%를 떼고, 국내에서 다시 15.4%를 원천징수한 뒤 종합과세에서 외국납부세액공제로 정산합니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>이 계산기는 국내 상장주식의 일반과세를 기준으로 합니다.</strong> 실제 지급액은 증권사 원천징수 방식과 원 단위 절사에 따라 몇 원 차이가 날 수 있고, 금융소득 종합과세·고배당 분리과세가 적용되면 최종 세액이 달라집니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>배당소득세는 얼마인가요?</summary>
+        <div class="a"><p>국내 주식 배당금에는 소득세 14%와 지방소득세 1.4%를 합친 15.4%가 원천징수됩니다. 배당금 100만원이면 세금 15만 4천원, 실수령액 84만 6천원입니다.</p></div>
+      </details>
+      <details>
+        <summary>금융소득 2,000만원을 넘으면 어떻게 되나요?</summary>
+        <div class="a"><p>이자와 배당을 합친 금융소득이 연 2,000만원을 넘으면 다음 해 5월 종합소득세 신고 때 근로소득 등 다른 소득과 합산해 6~45% 세율로 과세됩니다. 2,000만원까지는 원천징수로 납세가 끝납니다.</p></div>
+      </details>
+      <details>
+        <summary>고배당기업 배당 분리과세는 무엇인가요?</summary>
+        <div class="a"><p>2026년 1월 1일 이후 지급받는 고배당기업 배당소득에 대해, 금융소득이 2,000만원을 넘어도 14~30%의 낮은 세율로 분리과세할 수 있는 한시 제도입니다. 자동 적용이 아니라 종합소득세 신고 때 분리과세 신청서를 내야 하며, 2026~2029년 지급분이 대상입니다.</p></div>
+      </details>
+      <details>
+        <summary>배당수익률은 어떻게 계산하나요?</summary>
+        <div class="a"><p>1년 동안 받은 주당 배당금을 주가로 나눈 비율입니다. 3만원짜리 주식이 1,000원을 배당하면 3.33%이고, 세후로는 2.82%입니다. 배당수익률은 매수 시점 주가가 아니라 현재 주가로도 계산해 비교합니다.</p></div>
+      </details>
+      <details>
+        <summary>배당락일과 배당기준일은 무엇인가요?</summary>
+        <div class="a"><p>배당을 받을 권리가 확정되는 날이 배당기준일이고, 그 하루 전날이 배당락일입니다. 배당락일에는 배당만큼 주가가 떨어지는 경우가 많아, 배당 직전 매수해 받는 금액은 세금을 빼면 실익이 크지 않을 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>ISA나 연금저축에서 받는 배당은 다른가요?</summary>
+        <div class="a"><p>ISA는 계좌 안에서 발생한 배당·이자에 대해 비과세 한도(일반형 200만원, 서민형 400만원)를 넘는 금액만 9.9%로 분리과세합니다. 연금저축·IRP는 과세가 연금 수령 시점으로 미뤄집니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">함께 쓰면 좋은 계산기</h2>
+    <div class="also">
+      <a href="stock-avg.html">주식 평단가·물타기 <span>수수료·거래세</span></a>
+      <a href="savings.html">예적금 이자 <span>세후 수익률 비교</span></a>
+      <a href="year-end-tax.html">연말정산 환급금 <span>2026 귀속</span></a>
+      <a href="salary.html">월급 실수령액 <span>현금흐름 점검</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="severance.html">퇴직금</a></li>
+      <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="loan.html">대출이자</a></li>
+      <li><a href="savings.html">예적금</a></li>
+      <li><a href="rent-convert.html">전월세 전환</a></li>
+      <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="dividend.html">배당소득</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 국내 상장주식 일반과세 기준의 예상치이며, 세무·투자 자문이 아닙니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js?v=20261215b"></script>
+<script src="assets/dividend.js?v=20261215b"></script>
+<script>
+(function () {
+  "use strict";
+  var sharesEl = document.getElementById("shares");
+  var dpsEl = document.getElementById("dps");
+  var buyEl = document.getElementById("buy");
+  var otherEl = document.getElementById("other");
+
+  UI.bindNumberInputs(document);
+
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function row(cls, k, v, tone) {
+    return '<div class="' + cls + '"><dt class="k">' + k + '</dt><dd class="v ' + (tone || "") + '">' + v + '</dd></div>';
+  }
+
+  function render() {
+    var r = DividendCalc.compute({
+      shares: UI.num(sharesEl.value),
+      dividendPerShare: UI.num(dpsEl.value),
+      buyPrice: UI.num(buyEl.value),
+      otherFinancial: UI.num(otherEl.value) * 10000
+    });
+
+    var amtEl = document.getElementById("dAmt");
+    var rowsEl = document.getElementById("dRows");
+    var footEl = document.getElementById("dFoot");
+    var subEl = document.getElementById("dSub");
+    var noteEl = document.getElementById("dNote");
+    var stampEl = document.getElementById("dStamp");
+    var warnEl = document.getElementById("dWarn");
+
+    document.getElementById("dGross").textContent = fmt(r.grossDividend) + "원";
+    document.getElementById("dTax").textContent = fmt(r.tax) + "원";
+    document.getElementById("dYield").textContent = r.yieldNet.toFixed(2) + "%";
+
+    if (!r.valid) {
+      amtEl.innerHTML = '0<span class="unit-sm">원</span>';
+      rowsEl.innerHTML = row("row", "주식수와 주당 배당금을 입력해 주세요", "");
+      footEl.textContent = "";
+      subEl.textContent = "";
+      noteEl.textContent = "";
+      stampEl.textContent = "—";
+      warnEl.style.display = "none";
+      return;
+    }
+
+    amtEl.innerHTML = fmt(r.netDividend) + '<span class="unit-sm">원</span>';
+    subEl.textContent = fmt(r.shares) + "주 × 주당 " + fmt(r.dividendPerShare) + "원 · 세후 배당수익률 " + r.yieldNet.toFixed(2) + "%";
+    noteEl.textContent = "세전 수익률 " + r.yieldGross.toFixed(2) + "% · 원천징수 15.4% 반영";
+    stampEl.textContent = r.yieldNet.toFixed(2) + "%";
+    stampEl.className = "stamp is-cool";
+
+    var html = "";
+    html += row("row", "보유 주식수", fmt(r.shares) + "주");
+    html += row("row", "주당 배당금", fmt(r.dividendPerShare) + "원");
+    html += row("row total", "세전 배당금", fmt(r.grossDividend) + "원");
+    html += row("group", "원천징수", "", "");
+    html += row("row", "소득세 14%", "−" + fmt(r.incomeTax) + "원", "minus");
+    html += row("row", "지방소득세 1.4%", "−" + fmt(r.localTax) + "원", "minus");
+    html += row("row total", "세금 합계", "−" + fmt(r.tax) + "원", "minus");
+    html += row("row total", "세후 배당금", fmt(r.netDividend) + "원", "plus");
+    if (r.invested > 0) {
+      html += row("group", "수익률", "", "");
+      html += row("row", "투자원금 (" + fmt(r.shares) + "주 × " + fmt(r.buyPrice) + "원)", fmt(r.invested) + "원");
+      html += row("row", "배당수익률 (세전)", r.yieldGross.toFixed(2) + "%");
+      html += row("row", "배당수익률 (세후)", r.yieldNet.toFixed(2) + "%", "plus");
+    }
+    html += row("group", "금융소득", "", "");
+    html += row("row", "올해 배당 + 다른 금융소득", fmt(r.financialTotal) + "원");
+    html += row("row", "종합과세 기준 (2,000만원)", r.overThreshold ? "초과" : "이내", r.overThreshold ? "minus" : "plus");
+    rowsEl.innerHTML = html;
+
+    footEl.innerHTML = "세전 배당금 = " + fmt(r.shares) + " × " + fmt(r.dividendPerShare) + " = " + fmt(r.grossDividend) + "원<br>" +
+      "세금 = 소득세 " + fmt(r.incomeTax) + " + 지방소득세 " + fmt(r.localTax) + " = " + fmt(r.tax) + "원 (원 단위 절사)<br>" +
+      "세후 배당금 = " + fmt(r.grossDividend) + " − " + fmt(r.tax) + " = " + fmt(r.netDividend) + "원";
+
+    warnEl.style.display = r.overThreshold ? "block" : "none";
+    document.getElementById("dWarnText").innerHTML =
+      "<strong>금융소득 2,000만원을 넘습니다.</strong> 이자·배당 합계가 " + fmt(r.financialTotal) +
+      "원이라 다음 해 5월 종합소득세 신고 대상입니다. 다른 소득과 합산해 6~45% 세율이 적용될 수 있고, 고배당기업 배당이라면 분리과세 신청을 검토하세요.";
+  }
+
+  [sharesEl, dpsEl, buyEl, otherEl].forEach(function (el) { el.addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>

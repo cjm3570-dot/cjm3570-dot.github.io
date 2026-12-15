@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""정적 사이트 검증: 인라인 JS 문법, 내부 링크/파일 존재, 필수 메타태그, HTML 구조."""
+"""정적 사이트 검증: 인라인 JS 문법, 내부 링크/파일 존재, 필수 메타태그, 내비게이션·사이트맵 일관성."""
 import pathlib
 import re
 import sys
@@ -8,7 +8,18 @@ import json
 import quickjs
 
 root = pathlib.Path(__file__).resolve().parent.parent
-pages = ["index.html", "salary.html", "year-end-tax.html", "stock-avg.html", "privacy.html"]
+
+CALCS = [
+    "year-end-tax.html", "salary.html", "severance.html", "unemployment.html",
+    "loan.html", "savings.html", "rent-convert.html", "brokerage.html",
+    "dividend.html", "stock-avg.html",
+]
+pages = ["index.html"] + CALCS + ["privacy.html"]
+assets = [
+    "style.css", "ui.js", "tax-core.js", "salary.js", "year-end-tax.js", "stock-avg.js",
+    "severance.js", "unemployment.js", "loan.js", "savings.js",
+    "rent-convert.js", "brokerage.js", "dividend.js",
+]
 problems = []
 
 
@@ -20,10 +31,8 @@ def check(cond, msg):
         print("  ✗ " + msg)
 
 
-print("[A] 파일 존재")
-for f in ["index.html", "salary.html", "year-end-tax.html", "stock-avg.html", "privacy.html",
-          "robots.txt", "sitemap.xml", "assets/style.css", "assets/ui.js", "assets/tax-core.js",
-          "assets/salary.js", "assets/year-end-tax.js", "assets/stock-avg.js"]:
+print("[A] 파일 존재 (계산기 %d종)" % len(CALCS))
+for f in pages + ["404.html", "robots.txt", "sitemap.xml", "README.md"] + ["assets/" + a for a in assets]:
     check((root / f).is_file(), f + " 존재")
 
 print("\n[B] 인라인 스크립트 문법 (QuickJS 컴파일)")
@@ -43,7 +52,17 @@ for page in pages:
             print(f"  ✗ {page} 스크립트 {i}: {e}")
     check(ok, f"{page} 인라인 스크립트 {len(blocks)}개")
 
-print("\n[C] JSON-LD 파싱")
+print("\n[C] 외부 JS/CSS 문법")
+for a in assets:
+    if not a.endswith(".js"):
+        continue
+    try:
+        ctx.eval((root / "assets" / a).read_text(encoding="utf-8"))
+        check(True, "assets/" + a)
+    except Exception as e:  # noqa: BLE001
+        check(False, f"assets/{a} 오류: {e}")
+
+print("\n[D] JSON-LD 파싱")
 for page in pages:
     html = (root / page).read_text(encoding="utf-8")
     for i, block in enumerate(re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)):
@@ -53,8 +72,8 @@ for page in pages:
         except Exception as e:  # noqa: BLE001
             check(False, f"{page} JSON-LD {i} 파싱 실패: {e}")
 
-print("\n[D] 내부 링크·리소스 경로")
-for page in pages:
+print("\n[E] 내부 링크·리소스 경로")
+for page in pages + ["404.html"]:
     html = (root / page).read_text(encoding="utf-8")
     refs = re.findall(r'(?:href|src)="([^"]+)"', html)
     local = [r for r in refs if not r.startswith(("http", "#", "data:", "mailto:", "tel:"))]
@@ -68,7 +87,7 @@ for page in pages:
             missing.append(r)
     check(not missing, f"{page} 내부 링크 {len(local)}개 모두 존재" + (f" (없음: {missing})" if missing else ""))
 
-print("\n[E] 앵커 대상 확인")
+print("\n[F] 앵커 대상 확인")
 for page in pages:
     html = (root / page).read_text(encoding="utf-8")
     ids = set(re.findall(r'id="([^"]+)"', html))
@@ -80,7 +99,7 @@ for page in pages:
         bad += [c for c in cross if c.split("#")[1] not in idx_ids]
     check(not bad, f"{page} 앵커 " + (f"문제: {bad}" if bad else "정상"))
 
-print("\n[F] SEO 기본 요소")
+print("\n[G] SEO 기본 요소")
 for page in pages:
     html = (root / page).read_text(encoding="utf-8")
     t = re.search(r"<title>(.*?)</title>", html, re.S)
@@ -91,12 +110,54 @@ for page in pages:
     check(bool(t) and bool(d) and bool(c) and bool(og) and h1 == 1,
           f"{page} title/description/canonical/og/h1(1개) — h1={h1}, desc {len(d.group(1)) if d else 0}자")
     check(t and len(t.group(1)) <= 70 if t else False, f"  title 길이 {len(t.group(1))}자 (70자 이하 권장)")
+    check(d and 60 <= len(d.group(1)) <= 200 if d else False,
+          f"  description 길이 {len(d.group(1)) if d else 0}자 (60~200자)")
 
-print("\n[G] 필수 섹션")
+print("\n[H] 내비게이션·푸터 일관성 (모든 페이지에 10종 링크)")
+for page in pages:
+    html = (root / page).read_text(encoding="utf-8")
+    nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', html, re.S)
+    foot = re.search(r'<ul class="footer-links">(.*?)</ul>', html, re.S)
+    nav_missing = [c for c in CALCS if not nav or (c not in nav.group(1))]
+    foot_missing = [c for c in CALCS if not foot or (c not in foot.group(1))]
+    check(not nav_missing, f"{page} 상단 내비 10종" + (f" (없음: {nav_missing})" if nav_missing else ""))
+    check(not foot_missing, f"{page} 푸터 10종" + (f" (없음: {foot_missing})" if foot_missing else ""))
+    cur = re.findall(r'aria-current="page"', html)
+    check(len(cur) <= 1, f"{page} aria-current {len(cur)}개")
+
+print("\n[I] 사이트맵·robots")
+sm = (root / "sitemap.xml").read_text(encoding="utf-8")
+for page in pages:
+    url = "https://cjm3570-dot.github.io/" if page == "index.html" else f"https://cjm3570-dot.github.io/{page}"
+    check(url + "<" in sm, f"sitemap.xml 에 {page}")
+check("noindex" not in (root / "404.html").read_text(encoding="utf-8").replace('content="noindex"', ""),
+      "404 외 noindex 없음")
+check("Sitemap: https://cjm3570-dot.github.io/sitemap.xml" in (root / "robots.txt").read_text(encoding="utf-8"),
+      "robots.txt 사이트맵 표기")
+
+print("\n[J] 홈 카드·필수 섹션")
 html = (root / "index.html").read_text(encoding="utf-8")
-for needle in ["2026 연말정산", "실수령액", "평단가", "개인정보처리방침", "이용안내"]:
+for c in CALCS:
+    if c == "stock-avg.html":
+        continue
+    check(f'href="{c}"' in html, f"index.html 카드 → {c}")
+for needle in ["2026 연말정산", "실수령액", "퇴직금", "실업급여", "대출이자", "예적금",
+               "전월세", "중개수수료", "배당소득", "개인정보처리방침", "이용안내"]:
     check(needle in html, f"index.html 에 '{needle}' 포함")
-check("google-adsense" not in html.lower() or True, "AdSense 코드 없음(심사 후 삽입)")
+check("10종" in html or "10개" in html, "index.html 계산기 개수 표기")
+
+print("\n[K] 계산기 페이지별 계산 기준·활용 팁·FAQ 섹션")
+NEW_CALCS = ["severance.html", "unemployment.html", "loan.html", "savings.html",
+             "rent-convert.html", "brokerage.html", "dividend.html"]
+for page in CALCS:
+    html = (root / page).read_text(encoding="utf-8")
+    has_faq = 'class="faq"' in html
+    has_basis = ("계산" in html and ("기준" in html or "계산식" in html))
+    faq_count = len(re.findall(r"<details[ >]", html))
+    need = 5 if page in NEW_CALCS else 3
+    check(has_faq and has_basis and faq_count >= need,
+          f"{page} FAQ {faq_count}개·계산 기준 포함 (기준 {need}개)")
+    check("application/ld+json" in html, f"{page} 구조화 데이터")
 
 print()
 if problems:

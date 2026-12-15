@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전월세 전환율 계산기 | 보증금↔월세 법정 상한 계산 (2026)</title>
+<meta name="description" content="보증금을 월세로, 월세를 보증금으로 바꿀 때 금액을 계산합니다. 법정 전월세전환율 상한(기준금리+2%p, 최대 연 10%)과 비교해 상한 초과 여부까지 확인할 수 있습니다.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/rent-convert.html">
+<meta name="robots" content="index,follow">
+<meta name="author" content="똑똑한 생활계산기">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전월세 전환율 계산기 | 법정 상한 5.25%">
+<meta property="og:description" content="보증금↔월세 전환 금액과 법정 상한 초과 여부를 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/rent-convert.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=20261215b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "전월세 전환율 계산기", "item": "https://cjm3570-dot.github.io/rent-convert.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 법정 전월세전환율 상한은 몇 %인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율입니다. 2026년 11월 26일 기준금리 3.25%를 넣으면 상한은 연 5.25%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "보증금 1억을 월세로 바꾸면 월세는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "법정 상한 5.25%를 적용하면 월 437,500원입니다. 1억 × 5.25% = 연 525만원을 12로 나눈 금액입니다. 집주인이 이보다 높은 월세를 요구하면 초과 부분은 효력이 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "월세를 보증금으로 바꿀 때도 상한이 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "법이 정한 상한은 보증금을 월세로 바꾸는 경우에만 적용됩니다. 월세를 보증금으로 돌리는 전환율은 집주인과 임차인이 합의로 정합니다. 시세와 금리를 비교해 협의하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "전환율과 임대료 인상률 5%는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "전환율은 같은 조건에서 보증금과 월세를 서로 바꾸는 비율이고, 5% 인상 상한은 갱신 계약에서 보증금과 월세를 함께 올릴 때 적용되는 한도입니다. 갱신 시에는 기존 보증금·월세를 환산한 금액 기준으로 5%를 넘지 않아야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "상한을 넘는 월세를 요구하면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "초과 부분은 효력이 없으므로 지급을 거절할 수 있고, 이미 냈다면 반환을 요구할 수 있습니다. 협의가 되지 않으면 주택임대차분쟁조정위원회에 조정을 신청하거나 지방자치단체의 주택임대차 상담을 이용하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "보증금을 줄이는 게 항상 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 보증금을 낮추면 목돈 부담은 줄지만, 보증금이 낮을수록 전세보증금 반환보증 가입이 어려워지고 월세 부담이 늘어납니다. 월세를 소득으로 잡혀 소득세·건강보험료가 오르는 경우도 있으니 총비용으로 비교하세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출이자</a>
+      <a href="savings.html">예적금</a>
+      <a href="rent-convert.html" aria-current="page">전월세</a>
+      <a href="brokerage.html">복비</a>
+      <a href="dividend.html">배당</a>
+      <a href="stock-avg.html">주식 평단가</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">전월세</p>
+    <h1>전월세 전환율 계산기</h1>
+    <p class="lede">보증금을 월세로 바꿀 때 월세가 얼마인지, 월세를 보증금으로 돌릴 때 목돈이 얼마인지 계산합니다. 법정 상한(기준금리 + 2%p)을 함께 보여 주니 집주인이 부른 금액이 적정한지 바로 알 수 있습니다.</p>
+    <ul class="hero-points">
+      <li>주택임대차보호법 제7조의2</li>
+      <li>2026년 상한 5.25%</li>
+      <li>입력값 서버 전송 없음</li>
+    </ul>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>무엇을 바꾸나요</legend>
+        <div class="segmented" role="radiogroup" aria-label="전환 방향">
+          <label><input type="radio" name="dir" value="deposit-to-rent" checked><span>보증금 → 월세</span></label>
+          <label><input type="radio" name="dir" value="rent-to-deposit"><span>월세 → 보증금</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>금액과 전환율</legend>
+        <label class="field" for="amount">
+          <span class="field-label" id="amountLabel">월세로 바꿀 보증금</span>
+          <span class="input-wrap">
+            <input type="text" id="amount" data-num inputmode="numeric" value="10,000">
+            <span class="unit">만원</span>
+          </span>
+        </label>
+        <div class="field-row field-row--2">
+          <label class="field" for="baseRate">
+            <span class="field-label">한국은행 기준금리</span>
+            <span class="input-wrap">
+              <input type="text" id="baseRate" data-num inputmode="decimal" value="3.25">
+              <span class="unit">%</span>
+            </span>
+          </label>
+          <label class="field" for="rate">
+            <span class="field-label">적용 전환율 (연)</span>
+            <span class="input-wrap">
+              <input type="text" id="rate" data-num inputmode="decimal" value="5.25">
+              <span class="unit">%</span>
+            </span>
+          </label>
+        </div>
+        <p class="hint">기준금리를 바꾸면 전환율이 법정 상한(기준금리 + 2%p, 최대 10%)으로 다시 맞춰집니다. 다른 전환율로 비교하려면 직접 고쳐 넣으세요.</p>
+      </fieldset>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title" id="rTitle">적정 월세</p>
+          <p class="receipt-sub" id="rSub">계산 중</p>
+        </div>
+        <span class="stamp is-cool" id="rStamp">—</span>
+      </div>
+      <p class="amount" id="rAmt">0<span class="unit-sm">원</span></p>
+      <p class="amount-note" id="rNote"></p>
+      <dl class="mini-stats">
+        <div><dt>법정 상한 전환율</dt><dd class="v" id="rCap">—</dd></div>
+        <div><dt>상한 적용 금액</dt><dd class="v accent" id="rCapAmt">—</dd></div>
+        <div><dt>연 환산</dt><dd class="v" id="rAnnual">—</dd></div>
+      </dl>
+      <dl class="rows" id="rRows"></dl>
+      <div class="callout warn" id="rWarn" style="display:none">
+        <p id="rWarnText"></p>
+      </div>
+      <p class="receipt-foot" id="rFoot"></p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="how-h">
+    <h2 id="how-h" class="section-head">법이 정한 전환율 상한</h2>
+    <p>주택임대차보호법 제7조의2는 보증금을 월세로 바꿀 때 적용할 수 있는 전환율을 <strong>연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율</strong>로 제한합니다(시행령 제9조). 2026년 11월 26일 기준금리는 3.25%이므로 상한은 <strong>연 5.25%</strong>입니다. 초과하는 부분은 효력이 없습니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>기준금리에 따른 전환율 상한</caption>
+        <thead><tr><th scope="col">기준금리</th><th scope="col" class="num">전환율 상한</th><th scope="col">보증금 1억 기준 월세</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2.50%</th><td class="num">4.50%</td><td>375,000원</td></tr>
+          <tr><th scope="row">2.75%</th><td class="num">4.75%</td><td>395,833원</td></tr>
+          <tr><th scope="row">3.00%</th><td class="num">5.00%</td><td>416,667원</td></tr>
+          <tr><th scope="row">3.25% (현재)</th><td class="num">5.25%</td><td>437,500원</td></tr>
+          <tr><th scope="row">8% 이상</th><td class="num">10.00% (최대)</td><td>833,333원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>계산식</h3>
+    <ul>
+      <li><strong>보증금 → 월세</strong> — 월세 = 전환할 보증금 × 전환율 ÷ 12. 보증금 1억, 5.25%라면 1억 × 0.0525 ÷ 12 = 월 437,500원입니다.</li>
+      <li><strong>월세 → 보증금</strong> — 보증금 = 월세 × 12 ÷ 전환율. 월 40만원, 5.25%라면 480만원 ÷ 0.0525 = 9,142만 8,571원입니다.</li>
+    </ul>
+    <p class="hint">월세에서 보증금으로 돌리는 방향은 법정 상한이 적용되지 않습니다. 이 계산기의 결과는 같은 전환율을 가정한 참고 금액이므로, 실제로는 집주인과 협의해 정합니다.</p>
+
+    <h3>갈 때와 머물 때 숫자가 다릅니다</h3>
+    <p>전환율이 오르면 월세 부담이 커지고, 반대로 금리가 내리면 같은 보증금으로 받는 월세가 줄어듭니다. 최근에는 금리가 높아진 상태가 이어져 <strong>보증금을 줄이고 월세를 늘리는 조건</strong>을 제안받는 경우가 많습니다. 월세는 매달 나가고, 보증금은 나중에 돌려받는 돈이라 현금 흐름이 다릅니다. 두 조건의 총비용을 비교하려면 이 계산기로 월세를 뽑은 뒤 <a href="savings.html">예적금 이자 계산기</a>로 보증금을 은행에 맡겼을 때의 이자와 비교해 보세요.</p>
+
+    <h3>협상할 때 챙길 것</h3>
+    <ul>
+      <li><strong>상한을 넘는 월세는 거절할 수 있습니다.</strong> 초과분은 효력이 없고, 이미 지급했다면 반환을 요구할 수 있습니다.</li>
+      <li><strong>갱신 계약의 5% 상한과 구분하세요.</strong> 갱신 때 보증금과 월세를 함께 올리는 경우에는 환산보증금 기준 5%를 넘을 수 없습니다.</li>
+      <li><strong>보증금을 낮출 때는 반환 위험을 보세요.</strong> 보증금이 낮아지면 전세보증금 반환보증 가입이 어려워질 수 있습니다. HUG·HF 보증 가능 금액을 먼저 확인하세요.</li>
+      <li><strong>월세는 소득으로 잡힙니다.</strong> 집주인 입장에서는 월세가 사업소득(주택임대소득)으로 과세되고, 연 2,000만원을 넘으면 종합과세 대상이 됩니다. 세부담을 이유로 전환을 꺼리는 경우가 있습니다.</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>분쟁이 생기면</strong> — 주택임대차분쟁조정위원회(한국부동산원·LH)에 조정을 신청할 수 있습니다. 조정은 무료이고, 계약서와 대화 기록(문자·카카오톡)을 준비하면 판단에 도움이 됩니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>2026년 법정 전월세전환율 상한은 몇 %인가요?</summary>
+        <div class="a"><p>주택임대차보호법 제7조의2와 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율입니다. 2026년 11월 26일 기준금리 3.25%를 넣으면 상한은 연 5.25%입니다.</p></div>
+      </details>
+      <details>
+        <summary>보증금 1억을 월세로 바꾸면 월세는 얼마인가요?</summary>
+        <div class="a"><p>법정 상한 5.25%를 적용하면 월 437,500원입니다. 1억 × 5.25% = 연 525만원을 12로 나눈 금액입니다. 집주인이 이보다 높은 월세를 요구하면 초과 부분은 효력이 없습니다.</p></div>
+      </details>
+      <details>
+        <summary>월세를 보증금으로 바꿀 때도 상한이 있나요?</summary>
+        <div class="a"><p>법이 정한 상한은 보증금을 월세로 바꾸는 경우에만 적용됩니다. 월세를 보증금으로 돌리는 전환율은 집주인과 임차인이 합의로 정합니다. 시세와 금리를 비교해 협의하세요.</p></div>
+      </details>
+      <details>
+        <summary>전환율과 임대료 인상률 5%는 어떻게 다른가요?</summary>
+        <div class="a"><p>전환율은 같은 조건에서 보증금과 월세를 서로 바꾸는 비율이고, 5% 인상 상한은 갱신 계약에서 보증금과 월세를 함께 올릴 때 적용되는 한도입니다. 갱신 시에는 기존 보증금·월세를 환산한 금액 기준으로 5%를 넘지 않아야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>상한을 넘는 월세를 요구하면 어떻게 하나요?</summary>
+        <div class="a"><p>초과 부분은 효력이 없으므로 지급을 거절할 수 있고, 이미 냈다면 반환을 요구할 수 있습니다. 협의가 되지 않으면 주택임대차분쟁조정위원회에 조정을 신청하거나 지방자치단체의 주택임대차 상담을 이용하세요.</p></div>
+      </details>
+      <details>
+        <summary>보증금을 줄이는 게 항상 유리한가요?</summary>
+        <div class="a"><p>아닙니다. 보증금을 낮추면 목돈 부담은 줄지만, 보증금이 낮을수록 전세보증금 반환보증 가입이 어려워지고 월세 부담이 늘어납니다. 월세를 소득으로 잡혀 소득세·건강보험료가 오르는 경우도 있으니 총비용으로 비교하세요.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">함께 쓰면 좋은 계산기</h2>
+    <div class="also">
+      <a href="brokerage.html">중개수수료 <span>매매·전세·월세</span></a>
+      <a href="loan.html">대출이자 <span>전세자금 상환</span></a>
+      <a href="savings.html">예적금 이자 <span>보증금 기회비용</span></a>
+      <a href="salary.html">월급 실수령액 <span>월 주거비 판단</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="severance.html">퇴직금</a></li>
+      <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="loan.html">대출이자</a></li>
+      <li><a href="savings.html">예적금</a></li>
+      <li><a href="rent-convert.html">전월세 전환</a></li>
+      <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="dividend.html">배당소득</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 법령상 상한을 반영한 참고 금액이며, 계약 조건에 따라 달라질 수 있습니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js?v=20261215b"></script>
+<script src="assets/rent-convert.js?v=20261215b"></script>
+<script>
+(function () {
+  "use strict";
+  var amountEl = document.getElementById("amount");
+  var baseEl = document.getElementById("baseRate");
+  var rateEl = document.getElementById("rate");
+  var labelEl = document.getElementById("amountLabel");
+
+  UI.bindNumberInputs(document);
+
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function dir() {
+    var el = document.querySelector('input[name="dir"]:checked');
+    return el ? el.value : "deposit-to-rent";
+  }
+  function row(cls, k, v, tone) {
+    return '<div class="' + cls + '"><dt class="k">' + k + '</dt><dd class="v ' + (tone || "") + '">' + v + '</dd></div>';
+  }
+
+  function syncRate() {
+    var cap = RentConvertCalc.legalCap(UI.num(baseEl.value));
+    rateEl.value = cap.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
+  }
+
+  function render() {
+    var d = dir();
+    var toRent = d === "deposit-to-rent";
+    labelEl.textContent = toRent ? "월세로 바꿀 보증금" : "보증금으로 바꿀 월세";
+
+    var r = RentConvertCalc.compute({
+      direction: d,
+      amount: UI.num(amountEl.value) * 10000,
+      baseRate: UI.num(baseEl.value),
+      rate: UI.num(rateEl.value)
+    });
+
+    var amtEl = document.getElementById("rAmt");
+    var rowsEl = document.getElementById("rRows");
+    var footEl = document.getElementById("rFoot");
+    var subEl = document.getElementById("rSub");
+    var noteEl = document.getElementById("rNote");
+    var stampEl = document.getElementById("rStamp");
+    var warnEl = document.getElementById("rWarn");
+
+    document.getElementById("rTitle").textContent = toRent ? "적정 월세" : "전환 보증금";
+    document.getElementById("rCap").textContent = r.legalCap.toFixed(2) + "%";
+    document.getElementById("rCapAmt").textContent = toRent ? fmt(r.capMonthly) + "원" : "—";
+    document.getElementById("rAnnual").textContent = toRent ? fmt(r.annual) + "원" : fmt(r.annual) + "원";
+
+    if (!r.valid) {
+      amtEl.innerHTML = '0<span class="unit-sm">원</span>';
+      rowsEl.innerHTML = row("row", "금액과 전환율을 입력해 주세요", "");
+      footEl.textContent = "";
+      subEl.textContent = "";
+      noteEl.textContent = "";
+      stampEl.textContent = "—";
+      warnEl.style.display = "none";
+      return;
+    }
+
+    if (toRent) {
+      amtEl.innerHTML = fmt(r.converted) + '<span class="unit-sm">원</span>';
+      subEl.textContent = "보증금 " + fmt(r.amount) + "원 · 전환율 " + r.rate + "%";
+      noteEl.textContent = r.overCap
+        ? "월세 " + fmt(r.converted) + "원은 법정 상한을 월 " + fmt(r.excessMonthly) + "원 넘습니다."
+        : "법정 상한(" + r.legalCap.toFixed(2) + "%) 이내입니다.";
+      stampEl.textContent = "연 " + r.rate + "%";
+      stampEl.className = r.overCap ? "stamp" : "stamp is-cool";
+
+      var html = "";
+      html += row("row", "전환 대상 보증금", fmt(r.amount) + "원");
+      html += row("row", "적용 전환율 (연)", r.rate + "%");
+      html += row("row", "연 이자 상당액", fmt(r.annual) + "원");
+      html += row("row", "÷ 12개월", "");
+      html += row("row total", "월세", fmt(r.converted) + "원", "plus");
+      html += row("group", "법정 상한 비교", "", "");
+      html += row("row", "기준금리 " + r.baseRate + "% + 2%p", r.legalCap.toFixed(2) + "%");
+      html += row("row", "상한 기준 월세", fmt(r.capMonthly) + "원");
+      html += row("row", "초과 금액 (월)", r.overCap ? "+" + fmt(r.excessMonthly) + "원" : "없음", r.overCap ? "minus" : "");
+      rowsEl.innerHTML = html;
+
+      footEl.innerHTML = "월세 = " + fmt(r.amount) + " × " + r.rate + "% ÷ 12 = " + fmt(r.converted) + "원<br>" +
+        "법정 상한 = min(10%, 기준금리 " + r.baseRate + "% + 2%p) = " + r.legalCap.toFixed(2) + "%";
+
+      warnEl.style.display = r.overCap ? "block" : "none";
+      document.getElementById("rWarnText").innerHTML =
+        "<strong>법정 상한을 넘습니다.</strong> 상한 기준 월세는 " + fmt(r.capMonthly) + "원이고, 요구액은 월 " +
+        fmt(r.excessMonthly) + "원(" + (r.rate - r.legalCap).toFixed(2) + "%p) 더 높습니다. 초과 부분은 효력이 없으므로 거절하거나 반환을 요구할 수 있습니다.";
+    } else {
+      amtEl.innerHTML = fmt(r.converted) + '<span class="unit-sm">원</span>';
+      subEl.textContent = "월세 " + fmt(r.amount) + "원 · 전환율 " + r.rate + "%";
+      noteEl.textContent = "같은 전환율을 적용한 참고 금액입니다. 월세→보증금 전환은 법정 상한이 없어 협의로 정합니다.";
+      stampEl.textContent = "연 " + r.rate + "%";
+      stampEl.className = "stamp is-cool";
+
+      var html2 = "";
+      html2 += row("row", "월세", fmt(r.amount) + "원");
+      html2 += row("row", "연 환산 (×12)", fmt(r.annual) + "원");
+      html2 += row("row", "÷ 전환율", r.rate + "%");
+      html2 += row("row total", "전환 보증금", fmt(r.converted) + "원", "plus");
+      html2 += row("group", "참고", "", "");
+      html2 += row("row", "법정 상한 전환율", r.legalCap.toFixed(2) + "%");
+      html2 += row("row", "상한으로 바꿨을 때 보증금", fmt(Math.floor(r.amount * 12 / (r.legalCap / 100))) + "원");
+      rowsEl.innerHTML = html2;
+
+      footEl.innerHTML = "보증금 = " + fmt(r.amount) + " × 12 ÷ " + r.rate + "% = " + fmt(r.converted) + "원<br>" +
+        "임차인 입장에서는 이 금액을 은행에 맡겼을 때의 이자와 월세를 비교해 보세요.";
+      warnEl.style.display = "none";
+    }
+  }
+
+  baseEl.addEventListener("input", function () { syncRate(); render(); });
+  amountEl.addEventListener("input", render);
+  rateEl.addEventListener("input", render);
+  document.querySelectorAll('input[name="dir"]').forEach(function (el) {
+    el.addEventListener("change", function () { syncRate(); render(); });
+  });
+
+  syncRate();
+  render();
+})();
+</script>
+</body>
+</html>
