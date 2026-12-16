@@ -12,6 +12,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ["assets/ui.js"] + [
     "assets/tax-core.js", "assets/severance.js", "assets/unemployment.js", "assets/loan.js",
     "assets/savings.js", "assets/rent-convert.js", "assets/brokerage.js", "assets/dividend.js",
+    "assets/salary-rank.js", "assets/weekly-holiday.js", "assets/car-tax.js",
 ]
 
 PRELUDE = r"""
@@ -84,6 +85,16 @@ function __set(id, value) {
   var e = __els[id];
   if (e.tagName === "input" || e.tagName === "select") { e.value = value; return e.fire("input"); }
   return 0;
+}
+function __change(id, value) {
+  var e = __els[id];
+  if (e.tagName === "input" || e.tagName === "select") { e.value = value; return e.fire("change"); }
+  return 0;
+}
+function __toggle(id, on) {
+  var e = __els[id];
+  e.checked = !!on;
+  return e.fire("change");
 }
 function __radio(name, value) {
   var arr = __groups[name] || [];
@@ -234,6 +245,57 @@ CASES = [
         "steps": [("__set", "shares", "20000")],
         "after": [("dGross", "20,000,000원")],
     },
+    {
+        "page": "weekly-holiday.html",
+        "checks": [
+            ("wAmt", "82,560원"),
+            ("wWeek", "495,360원"),
+            ("wMonth", "2,156,880원"),
+            ("wStamp", "주휴 8시간"),
+            ("wFoot", "10,320원"),
+        ],
+        "steps": [("__set", "weeklyHours", "20")],
+        "after": [("wAmt", "41,280원"), ("wWeek", "247,680원"), ("wHours", "104시간")],
+    },
+    {
+        "page": "weekly-holiday.html",
+        "checks": [
+            ("wAmt", "82,560원"),
+        ],
+        "steps": [("__toggle", "attended", False)],
+        "after": [("wAmt", "0원"), ("wNote", "결근")],
+    },
+    {
+        "page": "car-tax.html",
+        "checks": [
+            ("cAmt", "2,100,000원"),
+            ("cRaw", "2,100,000원"),
+            ("cNote", "과세표준 30,000,000원"),
+            ("cEffective", "7.00%"),
+        ],
+        "steps": [("__change", "relief", "ev")],
+        "after": [("cAmt", "700,000원"), ("cRelief", "1,400,000원")],
+    },
+    {
+        "page": "car-tax.html",
+        "checks": [
+            ("cAmt", "2,100,000원"),
+        ],
+        "steps": [("__change", "type", "compact"), ("__set", "price", "1,650")],
+        "after": [("cAmt", "0원"), ("cRaw", "600,000원")],
+    },
+    {
+        "page": "salary-rank.html",
+        "checks": [
+            ("rTop", "상위 52.0%"),
+            ("rSub", "만 40세"),
+            ("rMedian", "389만원"),
+            ("rRows", "35.5%"),
+            ("distBody", "350~450만원"),
+        ],
+        "steps": [("__set", "salary", "12000")],
+        "after": [("rTop", "상위 6.3%"), ("distBody", "1,000만원 이상")],
+    },
 ]
 
 fail = 0
@@ -257,6 +319,10 @@ for case in CASES:
         try:
             if step[0] == "__radio":
                 ctx.eval("__radio(%s, %s)" % (json.dumps(step[1][0]), json.dumps(step[1][1])))
+            elif step[0] == "__change":
+                ctx.eval("__change(%s, %s)" % (json.dumps(step[1]), json.dumps(step[2])))
+            elif step[0] == "__toggle":
+                ctx.eval("__toggle(%s, %s)" % (json.dumps(step[1]), json.dumps(step[2])))
             else:
                 ctx.eval("__set(%s, %s)" % (json.dumps(step[1]), json.dumps(step[2])))
         except Exception as e:  # noqa: BLE001

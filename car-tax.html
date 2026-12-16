@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 자동차 취득세 계산기 | 승용 7%·경차·전기차·다자녀 감면</title>
+<meta name="description" content="차량 가격과 종류를 넣으면 2026년 취득세율(승용 7%, 경차 4%, 승합·화물 5%)과 경차 75만원·전기차 140만원·다자녀 감면을 반영한 납부할 취득세를 계산합니다.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/car-tax.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 자동차 취득세 계산기">
+<meta property="og:description" content="승용 7%·경차 4%·전기차 140만원·다자녀 감면까지 2026년 기준으로 취득세를 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/car-tax.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "자동차 취득세 계산기", "item": "https://cjm3570-dot.github.io/car-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "자동차 취득세는 몇 퍼센트인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 표준세율은 비영업용 승용자동차 7%, 경차(경형 승용) 4%, 비영업용 승합·화물 5%, 영업용 4%, 배기량 125cc 이하 이륜차 2%입니다(지방세법 제12조 제1항 제2호). 취득 원인(신차·중고차·증여·상속)이 달라도 세율은 같고, 과세표준만 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "신차 가격에 부가세가 포함되어 있는데 그대로 넣어도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 취득세 과세표준에서 부가가치세는 빠지므로, 안내받은 판매가격(부가세 포함)을 넣고 '부가세 포함'을 체크해야 합니다. 계산기가 1.1로 나눠 과세표준을 구합니다. 예를 들어 부가세 포함 3,300만원짜리 승용차의 과세표준은 3,000만원이고, 산출세액은 210만원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "하이브리드차도 취득세를 감면받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년에는 받을 수 없습니다. 하이브리드자동차 취득세 40만원 감면(지방세특례제한법 제66조 제3항)은 2024년 12월 31일로 일몰했습니다. 전기차·수소차 감면 대상이 아닌 하이브리드차는 일반 승용차와 같은 7%를 냅니다. 시중 계산기 중에는 아직 40만원 감면을 넣어 둔 곳이 있어 실제 납부액과 차이가 날 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "전기차 감면은 언제까지인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 31일까지 취득분에 적용됩니다. 산출세액이 140만원 이하면 전액 면제, 140만원을 넘으면 140만원을 공제합니다(지방세특례제한법 제66조 제4항). 연장 입법이 없으면 2027년 1월 1일 취득분부터는 감면이 없어집니다. 수소차는 2027년 12월 31일, 경차는 2027년 12월 31일까지입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "다자녀 감면은 조건이 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "가족관계등록부 기준 18세 미만 자녀가 3명 이상이면 취득세를 면제하고(6인 이하 승용차는 140만원 한도), 2명이면 50%를 경감합니다(6인 이하 승용차는 140만원 이하일 때 50%, 초과하면 70만원 공제). 가구당 먼저 신청하는 1대만 해당하고, 7~10인승 승용차·15인승 이하 승합차·1톤 이하 화물차는 전액 면제 또는 50% 경감입니다. 2027년 12월 31일까지 취득분이 대상입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "취득세 말고 등록할 때 또 무엇을 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "취득세와 별도로 증지(1,000~2,500원), 수입인지(3,000원 안팎), 번호판 교체비(1만~2만 8,500원), 지방자치단체별 공채 매입(지역·차종·배기량에 따라 다름)이 듭니다. 공채는 보통 즉시 할인 매도가 가능해 실제 부담은 액면가보다 적습니다. 이 계산기는 취득세만 계산합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1003549032202073"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="salary-rank.html">연봉 순위</a>
+      <a href="weekly-holiday.html">주휴수당</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출이자</a>
+      <a href="savings.html">예적금</a>
+      <a href="rent-convert.html">전월세</a>
+      <a href="brokerage.html">복비</a>
+      <a href="dividend.html">배당</a>
+      <a href="stock-avg.html">주식 평단가</a>
+      <a href="car-tax.html" aria-current="page">취등록세</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">차량 등록</p>
+    <h1>2026 자동차 취득세 계산기</h1>
+    <p class="lede">차량 가격과 종류를 고르면 취득세가 바로 나옵니다. 경차·전기차·수소차·다자녀 감면을 2026년에 실제로 유효한 한도로만 적용합니다.</p>
+    <ul class="hero-points">
+      <li>승용 7%·경차 4%</li>
+      <li>감면 한도 반영</li>
+      <li>부가세 제외 과세표준</li>
+    </ul>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>차량 정보</legend>
+        <label class="field" for="type">
+          <span class="field-label">차량 종류</span>
+          <select id="type">
+            <option value="sedan" selected>승용자동차 (7%)</option>
+            <option value="compact">경차·경형 승용 (4%)</option>
+            <option value="van">승합·화물 (5%)</option>
+            <option value="commercial">영업용 자동차 (4%)</option>
+            <option value="moto">이륜자동차 125cc 이하 (2%)</option>
+          </select>
+        </label>
+
+        <label class="field" for="price">
+          <span class="field-label">차량 가격</span>
+          <span class="input-wrap">
+            <input type="text" id="price" data-num inputmode="numeric" value="3,300" aria-describedby="priceHint">
+            <span class="unit">만원</span>
+          </span>
+        </label>
+        <p class="hint" id="priceHint">신차 계약서의 판매가격(부가세 포함)을 그대로 넣으세요. 중고차는 실제 취득가액과 시가표준액 중 큰 금액이 과세표준입니다.</p>
+
+        <div class="grid grid--2">
+          <div class="field">
+            <span class="field-label">부가가치세</span>
+            <label class="check" style="height:50px">
+              <input type="checkbox" id="vat" checked>
+              가격에 부가세 포함
+            </label>
+          </div>
+          <label class="field" for="seats">
+            <span class="field-label">승차정원 (다자녀 감면 판단)</span>
+            <select id="seats">
+              <option value="5" selected>6인 이하</option>
+              <option value="7">7~10인승</option>
+              <option value="11">11인승 이상</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>감면 선택</legend>
+        <label class="field" for="relief">
+          <span class="field-label">받을 수 있는 감면</span>
+          <select id="relief">
+            <option value="none" selected>감면 없음 (일반 승용)</option>
+            <option value="compact">경차 감면 (75만원 한도)</option>
+            <option value="ev">전기차 감면 (140만원 한도)</option>
+            <option value="hydrogen">수소차 감면 (140만원 한도)</option>
+            <option value="kids3">다자녀 3자녀 이상</option>
+            <option value="kids2">다자녀 2자녀</option>
+            <option value="hybrid">하이브리드 (감면 종료)</option>
+          </select>
+        </label>
+        <p class="hint">2026년에 실제로 유효한 감면만 넣었습니다. 경차를 골랐다면 감면도 '경차'로 맞춰 주세요.</p>
+      </fieldset>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title">납부할 취득세</p>
+          <p class="receipt-sub" id="cSub">계산 중</p>
+        </div>
+        <span class="stamp is-cool" id="cStamp">7%</span>
+      </div>
+      <p class="amount" id="cAmt">0<span class="unit-sm">원</span></p>
+      <p class="amount-note" id="cNote"></p>
+      <dl class="mini-stats">
+        <div><dt>산출세액</dt><dd class="v" id="cRaw">—</dd></div>
+        <div><dt>감면액</dt><dd class="v accent" id="cRelief">—</dd></div>
+        <div><dt>실효 부담률</dt><dd class="v" id="cEffective">—</dd></div>
+      </dl>
+      <dl class="rows" id="cRows"></dl>
+      <p class="receipt-foot" id="cFoot"></p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rate-h">
+    <h2 id="rate-h" class="section-head">2026년 자동차 취득세율</h2>
+    <p>취득세는 <strong>과세표준 × 세율</strong>로 계산합니다. 차량은 부동산과 달리 취득 원인(매매·증여·상속)에 따라 세율이 달라지지 않습니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>지방세법 제12조 제1항 제2호 표준세율</caption>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col" class="num">세율</th><th scope="col">비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">비영업용 승용자동차</th><td class="num">7%</td><td>가장 흔한 개인 승용차</td></tr>
+          <tr><th scope="row">경차(경형 승용)</th><td class="num">4%</td><td>배기량 1,000cc 미만, 길이 3.6m·너비 1.6m·높이 2.0m 이하</td></tr>
+          <tr><th scope="row">비영업용 승합·화물</th><td class="num">5%</td><td>11인승 이상 승합차, 화물차</td></tr>
+          <tr><th scope="row">영업용 자동차</th><td class="num">4%</td><td>택시·화물운송 등 사업용</td></tr>
+          <tr><th scope="row">이륜자동차(125cc 이하)</th><td class="num">2%</td><td>125cc 초과 이륜차는 5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">지방자치단체는 조례로 세율을 50% 범위에서 조정할 수 있습니다(지방세법 제14조). 이 계산기는 표준세율을 씁니다.</p>
+
+    <h3>2026년에 유효한 감면 한도</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>지방세특례제한법 기준</caption>
+        <thead>
+          <tr><th scope="col">감면</th><th scope="col">내용</th><th scope="col">일몰</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">경차</th><td>75만원 한도 (세액이 75만원 이하면 면제)</td><td>2027-12-31</td></tr>
+          <tr><th scope="row">전기차</th><td>140만원 한도</td><td>2026-12-31</td></tr>
+          <tr><th scope="row">수소차</th><td>140만원 한도 (수소 화물차는 50% 경감)</td><td>2027-12-31</td></tr>
+          <tr><th scope="row">다자녀 3자녀 이상</th><td>면제 (6인 이하 승용은 140만원 한도)</td><td>2027-12-31</td></tr>
+          <tr><th scope="row">다자녀 2자녀</th><td>50% 경감 (6인 이하 승용은 70만원 한도)</td><td>2027-12-31</td></tr>
+          <tr><th scope="row">하이브리드</th><td>감면 없음 (40만원 한도 감면이 2024-12-31 일몰)</td><td>종료</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>하이브리드 40만원 감면은 끝났습니다.</strong> 지방세특례제한법 제66조 제3항의 하이브리드자동차 취득세 감면은 2024년 12월 31일로 일몰했고, 2026년에는 근거가 없습니다. 전기차·수소차 요건을 갖춘 차가 아니라면 하이브리드도 승용차와 같은 7%입니다. 아직 40만원을 빼 주는 계산기가 있어 등록 창구에서 금액이 달라지는 일이 생깁니다.</p>
+    </div>
+
+    <div class="callout amber">
+      <p><strong>최소납부세제.</strong> 감면율이 100%인 면제라도 산출세액이 200만원을 넘으면 15%를 냅니다(지방세특례제한법 제177조의2). 다자녀 3자녀 이상으로 7~10인승 승용차를 살 때 실제로 걸리는 경우가 있습니다. 산출세액 200만원 이하는 적용하지 않고, 전기·수소차·장애인·국가유공자 감면은 대상이 아닙니다.</p>
+    </div>
+
+    <h3>과세표준은 어떻게 정해지나</h3>
+    <ul>
+      <li><strong>신차</strong> — 판매가격에서 부가가치세를 뺀 금액입니다. 3,300만원(부가세 포함)이면 과세표준은 3,000만원입니다.</li>
+      <li><strong>중고차</strong> — 실제 취득가액과 시가표준액 중 큰 금액입니다. 싸게 적어 내도 시가표준액 아래로는 내려가지 않습니다.</li>
+      <li><strong>증여·상속</strong> — 시가표준액이 과세표준입니다.</li>
+      <li><strong>50만원 이하</strong> — 취득가액이 50만원 이하이면 취득세를 부과하지 않습니다.</li>
+    </ul>
+
+    <h3>취득세 말고 드는 돈</h3>
+    <p>등록할 때 취득세 외에 증지 1,000~2,500원, 수입인지 3,000원 안팎, 번호판 교체비 1만~2만 8,500원, 지역별 공채 매입이 붙습니다. 공채는 즉시 할인 매도가 가능해 실제 부담은 액면가보다 적지만, 지방자치단체 조례에 따라 금액이 다르니 등록 전에 관할 등록사업소에 확인하는 편이 정확합니다.</p>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>자동차 취득세는 몇 퍼센트인가요?</summary>
+        <div class="a"><p>2026년 표준세율은 비영업용 승용자동차 7%, 경차(경형 승용) 4%, 비영업용 승합·화물 5%, 영업용 4%, 배기량 125cc 이하 이륜차 2%입니다(지방세법 제12조 제1항 제2호). 취득 원인(신차·중고차·증여·상속)이 달라도 세율은 같고, 과세표준만 달라집니다.</p></div>
+      </details>
+      <details>
+        <summary>신차 가격에 부가세가 포함되어 있는데 그대로 넣어도 되나요?</summary>
+        <div class="a"><p>아니요. 취득세 과세표준에서 부가가치세는 빠지므로, 안내받은 판매가격(부가세 포함)을 넣고 '부가세 포함'을 체크해야 합니다. 계산기가 1.1로 나눠 과세표준을 구합니다.</p><p>예를 들어 부가세 포함 3,300만원짜리 승용차의 과세표준은 3,000만원이고, 산출세액은 210만원입니다.</p></div>
+      </details>
+      <details>
+        <summary>하이브리드차도 취득세를 감면받을 수 있나요?</summary>
+        <div class="a"><p>2026년에는 받을 수 없습니다. 하이브리드자동차 취득세 40만원 감면(지방세특례제한법 제66조 제3항)은 2024년 12월 31일로 일몰했습니다. 전기차·수소차 감면 대상이 아닌 하이브리드차는 일반 승용차와 같은 7%를 냅니다.</p><p>시중 계산기 중에는 아직 40만원 감면을 넣어 둔 곳이 있어 실제 납부액과 차이가 날 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>전기차 감면은 언제까지인가요?</summary>
+        <div class="a"><p>2026년 12월 31일까지 취득분에 적용됩니다. 산출세액이 140만원 이하면 전액 면제, 140만원을 넘으면 140만원을 공제합니다(지방세특례제한법 제66조 제4항).</p><p>연장 입법이 없으면 2027년 1월 1일 취득분부터는 감면이 없어집니다. 수소차는 2027년 12월 31일, 경차는 2027년 12월 31일까지입니다.</p></div>
+      </details>
+      <details>
+        <summary>다자녀 감면은 조건이 어떻게 되나요?</summary>
+        <div class="a"><p>가족관계등록부 기준 18세 미만 자녀가 3명 이상이면 취득세를 면제하고(6인 이하 승용차는 140만원 한도), 2명이면 50%를 경감합니다(6인 이하 승용차는 140만원 이하일 때 50%, 초과하면 70만원 공제).</p><p>가구당 먼저 신청하는 1대만 해당하고, 7~10인승 승용차·15인승 이하 승합차·1톤 이하 화물차는 전액 면제 또는 50% 경감입니다. 2027년 12월 31일까지 취득분이 대상입니다.</p></div>
+      </details>
+      <details>
+        <summary>취득세 말고 등록할 때 또 무엇을 내나요?</summary>
+        <div class="a"><p>취득세와 별도로 증지(1,000~2,500원), 수입인지(3,000원 안팎), 번호판 교체비(1만~2만 8,500원), 지방자치단체별 공채 매입(지역·차종·배기량에 따라 다름)이 듭니다. 공채는 보통 즉시 할인 매도가 가능해 실제 부담은 액면가보다 적습니다. 이 계산기는 취득세만 계산합니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">함께 쓰면 좋은 계산기</h2>
+    <div class="also">
+      <a href="salary.html">월급 실수령액 <span>할부·유지비 여력</span></a>
+      <a href="loan.html">자동차 할부 이자 <span>원리금균등</span></a>
+      <a href="year-end-tax.html">연말정산 <span>차량 관련 공제</span></a>
+      <a href="savings.html">목돈 마련 <span>세후 이자</span></a>
+    </div>
+  </section>
+
+  <section class="feedback" aria-labelledby="feedback-h">
+    <div class="feedback-box">
+      <h2 id="feedback-h" class="section-head">💬 오류 제보 · 새 계산기 요청</h2>
+      <p class="feedback-lede">계산 결과가 이상하거나 이런 계산기가 있었으면 싶으면 알려 주세요. 아래 버튼을 누르면 GitHub 이슈 작성 창이 열리고, 제목에 '<strong>자동차 취득세 계산기</strong>' 표시가 자동으로 붙습니다.</p>
+      <div class="feedback-actions">
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=bug&amp;title=[오류제보]+자동차+취득세+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">🐞</span><span>계산 오류 제보</span></a>
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[개선요청]+자동차+취득세+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">💡</span><span>기능 개선 의견</span></a>
+        <a class="fb-btn fb-btn--accent" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[새계산기]+원하는+계산기+이름" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">➕</span><span>새 계산기 요청</span></a>
+      </div>
+      <p class="hint">올리려면 GitHub 로그인이 필요합니다. 주민등록번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="salary-rank.html">연봉 순위</a></li>
+      <li><a href="weekly-holiday.html">주휴수당</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="severance.html">퇴직금</a></li>
+      <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="loan.html">대출이자</a></li>
+      <li><a href="savings.html">예적금</a></li>
+      <li><a href="rent-convert.html">전월세 전환</a></li>
+      <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="dividend.html">배당소득</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="car-tax.html">자동차 취득세</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 2026년 기준 세율·감면 한도를 반영한 예상치이며, 지방자치단체 조례와 등록 부대비용에 따라 달라질 수 있습니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js?v=20261216a"></script>
+<script src="assets/car-tax.js?v=20261216a"></script>
+<script>
+(function () {
+  "use strict";
+  var typeEl = document.getElementById("type");
+  var priceEl = document.getElementById("price");
+  var vatEl = document.getElementById("vat");
+  var reliefEl = document.getElementById("relief");
+  var seatsEl = document.getElementById("seats");
+
+  UI.bindNumberInputs(document);
+
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function man(n) { return UI.comma(Math.round(n / 10000)) + "만원"; }
+  function row(cls, k, v, tone) {
+    return '<div class="' + cls + '"><dt class="k">' + k + '</dt><dd class="v ' + (tone || "") + '">' + v + '</dd></div>';
+  }
+
+  // 경차를 고르면 감면도 경차로 맞춰 준다 (경차 = 4% + 75만원 한도)
+  typeEl.addEventListener("change", function () {
+    if (typeEl.value === "compact" && reliefEl.value === "none") reliefEl.value = "compact";
+    render();
+  });
+
+  function render() {
+    var r = CarTaxCalc.compute({
+      price: UI.num(priceEl.value) * 10000,
+      vatIncluded: vatEl.checked,
+      type: typeEl.value,
+      relief: reliefEl.value,
+      seats: Number(seatsEl.value)
+    });
+
+    var amtEl = document.getElementById("cAmt");
+    var rowsEl = document.getElementById("cRows");
+    var subEl = document.getElementById("cSub");
+    var noteEl = document.getElementById("cNote");
+    var footEl = document.getElementById("cFoot");
+    var stampEl = document.getElementById("cStamp");
+
+    if (!r.valid) {
+      amtEl.innerHTML = '0<span class="unit-sm">원</span>';
+      rowsEl.innerHTML = row("row", "차량 가격을 입력해 주세요", "");
+      subEl.textContent = "";
+      noteEl.textContent = "";
+      footEl.textContent = "";
+      stampEl.textContent = "—";
+      document.getElementById("cRaw").textContent = "—";
+      document.getElementById("cRelief").textContent = "—";
+      document.getElementById("cEffective").textContent = "—";
+      return;
+    }
+
+    amtEl.innerHTML = fmt(r.payable) + '<span class="unit-sm">원</span>';
+    subEl.textContent = r.typeLabel + " · " + man(r.price) + (r.vatIncluded ? " (부가세 포함)" : " (부가세 별도)");
+    stampEl.textContent = (r.rate * 100) + "%";
+    stampEl.className = r.reliefAmount > 0 ? "stamp is-cool" : "stamp";
+
+    document.getElementById("cRaw").textContent = fmt(r.rawTax) + "원";
+    document.getElementById("cRelief").textContent = r.reliefAmount > 0 ? "−" + fmt(r.reliefAmount) + "원" : "없음";
+    var effective = r.base > 0 ? r.payable / r.base * 100 : 0;
+    document.getElementById("cEffective").textContent = effective.toFixed(2) + "%";
+
+    noteEl.textContent = "과세표준 " + fmt(r.base) + "원 × " + (r.rate * 100) + "% = 산출세액 " +
+      fmt(r.rawTax) + "원" + (r.reliefAmount > 0 ? " · " + r.reliefLabel + " " + fmt(r.reliefAmount) + "원 반영" : "");
+
+    var html = "";
+    html += row("row", "차량 가격", fmt(r.price) + "원");
+    if (r.vatIncluded) html += row("row", "부가세 제외 (−10%)", "−" + fmt(r.price - r.base) + "원", "minus");
+    html += row("row", "과세표준", fmt(r.base) + "원");
+    html += row("row", "세율", (r.rate * 100) + "% (" + r.typeLabel + ")");
+    html += row("group", "세액 계산", "", "");
+    html += row("row", "산출세액", fmt(r.rawTax) + "원");
+    html += row("row", "감면 (" + r.reliefLabel + ")", r.reliefAmount > 0 ? "−" + fmt(r.reliefAmount) + "원" : "0원", "minus");
+    html += row("row total", "납부할 취득세", fmt(r.payable) + "원", "plus");
+    rowsEl.innerHTML = html;
+
+    var foot = "산출세액 = 과세표준 × " + (r.rate * 100) + "%" +
+      (r.reliefLaw ? " · 감면 근거 " + r.reliefLaw + (r.reliefUntil ? " (일몰 " + r.reliefUntil + ")" : "") : "");
+    if (r.notes.length) foot += "<br>" + r.notes.join("<br>");
+    footEl.innerHTML = foot;
+  }
+
+  [priceEl].forEach(function (el) { el.addEventListener("input", render); });
+  [vatEl, reliefEl, seatsEl].forEach(function (el) { el.addEventListener("change", render); });
+  typeEl.addEventListener("change", render);
+
+  render();
+})();
+</script>
+</body>
+</html>

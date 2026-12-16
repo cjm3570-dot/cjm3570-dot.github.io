@@ -10,15 +10,17 @@ import quickjs
 root = pathlib.Path(__file__).resolve().parent.parent
 
 CALCS = [
-    "year-end-tax.html", "salary.html", "severance.html", "unemployment.html",
+    "year-end-tax.html", "salary.html", "salary-rank.html", "weekly-holiday.html",
+    "severance.html", "unemployment.html",
     "loan.html", "savings.html", "rent-convert.html", "brokerage.html",
-    "dividend.html", "stock-avg.html",
+    "dividend.html", "stock-avg.html", "car-tax.html",
 ]
 pages = ["index.html"] + CALCS + ["privacy.html"]
 assets = [
     "style.css", "ui.js", "tax-core.js", "salary.js", "year-end-tax.js", "stock-avg.js",
     "severance.js", "unemployment.js", "loan.js", "savings.js",
     "rent-convert.js", "brokerage.js", "dividend.js",
+    "salary-rank.js", "weekly-holiday.js", "car-tax.js",
 ]
 problems = []
 
@@ -113,15 +115,15 @@ for page in pages:
     check(d and 60 <= len(d.group(1)) <= 200 if d else False,
           f"  description 길이 {len(d.group(1)) if d else 0}자 (60~200자)")
 
-print("\n[H] 내비게이션·푸터 일관성 (모든 페이지에 10종 링크)")
+print("\n[H] 내비게이션·푸터 일관성 (모든 페이지에 %d종 링크)" % len(CALCS))
 for page in pages:
     html = (root / page).read_text(encoding="utf-8")
     nav = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', html, re.S)
     foot = re.search(r'<ul class="footer-links">(.*?)</ul>', html, re.S)
     nav_missing = [c for c in CALCS if not nav or (c not in nav.group(1))]
     foot_missing = [c for c in CALCS if not foot or (c not in foot.group(1))]
-    check(not nav_missing, f"{page} 상단 내비 10종" + (f" (없음: {nav_missing})" if nav_missing else ""))
-    check(not foot_missing, f"{page} 푸터 10종" + (f" (없음: {foot_missing})" if foot_missing else ""))
+    check(not nav_missing, f"{page} 상단 내비 {len(CALCS)}종" + (f" (없음: {nav_missing})" if nav_missing else ""))
+    check(not foot_missing, f"{page} 푸터 {len(CALCS)}종" + (f" (없음: {foot_missing})" if foot_missing else ""))
     cur = re.findall(r'aria-current="page"', html)
     check(len(cur) <= 1, f"{page} aria-current {len(cur)}개")
 
@@ -141,14 +143,15 @@ for c in CALCS:
     if c == "stock-avg.html":
         continue
     check(f'href="{c}"' in html, f"index.html 카드 → {c}")
-for needle in ["2026 연말정산", "실수령액", "퇴직금", "실업급여", "대출이자", "예적금",
-               "전월세", "중개수수료", "배당소득", "개인정보처리방침", "이용안내"]:
+for needle in ["2026 연말정산", "실수령액", "연봉 순위", "주휴수당", "퇴직금", "실업급여", "대출이자", "예적금",
+               "전월세", "중개수수료", "배당소득", "자동차 취득세", "개인정보처리방침", "이용안내"]:
     check(needle in html, f"index.html 에 '{needle}' 포함")
-check("10종" in html or "10개" in html, "index.html 계산기 개수 표기")
+check("13종" in html or "13개" in html, "index.html 계산기 개수 표기")
 
 print("\n[K] 계산기 페이지별 계산 기준·활용 팁·FAQ 섹션")
 NEW_CALCS = ["severance.html", "unemployment.html", "loan.html", "savings.html",
-             "rent-convert.html", "brokerage.html", "dividend.html"]
+             "rent-convert.html", "brokerage.html", "dividend.html",
+             "salary-rank.html", "weekly-holiday.html", "car-tax.html"]
 for page in CALCS:
     html = (root / page).read_text(encoding="utf-8")
     has_faq = 'class="faq"' in html
@@ -173,6 +176,9 @@ PAGE_NAMES = {
     "brokerage.html": "중개수수료 계산기",
     "dividend.html": "배당소득 계산기",
     "stock-avg.html": "주식 평단가 계산기",
+    "salary-rank.html": "나이별 연봉 순위 계산기",
+    "weekly-holiday.html": "주휴수당 계산기",
+    "car-tax.html": "자동차 취득세 계산기",
 }
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 for page in ["index.html"] + CALCS:

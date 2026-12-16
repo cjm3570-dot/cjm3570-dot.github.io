@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나이별 연봉 순위 계산기 | 또래에서 상위 몇 %인지 확인</title>
+<meta name="description" content="만 나이와 연봉을 넣으면 국가데이터처 임금근로일자리 소득 통계(2024년 12월)로 같은 연령대에서 상위 몇 %인지 추정해 보여 줍니다. 연령대별 중위·평균 월급과 소득구간 분포 포함.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/salary-rank.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="나이별 연봉 순위 계산기">
+<meta property="og:description" content="같은 나이 또래에서 내 연봉이 상위 몇 %인지 공식 통계로 추정합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/salary-rank.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=20261216a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "똑똑한 생활계산기", "item": "https://cjm3570-dot.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "나이별 연봉 순위 계산기", "item": "https://cjm3570-dot.github.io/salary-rank.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "상위 %가 정확한 순위인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "정확한 개인 순위가 아니라 추정값입니다. 통계청(국가데이터처)은 소득을 10개 구간으로만 공개하기 때문에, 구간 안에서 균등하게 분포한다고 보고 선형 보간해 상위 %를 구합니다. 같은 구간에 들어간 사람들은 모두 같은 값 근처로 표시되므로, '대략 이 정도 위치'로 읽어 주세요. 공식 중위소득 지점이 정확히 50%가 되도록 구간을 한 번 더 나누어 보정했습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 통계를 썼나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국가데이터처가 2026년 2월 23일 발표한 「2024년 임금근로일자리 소득(보수) 결과」입니다. 2024년 12월 한 달 동안 임금근로일자리에서 받은 세전 보수를 기준으로, 통계표 7의 5세 단위 소득구간 분포와 통계표 8의 연령별 평균·중위소득을 그대로 옮겨 계산했습니다. 전체 근로자 평균은 375만원, 중위는 288만원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "연봉과 월급 중 무엇을 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "연봉을 넣으면 12로 나눠 월 보수로 바꿔 비교합니다. 통계가 '12월 한 달 보수'이므로 상여금이 몰려 나오는 회사라면 연봉÷12와 12월 월급이 달라 차이가 날 수 있습니다. 출장비·유류비 같은 실비와 비과세 소득은 통계에서 빠져 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "평균과 중위소득 중 무엇을 봐야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "내 위치를 볼 때는 중위소득이 낫습니다. 평균은 월급이 아주 많은 소수가 끌어올리기 때문입니다. 전체 근로자 평균은 375만원인데 중위는 288만원으로 87만원 차이가 나고, 50대는 평균 445만원·중위 324만원으로 차이가 121만원까지 벌어집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "20대는 왜 평균이 중위보다 낮나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "20~24세는 평균 200만원, 중위 210만원으로 평균이 더 낮습니다. 이 연령대는 아르바이트·단시간 일자리 비중이 커서 낮은 구간에 사람이 몰려 있고, 고소득으로 길게 늘어지는 꼬리가 짧기 때문입니다. 25세부터는 다시 평균이 중위보다 높아집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "은퇴자나 자영업자는 어떻게 비교하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 통계는 임금근로일자리, 즉 회사 등에서 보수를 받고 일한 자리만 셉니다. 자영업 소득, 특수형태근로종사자(보험설계사·대리기사 등) 소득, 연금은 빠져 있습니다. 그래서 65세 이상 구간의 중위소득이 실제 생활 수준보다 낮게 보일 수 있고, 자영업자와 비교할 때도 이 점을 감안해야 합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1003549032202073"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+    <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="salary-rank.html" aria-current="page">연봉 순위</a>
+      <a href="weekly-holiday.html">주휴수당</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="loan.html">대출이자</a>
+      <a href="savings.html">예적금</a>
+      <a href="rent-convert.html">전월세</a>
+      <a href="brokerage.html">복비</a>
+      <a href="dividend.html">배당</a>
+      <a href="stock-avg.html">주식 평단가</a>
+      <a href="car-tax.html">취등록세</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">또래 비교</p>
+    <h1>나이별 연봉 순위 계산기</h1>
+    <p class="lede">내 연봉이 같은 나이 또래에서 상위 몇 %인지 공식 통계로 추정합니다. 평균에 휘둘리지 않도록 중위소득과 소득구간 분포를 함께 보여 줍니다.</p>
+    <ul class="hero-points">
+      <li>국가데이터처 공식 통계</li>
+      <li>5세 단위 연령대</li>
+      <li>중위소득 기준 비교</li>
+    </ul>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>내 정보</legend>
+        <div class="grid grid--2">
+          <label class="field" for="age">
+            <span class="field-label">만 나이</span>
+            <span class="input-wrap">
+              <input type="text" id="age" data-num inputmode="numeric" value="40" aria-describedby="ageHint">
+              <span class="unit">세</span>
+            </span>
+          </label>
+          <label class="field" for="salary">
+            <span class="field-label">연봉 (세전)</span>
+            <span class="input-wrap">
+              <input type="text" id="salary" data-num inputmode="numeric" value="4,500">
+              <span class="unit">만원</span>
+            </span>
+          </label>
+        </div>
+        <p class="hint" id="ageHint">통계는 5세 단위(20~24세, 25~29세 …)로 공개되어 있어, 입력한 나이가 속한 구간으로 비교합니다. 연봉은 12로 나눠 12월 한 달 보수와 비교합니다.</p>
+      </fieldset>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title">또래 중 내 위치</p>
+          <p class="receipt-sub" id="rSub">계산 중</p>
+        </div>
+        <span class="stamp is-cool" id="rStamp">—</span>
+      </div>
+      <p class="amount" id="rTop">상위 0<span class="unit-sm">%</span></p>
+      <p class="amount-note" id="rNote"></p>
+      <dl class="mini-stats">
+        <div><dt>연령대 중위 월급</dt><dd class="v" id="rMedian">—</dd></div>
+        <div><dt>연령대 평균 월급</dt><dd class="v" id="rMean">—</dd></div>
+        <div><dt>중위 대비</dt><dd class="v accent" id="rTimes">—</dd></div>
+      </dl>
+      <dl class="rows" id="rRows"></dl>
+      <p class="receipt-foot" id="rFoot"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="dist-h">
+    <h2 id="dist-h" class="section-head">내 연령대 소득구간 분포</h2>
+    <p class="section-head" style="margin-bottom:12px">같은 연령대 사람들이 어느 구간에 얼마나 몰려 있는지 봅니다. 내가 들어간 구간을 굵게 표시합니다.</p>
+    <div class="table-scroll">
+      <table class="compact">
+        <caption id="distCap">2024년 12월, 세전 월 보수 기준</caption>
+        <thead>
+          <tr><th scope="col">월 보수 구간</th><th scope="col" class="num">비중</th><th scope="col" class="num">누적</th></tr>
+        </thead>
+        <tbody id="distBody">
+          <tr><td colspan="3">나이를 입력하면 표시됩니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="how-h">
+    <h2 id="how-h" class="section-head">상위 %는 이렇게 구합니다</h2>
+    <ol>
+      <li>입력한 연봉을 12로 나눠 <strong>월 보수</strong>로 바꿉니다.</li>
+      <li>만 나이가 속한 <strong>5세 단위 연령대</strong>를 고릅니다.</li>
+      <li>그 연령대의 <strong>소득구간 분포</strong>에서 내 월 보수가 들어간 구간을 찾고, 구간 안에서의 위치를 비례로 계산해 <strong>누적 하위 비율</strong>을 구합니다. 공식 중위소득 지점이 정확히 50%가 되도록 구간을 한 번 더 나누어 보정합니다.</li>
+      <li>100에서 그 값을 빼면 <strong>상위 %</strong>입니다. 전체 근로자 분포로도 같은 계산을 해 함께 보여 줍니다.</li>
+    </ol>
+    <p class="hint">1,000만원 이상 구간은 통계가 "1,000만원 이상"으로 열려 있어, 그 구간 안에서는 소득이 높아질수록 비중이 반비례로 줄어든다고 보고 근사합니다. 아주 높은 연봉에서는 상위 %가 실제보다 조금 크게(보수적으로) 나올 수 있습니다.</p>
+
+    <h3>연령대별 평균·중위 월급 (2024년 12월)</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>국가데이터처 「2024년 임금근로일자리 소득(보수) 결과」 통계표 8</caption>
+        <thead>
+          <tr><th scope="col">연령대</th><th scope="col" class="num">평균</th><th scope="col" class="num">중위</th><th scope="col" class="num">중위÷평균</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">19세 이하</th><td class="num">95만원</td><td class="num">62만원</td><td class="num">65%</td></tr>
+          <tr><th scope="row">20~24세</th><td class="num">200만원</td><td class="num">210만원</td><td class="num">105%</td></tr>
+          <tr><th scope="row">25~29세</th><td class="num">304만원</td><td class="num">284만원</td><td class="num">93%</td></tr>
+          <tr><th scope="row">30~34세</th><td class="num">368만원</td><td class="num">333만원</td><td class="num">90%</td></tr>
+          <tr><th scope="row">35~39세</th><td class="num">430만원</td><td class="num">372만원</td><td class="num">87%</td></tr>
+          <tr><th scope="row">40~44세</th><td class="num">464만원</td><td class="num">389만원</td><td class="num">84%</td></tr>
+          <tr><th scope="row">45~49세</th><td class="num">474만원</td><td class="num">368만원</td><td class="num">78%</td></tr>
+          <tr><th scope="row">50~54세</th><td class="num">464만원</td><td class="num">324만원</td><td class="num">70%</td></tr>
+          <tr><th scope="row">55~59세</th><td class="num">424만원</td><td class="num">287만원</td><td class="num">68%</td></tr>
+          <tr><th scope="row">60~64세</th><td class="num">319만원</td><td class="num">230만원</td><td class="num">72%</td></tr>
+          <tr><th scope="row">65~69세</th><td class="num">253만원</td><td class="num">200만원</td><td class="num">79%</td></tr>
+          <tr><th scope="row">70세 이상</th><td class="num">165만원</td><td class="num">90만원</td><td class="num">55%</td></tr>
+          <tr><th scope="row">전체</th><td class="num">375만원</td><td class="num">288만원</td><td class="num">77%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>이 숫자를 읽는 법</h3>
+    <ul>
+      <li><strong>중위소득부터 보세요.</strong> 같은 나이의 한가운데 사람이 얼마 받는지가 내 위치를 가장 잘 보여 줍니다. 평균은 소수가 끌어올립니다.</li>
+      <li><strong>40대 중반이 정점입니다.</strong> 평균은 45~49세(474만원)가 가장 높고, 중위는 40~44세(389만원)가 가장 높습니다. 50대부터는 같은 나이 안에서도 격차가 커져 중위가 빠르게 내려갑니다.</li>
+      <li><strong>연봉 협상에는 연령대 중위를 기준점으로</strong> 쓰세요. 같은 구간 안에서 위쪽으로 한 칸(예: 350~450만원 → 450~550만원) 옮기는 것이 현실적인 목표입니다.</li>
+      <li><strong>상여·성과급이 몰린 달</strong>은 12월 보수와 차이가 납니다. 연간 총액을 12로 나눈 값으로 비교하면 흐름을 보기 좋습니다.</li>
+    </ul>
+
+    <div class="callout warn">
+      <p><strong>이 통계가 담지 않는 것.</strong> 자영업·프리랜서 소득, 연금, 실비(출장비·유류비), 비과세 소득은 빠져 있습니다. 사람이 아니라 일자리 단위로 세므로 한 사람이 두 곳에서 일하면 두 번 집계됩니다. 2025년 귀속 결과는 아직 발표되지 않아 2024년 12월 기준을 씁니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>상위 %가 정확한 순위인가요?</summary>
+        <div class="a"><p>정확한 개인 순위가 아니라 추정값입니다. 통계청(국가데이터처)은 소득을 10개 구간으로만 공개하기 때문에, 구간 안에서 균등하게 분포한다고 보고 선형 보간해 상위 %를 구합니다. 같은 구간에 들어간 사람들은 모두 같은 값 근처로 표시되므로, '대략 이 정도 위치'로 읽어 주세요.</p><p>공식 중위소득 지점이 정확히 50%가 되도록 구간을 한 번 더 나누어 보정했습니다.</p></div>
+      </details>
+      <details>
+        <summary>어떤 통계를 썼나요?</summary>
+        <div class="a"><p>국가데이터처가 2026년 2월 23일 발표한 「2024년 임금근로일자리 소득(보수) 결과」입니다. 2024년 12월 한 달 동안 임금근로일자리에서 받은 세전 보수를 기준으로, 통계표 7의 5세 단위 소득구간 분포와 통계표 8의 연령별 평균·중위소득을 그대로 옮겨 계산했습니다.</p><p>전체 근로자 평균은 375만원, 중위는 288만원입니다.</p></div>
+      </details>
+      <details>
+        <summary>연봉과 월급 중 무엇을 넣나요?</summary>
+        <div class="a"><p>연봉을 넣으면 12로 나눠 월 보수로 바꿔 비교합니다. 통계가 '12월 한 달 보수'이므로 상여금이 몰려 나오는 회사라면 연봉÷12와 12월 월급이 달라 차이가 날 수 있습니다. 출장비·유류비 같은 실비와 비과세 소득은 통계에서 빠져 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>평균과 중위소득 중 무엇을 봐야 하나요?</summary>
+        <div class="a"><p>내 위치를 볼 때는 중위소득이 낫습니다. 평균은 월급이 아주 많은 소수가 끌어올리기 때문입니다. 전체 근로자 평균은 375만원인데 중위는 288만원으로 87만원 차이가 나고, 50대는 평균 445만원·중위 324만원으로 차이가 121만원까지 벌어집니다.</p></div>
+      </details>
+      <details>
+        <summary>20대는 왜 평균이 중위보다 낮나요?</summary>
+        <div class="a"><p>20~24세는 평균 200만원, 중위 210만원으로 평균이 더 낮습니다. 이 연령대는 아르바이트·단시간 일자리 비중이 커서 낮은 구간에 사람이 몰려 있고, 고소득으로 길게 늘어지는 꼬리가 짧기 때문입니다. 25세부터는 다시 평균이 중위보다 높아집니다.</p></div>
+      </details>
+      <details>
+        <summary>은퇴자나 자영업자는 어떻게 비교하나요?</summary>
+        <div class="a"><p>이 통계는 임금근로일자리, 즉 회사 등에서 보수를 받고 일한 자리만 셉니다. 자영업 소득, 특수형태근로종사자(보험설계사·대리기사 등) 소득, 연금은 빠져 있습니다. 그래서 65세 이상 구간의 중위소득이 실제 생활 수준보다 낮게 보일 수 있고, 자영업자와 비교할 때도 이 점을 감안해야 합니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">함께 쓰면 좋은 계산기</h2>
+    <div class="also">
+      <a href="salary.html">월급 실수령액 <span>세후 금액</span></a>
+      <a href="year-end-tax.html">연말정산 <span>환급금</span></a>
+      <a href="weekly-holiday.html">주휴수당 <span>시급 점검</span></a>
+      <a href="dividend.html">배당소득 <span>금융소득</span></a>
+    </div>
+  </section>
+
+  <section class="feedback" aria-labelledby="feedback-h">
+    <div class="feedback-box">
+      <h2 id="feedback-h" class="section-head">💬 오류 제보 · 새 계산기 요청</h2>
+      <p class="feedback-lede">계산 결과가 이상하거나 이런 계산기가 있었으면 싶으면 알려 주세요. 아래 버튼을 누르면 GitHub 이슈 작성 창이 열리고, 제목에 '<strong>나이별 연봉 순위 계산기</strong>' 표시가 자동으로 붙습니다.</p>
+      <div class="feedback-actions">
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=bug&amp;title=[오류제보]+나이별+연봉+순위+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">🐞</span><span>계산 오류 제보</span></a>
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[개선요청]+나이별+연봉+순위+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">💡</span><span>기능 개선 의견</span></a>
+        <a class="fb-btn fb-btn--accent" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[새계산기]+원하는+계산기+이름" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">➕</span><span>새 계산기 요청</span></a>
+      </div>
+      <p class="hint">올리려면 GitHub 로그인이 필요합니다. 주민등록번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+    <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="salary-rank.html">연봉 순위</a></li>
+      <li><a href="weekly-holiday.html">주휴수당</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="severance.html">퇴직금</a></li>
+      <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="loan.html">대출이자</a></li>
+      <li><a href="savings.html">예적금</a></li>
+      <li><a href="rent-convert.html">전월세 전환</a></li>
+      <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="dividend.html">배당소득</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="car-tax.html">자동차 취득세</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">상위 %는 국가데이터처 임금근로일자리 소득 통계(2024년 12월)의 소득구간 분포로 추정한 값이며, 공식 순위가 아닙니다. 금융·투자 자문이 아닙니다.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js?v=20261216a"></script>
+<script src="assets/salary-rank.js?v=20261216a"></script>
+<script>
+(function () {
+  "use strict";
+  var ageEl = document.getElementById("age");
+  var salaryEl = document.getElementById("salary");
+
+  UI.bindNumberInputs(document);
+
+  function man(n) { return UI.comma(Math.round(n / 10000)) + "만원"; }
+
+  function tip(r) {
+    var top = r.topPercent;
+    if (top <= 5) return "같은 연령대에서 손꼽히는 수준입니다. 이직 제안을 비교할 때도 이 기준을 쓰세요.";
+    if (top <= 20) return "같은 연령대 상위 20% 안입니다. 연봉 협상에서 자신 있게 기준을 제시할 수 있는 위치입니다.";
+    if (top <= 40) return "또래 중위보다 높은 편입니다. 다음 구간(예: 350~450만원 → 450~550만원)을 목표로 잡아 보세요.";
+    if (top <= 60) return "또래의 한가운데 근처입니다. 중위소득과 비슷하니, 업무 범위와 근속을 함께 보며 협상 여지를 확인해 보세요.";
+    if (top <= 80) return "또래 중위보다 낮은 편입니다. 시급·수당 누락이 없는지, 주휴수당이 빠지지 않았는지 먼저 확인해 보세요.";
+    return "또래 하위 20% 수준입니다. 최저임금(2026년 시급 10,320원) 미달 여부와 근무시간 대비 급여를 점검해 보세요.";
+  }
+
+  function renderDist(r) {
+    var body = document.getElementById("distBody");
+    var cap = document.getElementById("distCap");
+    cap.textContent = "2024년 12월, " + r.bandLabel + " (세전 월 보수)";
+    var cum = 0;
+    var html = "";
+    for (var i = 0; i < r.bandDist.length; i++) {
+      cum += r.bandDist[i];
+      var mine = i === r.myBucket;
+      html += "<tr" + (mine ? ' style="font-weight:800;background:var(--accent-soft)"' : "") + ">" +
+        "<td>" + r.bucketLabels[i] + (mine ? " ← 내 구간" : "") + "</td>" +
+        "<td class=\"num\">" + r.bandDist[i].toFixed(1) + "%</td>" +
+        "<td class=\"num\">" + Math.min(100, cum).toFixed(1) + "%</td></tr>";
+    }
+    body.innerHTML = html;
+  }
+
+  function render() {
+    var r = SalaryRankCalc.compute({
+      age: UI.num(ageEl.value),
+      annualSalary: UI.num(salaryEl.value) * 10000
+    });
+
+    var topEl = document.getElementById("rTop");
+    var rowsEl = document.getElementById("rRows");
+
+    if (!r.valid) {
+      topEl.innerHTML = '상위 0<span class="unit-sm">%</span>';
+      rowsEl.innerHTML = '<div class="row"><dt class="k">나이와 연봉을 입력해 주세요</dt><dd class="v"></dd></div>';
+      document.getElementById("rSub").textContent = "";
+      document.getElementById("rNote").textContent = "";
+      document.getElementById("rFoot").textContent = "";
+      document.getElementById("rStamp").textContent = "—";
+      document.getElementById("rMedian").textContent = "—";
+      document.getElementById("rMean").textContent = "—";
+      document.getElementById("rTimes").textContent = "—";
+      return;
+    }
+
+    topEl.innerHTML = "상위 " + r.topPercent.toFixed(1) + '<span class="unit-sm">%</span>';
+    document.getElementById("rSub").textContent =
+      "만 " + Math.floor(r.age) + "세 · " + r.bandLabel + " · 월 환산 " + man(r.monthly);
+    document.getElementById("rStamp").textContent = r.topPercent <= 50 ? "중위 이상" : "중위 미만";
+    document.getElementById("rStamp").className = r.topPercent <= 50 ? "stamp is-cool" : "stamp";
+    document.getElementById("rNote").textContent = tip(r);
+
+    document.getElementById("rMedian").textContent = man(r.bandMedian);
+    document.getElementById("rMean").textContent = man(r.bandMean);
+    document.getElementById("rTimes").textContent = (r.monthlyTimesMedian * 100).toFixed(0) + "%";
+
+    var html = "";
+    html += '<div class="row"><dt class="k">연봉</dt><dd class="v">' + man(r.annualSalary) + "</dd></div>";
+    html += '<div class="row"><dt class="k">월 환산 (연봉 ÷ 12)</dt><dd class="v">' + man(r.monthly) + "</dd></div>";
+    html += '<div class="row"><dt class="k">연령대</dt><dd class="v">' + r.bandLabel + "</dd></div>";
+    html += '<div class="row group"><dt class="k">또래 비교</dt><dd class="v"></dd></div>';
+    html += '<div class="row"><dt class="k">연령대 중위 월급</dt><dd class="v">' + man(r.bandMedian) + "</dd></div>";
+    html += '<div class="row"><dt class="k">연령대 평균 월급</dt><dd class="v">' + man(r.bandMean) + "</dd></div>";
+    html += '<div class="row"><dt class="k">내 구간</dt><dd class="v">' + r.bucketLabels[r.myBucket] + "</dd></div>";
+    html += '<div class="row total"><dt class="k">같은 연령대 상위</dt><dd class="v plus">' + r.topPercent.toFixed(1) + "%</dd></div>";
+    html += '<div class="row"><dt class="k">전체 근로자 기준 상위</dt><dd class="v">' + r.topPercentAll.toFixed(1) + "%</dd></div>";
+    rowsEl.innerHTML = html;
+
+    document.getElementById("rFoot").innerHTML =
+      "출처 " + r.source + " · 기준 " + r.baseMonth + " 세전 월 보수<br>" +
+      "연령대 중위 " + man(r.bandMedian) + " 대비 " + (r.monthlyTimesMedian * 100).toFixed(0) + "% · " +
+      "전체 중위 " + man(r.overallMedian) + " 대비 " + (r.monthlyTimesOverall * 100).toFixed(0) + "%<br>" +
+      "상위 %는 소득구간 분포를 보간한 추정값이며, 공식 개인 순위가 아닙니다.";
+
+    renderDist(r);
+  }
+
+  [ageEl, salaryEl].forEach(function (el) { el.addEventListener("input", render); });
+
+  render();
+})();
+</script>
+</body>
+</html>

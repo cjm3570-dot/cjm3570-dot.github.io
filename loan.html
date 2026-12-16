@@ -86,6 +86,8 @@
     </a>
     <nav class="nav" aria-label="주요 계산기">
       <a href="salary.html">월급 실수령액</a>
+      <a href="salary-rank.html">연봉 순위</a>
+      <a href="weekly-holiday.html">주휴수당</a>
       <a href="year-end-tax.html">연말정산</a>
       <a href="severance.html">퇴직금</a>
       <a href="unemployment.html">실업급여</a>
@@ -95,6 +97,7 @@
       <a href="brokerage.html">복비</a>
       <a href="dividend.html">배당</a>
       <a href="stock-avg.html">주식 평단가</a>
+      <a href="car-tax.html">취등록세</a>
     </nav>
   </div>
 </header>
@@ -233,6 +236,40 @@
     </div>
   </section>
 
+  <section aria-labelledby="matrix-h">
+    <h2 id="matrix-h" class="section-head">대출금액·금리별 월 상환액과 총이자</h2>
+    <p class="section-head" style="margin-bottom:12px">30년(360개월) 원리금균등분할상환 기준입니다. 같은 금리라도 원금이 두 배가 되면 월 상환액과 총이자가 정확히 두 배가 됩니다. 금리를 0.5%p 올리는 것보다 원금을 줄이는 것이 총이자에 더 크게 작용합니다.</p>
+    <div class="table-scroll">
+      <table class="compact">
+        <caption>월 상환액 (단위: 원)</caption>
+        <thead>
+          <tr><th scope="col">대출금액</th><th scope="col" class="num">3.5%</th><th scope="col" class="num">4.0%</th><th scope="col" class="num">4.5%</th><th scope="col" class="num">5.0%</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1억원</th><td class="num">449,045</td><td class="num">477,415</td><td class="num">506,685</td><td class="num">536,822</td></tr>
+          <tr><th scope="row">2억원</th><td class="num">898,089</td><td class="num">954,831</td><td class="num">1,013,371</td><td class="num">1,073,643</td></tr>
+          <tr><th scope="row">3억원</th><td class="num">1,347,134</td><td class="num">1,432,246</td><td class="num">1,520,056</td><td class="num">1,610,465</td></tr>
+          <tr><th scope="row">5억원</th><td class="num">2,245,223</td><td class="num">2,387,076</td><td class="num">2,533,427</td><td class="num">2,684,108</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll">
+      <table class="compact">
+        <caption>총 이자 (단위: 만원, 원금 30년치 이자 합계)</caption>
+        <thead>
+          <tr><th scope="col">대출금액</th><th scope="col" class="num">3.5%</th><th scope="col" class="num">4.0%</th><th scope="col" class="num">4.5%</th><th scope="col" class="num">5.0%</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1억원</th><td class="num">6,166</td><td class="num">7,187</td><td class="num">8,241</td><td class="num">9,326</td></tr>
+          <tr><th scope="row">2억원</th><td class="num">12,331</td><td class="num">14,374</td><td class="num">16,481</td><td class="num">18,651</td></tr>
+          <tr><th scope="row">3억원</th><td class="num">18,497</td><td class="num">21,561</td><td class="num">24,722</td><td class="num">27,977</td></tr>
+          <tr><th scope="row">5억원</th><td class="num">30,828</td><td class="num">35,935</td><td class="num">41,203</td><td class="num">46,628</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">1억원·30년을 3.5%로 빌리면 총이자가 6,166만원이지만, 같은 조건에 5.0%라면 9,326만원으로 3,160만원 늘어납니다. 금리를 1.5%p 낮추는 협상이 사실상 3,000만원을 버는 샘과 같습니다. 대출을 받을 때는 월 상환액과 함께 총이자와 중도상환수수료를 같이 보세요.</p>
+  </section>
+
   <section aria-labelledby="faq-h">
     <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
     <div class="faq">
@@ -288,6 +325,8 @@
     <a class="brand" href="index.html">똑똑한 생활계산기</a>
     <ul class="footer-links">
       <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="salary-rank.html">연봉 순위</a></li>
+      <li><a href="weekly-holiday.html">주휴수당</a></li>
       <li><a href="year-end-tax.html">연말정산</a></li>
       <li><a href="severance.html">퇴직금</a></li>
       <li><a href="unemployment.html">실업급여</a></li>
@@ -297,6 +336,7 @@
       <li><a href="brokerage.html">중개수수료</a></li>
       <li><a href="dividend.html">배당소득</a></li>
       <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="car-tax.html">자동차 취득세</a></li>
       <li><a href="index.html#how-h">이용안내</a></li>
       <li><a href="privacy.html">개인정보처리방침</a></li>
       <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
