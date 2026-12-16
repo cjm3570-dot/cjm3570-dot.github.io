@@ -80,7 +80,7 @@ a:hover { text-decoration-thickness: 2px; }
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
-.site-header .wrap { max-width: 980px; }
+.site-header .wrap { max-width: 1160px; }
 .site-header .wrap {
   display: flex;
   align-items: center;
