@@ -353,6 +353,9 @@
 
   function fmt(n) { return UI.comma(Math.round(n)); }
   function man(n) { return UI.comma(Math.round(n / 10000)) + "만원"; }
+  function rateText(rate) {
+    return (rate * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
+  }
   function row(cls, k, v, tone) {
     return '<div class="' + cls + '"><dt class="k">' + k + '</dt><dd class="v ' + (tone || "") + '">' + v + '</dd></div>';
   }
@@ -394,7 +397,7 @@
 
     amtEl.innerHTML = fmt(r.payable) + '<span class="unit-sm">원</span>';
     subEl.textContent = r.typeLabel + " · " + man(r.price) + (r.vatIncluded ? " (부가세 포함)" : " (부가세 별도)");
-    stampEl.textContent = (r.rate * 100) + "%";
+    stampEl.textContent = rateText(r.rate);
     stampEl.className = r.reliefAmount > 0 ? "stamp is-cool" : "stamp";
 
     document.getElementById("cRaw").textContent = fmt(r.rawTax) + "원";
@@ -402,21 +405,21 @@
     var effective = r.base > 0 ? r.payable / r.base * 100 : 0;
     document.getElementById("cEffective").textContent = effective.toFixed(2) + "%";
 
-    noteEl.textContent = "과세표준 " + fmt(r.base) + "원 × " + (r.rate * 100) + "% = 산출세액 " +
+    noteEl.textContent = "과세표준 " + fmt(r.base) + "원 × " + rateText(r.rate) + " = 산출세액 " +
       fmt(r.rawTax) + "원" + (r.reliefAmount > 0 ? " · " + r.reliefLabel + " " + fmt(r.reliefAmount) + "원 반영" : "");
 
     var html = "";
     html += row("row", "차량 가격", fmt(r.price) + "원");
     if (r.vatIncluded) html += row("row", "부가세 제외 (−10%)", "−" + fmt(r.price - r.base) + "원", "minus");
     html += row("row", "과세표준", fmt(r.base) + "원");
-    html += row("row", "세율", (r.rate * 100) + "% (" + r.typeLabel + ")");
+    html += row("row", "세율", rateText(r.rate) + " (" + r.typeLabel + ")");
     html += row("group", "세액 계산", "", "");
     html += row("row", "산출세액", fmt(r.rawTax) + "원");
     html += row("row", "감면 (" + r.reliefLabel + ")", r.reliefAmount > 0 ? "−" + fmt(r.reliefAmount) + "원" : "0원", "minus");
     html += row("row total", "납부할 취득세", fmt(r.payable) + "원", "plus");
     rowsEl.innerHTML = html;
 
-    var foot = "산출세액 = 과세표준 × " + (r.rate * 100) + "%" +
+    var foot = "산출세액 = 과세표준 × " + rateText(r.rate) +
       (r.reliefLaw ? " · 감면 근거 " + r.reliefLaw + (r.reliefUntil ? " (일몰 " + r.reliefUntil + ")" : "") : "");
     if (r.notes.length) foot += "<br>" + r.notes.join("<br>");
     footEl.innerHTML = foot;
