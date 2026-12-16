@@ -222,6 +222,74 @@ for page in pages:
           (f" (불일치: {[s for s in visible if s not in names]} / {[n for n in names if n not in visible]})"
            if visible != names else ""))
 
+print("\n[N] 비교표 숫자 == 계산 모듈 결과")
+import quickjs as _qj
+_ctx = _qj.Context()
+for _a in ["ui.js", "tax-core.js", "salary.js", "loan.js"]:
+    _ctx.eval((root / "assets" / _a).read_text(encoding="utf-8"))
+
+
+def _won(s):
+    return int(s.replace(",", "").replace("원", "").strip())
+
+
+def _sal_man(label):
+    if label == "1억원":
+        return 10000
+    return int(label.replace(",", "").replace("만원", ""))
+
+
+sal_html = (root / "salary.html").read_text(encoding="utf-8")
+sec = sal_html[sal_html.index('id="table-h"'):sal_html.index('id="faq-h"')]
+sal_rows = re.findall(
+    r'<tr><th scope="row">([\d,]+만원|1억원)</th><td class="num">([\d,]+)</td><td class="num">([\d,]+)</td>'
+    r'<td class="num">([\d,]+)</td><td class="num">([\d,]+)</td><td class="num">([\d.]+)%</td></tr>', sec)
+check(len(sal_rows) == 10, f"salary.html 비교표 10행 (찾음 {len(sal_rows)})")
+for raw, gross, ins, tax, net, rate in sal_rows:
+    man = _sal_man(raw)
+    r = json.loads(_ctx.eval(
+        "JSON.stringify(SalaryCalc.compute({mode:'annual',amount:%d,dependents:0,mealIncluded:true}))" % (man * 10000)))
+    calc_gross = round(r["monthlyGross"])
+    calc_ins = round(r["pension"]) + round(r["health"]) + round(r["ltc"]) + round(r["employ"])
+    calc_tax = round(r["incomeTax"]) + round(r["localTax"])
+    calc_net = calc_gross - calc_ins - calc_tax
+    ok = (_won(gross) == calc_gross and _won(ins) == calc_ins and _won(tax) == calc_tax
+          and _won(net) == calc_net and abs(float(rate) - calc_net / calc_gross * 100) < 0.05)
+    check(ok, f"salary.html {man:,}만원 행 → 세전 {calc_gross:,} / 보험 {calc_ins:,} / 세금 {calc_tax:,} / 실수령 {calc_net:,}")
+
+loan_html = (root / "loan.html").read_text(encoding="utf-8")
+lsec = loan_html[loan_html.index('id="matrix-h"'):loan_html.index('id="faq-h"')]
+cut = lsec.index("<caption>총 이자")
+pay_tbl, int_tbl = lsec[:cut], lsec[cut:]
+
+
+def _loan_rows(tbl):
+    return re.findall(
+        r'<tr><th scope="row">([\d]+)억원</th>((?:<td class="num">[\d,]+</td>){4})</tr>', tbl)
+
+
+pay_rows = _loan_rows(pay_tbl)
+check(len(pay_rows) == 4, f"loan.html 월 상환액 표 4행 (찾음 {len(pay_rows)})")
+for raw, cells in pay_rows:
+    man = int(raw) * 10000
+    vals = re.findall(r'<td class="num">([\d,]+)</td>', cells)
+    for j, rate in enumerate([3.5, 4.0, 4.5, 5.0]):
+        r = json.loads(_ctx.eval(
+            "JSON.stringify(LoanCalc.compute({principal:%d,annualRate:%s,months:360,method:'equal-payment'}))" % (man * 10000, rate)))
+        want = round(r["firstPayment"])
+        check(_won(vals[j]) == want, f"loan.html {raw} {rate}% 월 상환액 {_won(vals[j]):,} vs 모듈 {want:,}")
+
+int_rows = _loan_rows(int_tbl)
+check(len(int_rows) == 4, f"loan.html 총이자 표 4행 (찾음 {len(int_rows)})")
+for raw, cells in int_rows:
+    man = int(raw) * 10000
+    vals = re.findall(r'<td class="num">([\d,]+)</td>', cells)
+    for j, rate in enumerate([3.5, 4.0, 4.5, 5.0]):
+        r = json.loads(_ctx.eval(
+            "JSON.stringify(LoanCalc.compute({principal:%d,annualRate:%s,months:360,method:'equal-payment'}))" % (man * 10000, rate)))
+        want = round(r["totalInterest"] / 10000)
+        check(_won(vals[j]) == want, f"loan.html {raw} {rate}% 총이자 {_won(vals[j]):,}만원 vs 모듈 {want:,}만원")
+
 print()
 if problems:
     print(f"문제 {len(problems)}건")
