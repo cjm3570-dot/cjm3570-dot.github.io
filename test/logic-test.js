@@ -55,7 +55,7 @@
   log("   월 급여 " + w(s1.monthlyGross) + " / 과세 " + w(s1.monthlyTaxable));
   log("   4대보험 " + w(s1.contributionTotal) + " (연금 " + w(s1.pension) + "·건강 " + w(s1.health) + "·요양 " + w(s1.ltc) + "·고용 " + w(s1.employ) + ")");
   log("   소득세 " + w(s1.incomeTax) + " + 지방 " + w(s1.localTax) + " → 실수령 " + w(s1.netMonthly) + " (" + s1.netRate.toFixed(1) + "%)");
-  check("국민연금 4.5%", close(s1.pension, 3133333 * 0.045));
+  check("국민연금 4.75% (2026년)", close(s1.pension, 3133333 * 0.0475));
   check("건강보험 3.595%", close(s1.health, 3133333 * 0.03595));
   check("장기요양 = 건강보험료×13.14%", close(s1.ltc, s1.health * 0.1314));
   check("고용보험 0.9%", close(s1.employ, 3133333 * 0.009));
@@ -80,7 +80,8 @@
   var zero = Salary.compute({ mode: "annual", amount: 0, dependents: 0 });
   check("저소득(연 150만) 음수 없음", low.netMonthly >= 0 && badNumbers(low, "low").length === 0, w(low.netMonthly));
   check("0원 입력 안전", zero.netMonthly === 0 && badNumbers(zero, "zero").length === 0, w(zero.netMonthly));
-  check("국민연금 상한 637만 적용", close(Salary.compute({ mode: "annual", amount: 200000000, dependents: 0 }).pension, 6370000 * 0.045, 0.01), w(Salary.compute({ mode: "annual", amount: 200000000, dependents: 0 }).pension));
+  check("국민연금 상한 659만 적용", close(Salary.compute({ mode: "annual", amount: 200000000, dependents: 0 }).pension, 6590000 * 0.0475, 0.01), w(Salary.compute({ mode: "annual", amount: 200000000, dependents: 0 }).pension));
+  check("국민연금 하한 41만 적용", close(Salary.compute({ mode: "monthly", amount: 200000, dependents: 0, mealIncluded: false }).pension, 410000 * 0.0475, 0.01), w(Salary.compute({ mode: "monthly", amount: 200000, dependents: 0, mealIncluded: false }).pension));
   check("부양가족 늘면 세금 줄어듦",
     Salary.compute({ mode: "annual", amount: 50000000, dependents: 3 }).incomeTax <
     Salary.compute({ mode: "annual", amount: 50000000, dependents: 0 }).incomeTax);
@@ -113,12 +114,27 @@
   log("   소득공제 " + w(y2.deductions.total) + " / 카드공제 " + w(y2.deductions.card) +
       " / 세액공제 " + w(y2.credits.total) + " / 환급 " + w(y2.refund));
   check("카드공제 > 0", y2.deductions.card > 0, w(y2.deductions.card));
-  check("카드공제 ≤ 기본한도 300만 + 100만", y2.deductions.card <= 4000000, w(y2.deductions.card));
+  check("카드공제 ≤ 기본한도 300만 + 추가한도 300만", y2.deductions.card <= 6000000, w(y2.deductions.card));
   check("월세 공제 17% (연 600만)", close(y2.credits.rent, 1020000, 0.01), w(y2.credits.rent));
   check("의료비 = (200만 − 총급여 3%)×15%", close(y2.credits.medical, Math.max(0, 2000000 - 45000000 * 0.03) * 0.15, 0.01), w(y2.credits.medical));
   check("교육비 15%", close(y2.credits.education, 450000, 0.01), w(y2.credits.education));
   check("세액공제 합 = 항목 합", close(y2.credits.total, y2.credits.earned + y2.credits.pension + y2.credits.rent + y2.credits.medical + y2.credits.education, 0.01));
-  check("소득공제 종합한도 2,500만 이하", y2.deductions.total <= 25000000, w(y2.deductions.total));
+  check("소득공제 합계 = 인적+연금+건강+카드", close(y2.deductions.total, y2.deductions.personal + y2.deductions.pension + y2.deductions.health + y2.deductions.card, 0.01), w(y2.deductions.total));
+
+  log("[8-1] 연말정산 — 2026년 신용카드 한도 (자녀 수 가산·추가한도)");
+  var L = Yearend.cardDeductionLimit;
+  check("총급여 4,500만·자녀 0명 → 기본 300만·추가 300만", L(45000000, 0).base === 3000000 && L(45000000, 0).extra === 3000000);
+  check("총급여 4,500만·자녀 1명 → 기본 350만", L(45000000, 1).base === 3500000);
+  check("총급여 4,500만·자녀 2명 → 기본 400만", L(45000000, 2).base === 4000000);
+  check("총급여 4,500만·자녀 3명도 400만 상한", L(45000000, 3).base === 4000000);
+  check("총급여 8,000만·자녀 0명 → 기본 250만·추가 200만", L(80000000, 0).base === 2500000 && L(80000000, 0).extra === 2000000);
+  check("총급여 8,000만·자녀 2명 → 기본 300만", L(80000000, 2).base === 3000000);
+  var c0 = Yearend.compute({ gross: 45000000, card: 40000000, check: 0, market: 0 }).deductions.card;
+  var c1 = Yearend.compute({ gross: 45000000, children: 1, card: 40000000, check: 0, market: 0 }).deductions.card;
+  check("카드만 쓰면 자녀 0명 300만 한도", close(c0, 3000000, 0.01), w(c0));
+  check("자녀 1명이면 카드만으로도 350만", close(c1, 3500000, 0.01), w(c1));
+  var c2 = Yearend.compute({ gross: 45000000, card: 40000000, market: 10000000, check: 0 }).deductions.card;
+  check("전통시장 추가한도 반영 ≤ 600만", c2 <= 6000000 && c2 > 3000000, w(c2));
   check("총급여 25% 미만 카드 사용이면 공제 0", Yearend.compute({ gross: 40000000, card: 9000000 }).deductions.card === 0);
   check("NaN 없음", badNumbers(y2, "y2").length === 0, badNumbers(y2, "y2").join(","));
 

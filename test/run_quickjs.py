@@ -13,8 +13,10 @@ assets = [
     "severance.js", "unemployment.js", "loan.js", "savings.js",
     "rent-convert.js", "brokerage.js", "dividend.js",
     "salary-rank.js", "weekly-holiday.js", "car-tax.js",
+    "insurance.js", "pension.js", "housing-point.js",
 ]
-suites = [("logic-test.js", "__RESULT"), ("logic-test-2.js", "__RESULT2"), ("logic-test-3.js", "__RESULT3")]
+suites = [("logic-test.js", "__RESULT"), ("logic-test-2.js", "__RESULT2"), ("logic-test-3.js", "__RESULT3"),
+          ("logic-test-4.js", "__RESULT4")]
 
 ctx = quickjs.Context()
 for name in assets:

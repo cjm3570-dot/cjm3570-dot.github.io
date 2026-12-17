@@ -80,7 +80,7 @@ a:hover { text-decoration-thickness: 2px; }
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
-.site-header .wrap { max-width: 1160px; }
+.site-header .wrap { max-width: 1240px; }
 .site-header .wrap {
   display: flex;
   align-items: center;
@@ -107,16 +107,17 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .nav {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 .nav a {
   color: var(--ink-2);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 6px 8px;
+  padding: 6px 6px;
+  letter-spacing: -0.01em;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -254,6 +255,7 @@ fieldset {
   border: 0;
   padding: 0;
   margin: 0 0 6px;
+  min-width: 0; /* fieldset 기본 min-content 폭 때문에 좁은 화면에서 입력칸이 카드 밖으로 넘치지 않게 */
 }
 legend {
   padding: 0;
@@ -266,7 +268,8 @@ legend + .hint { margin-top: 2px; }
 .grid { display: grid; gap: 12px; }
 @media (min-width: 560px) { .grid--2 { grid-template-columns: 1fr 1fr; } }
 
-.field { display: block; margin: 12px 0 0; }
+.field { display: block; margin: 12px 0 0; min-width: 0; }
+.grid > *, .field-row > * { min-width: 0; }
 .field-label {
   display: block;
   font-size: 13px;
@@ -788,6 +791,29 @@ button.btn {
   font-weight: 800;
   cursor: pointer;
 }
+/* ── 계산기 편의 버튼 (초기화·결과 복사) ─────────────── */
+.calc-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin: 10px 2px 0; }
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mini-btn:active { transform: translateY(1px); }
+.mini-btn--accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.mini-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+
 /* ── 좁은 화면(휴대폰) ────────────────────────────────── */
 @media (max-width: 600px) {
   .site-header .wrap {
@@ -817,6 +843,6 @@ button.btn {
 }
 
 @media print {
-  .site-header, .site-footer, form { display: none; }
+  .site-header, .site-footer, form, .calc-actions { display: none; }
   body { background: #fff; }
 }

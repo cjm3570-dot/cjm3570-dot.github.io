@@ -6,14 +6,14 @@
   // ── 2026년 기준 요율 (근로자 부담) ──────────────────────
   var RATE = {
     mealNonTaxMonthly: 200000, // 식대 비과세 한도 (월 20만원)
-    pension: 0.045,            // 국민연금 4.5%
+    pension: 0.0475,           // 국민연금 4.75% (총 9.5%의 근로자분, 2026년 연금개혁 1단계)
     health: 0.03595,           // 건강보험 3.595% (총 7.19%의 근로자분, 2026년)
     ltc: 0.1314,               // 장기요양보험 = 건강보험료의 13.14% (2026년 요율 0.9448%)
     employ: 0.009              // 고용보험 0.9%
   };
 
-  // 국민연금 기준소득월액 상·하한 (2025.7~2026.6 고시: 상한 637만원, 하한 40만원)
-  var PENSION_BASE = { min: 400000, max: 6370000 };
+  // 국민연금 기준소득월액 상·하한 (2026.7~2027.6 고시: 상한 659만원, 하한 41만원)
+  var PENSION_BASE = { min: 410000, max: 6590000 };
 
   // 종합소득세 기본세율 (누진공제 방식)
   var BRACKETS = [
@@ -120,7 +120,9 @@
     var personal = (1 + dep) * PERSONAL_DEDUCTION;
     var special = healthInsAnnual; // 건강보험·장기요양보험료 특별소득공제
     var deductionSum = personal + pensionInsAnnual + special;
-    var cappedDeduction = Math.min(deductionSum, INCOME_DEDUCTION_CAP);
+    // 소득공제 종합한도(조특법 제132조의2, 2,500만원)는 인적공제·연금보험료공제·건강보험료를
+    // 제외하고 특별소득공제(주택자금 등)·신용카드 등에만 적용되므로, 여기서는 별도로 상한을 씌우지 않습니다.
+    var cappedDeduction = deductionSum;
     var taxBase = Math.max(0, earnedIncome - cappedDeduction);
 
     var calcTax = progressiveTax(taxBase);

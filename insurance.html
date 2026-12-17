@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 4대보험료 계산기 | 국민연금·건강·장기요양·고용보험 근로자·사업주 부담</title>
+<meta name="description" content="2026년 요율로 월급에서 떼는 4대보험료(국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%)와 사업주 부담분을 계산합니다. 국민연금 상·하한 41만~659만원, 고용안정 요율 반영.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/insurance.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 4대보험료 계산기">
+<meta property="og:description" content="국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%, 사업주 부담까지 2026년 요율로 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/insurance.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=20261217a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "똑똑한 생활계산기",
+          "item": "https://cjm3570-dot.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "4대보험료 계산기",
+          "item": "https://cjm3570-dot.github.io/insurance.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 4대보험 요율은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 기준 국민연금은 9.5%(근로자 4.75% + 사업주 4.75%), 건강보험은 7.19%(각 3.595%), 장기요양보험은 건강보험료의 약 13.14%(요율 0.9448% ÷ 7.19%), 고용보험 실업급여는 1.8%(각 0.9%)입니다. 여기에 사업주만 고용안정·직업능력개발사업 0.25~0.85%와 업종별 산재보험료를 더 냅니다.국민연금은 2025년 연금개혁에 따라 2026년 9.5%를 시작으로 매년 0.5%p씩 올라 2033년 13%가 됩니다. 그래서 2025년까지 4.5%였던 근로자 부담률이 2026년에는 4.75%입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국민연금이 월급의 4.75%와 다르게 나오는 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금은 실제 월급이 아니라 기준소득월액에 4.75%를 곱합니다. 기준소득월액은 신고 소득에서 천원 미만을 버린 금액을 2026년 7월~2027년 6월 상한 659만원, 하한 41만원으로 자른 값입니다. 그래서 월 과세 급여가 659만원을 넘으면 659만원의 4.75%인 313,025원에서 더 늘지 않고, 41만원보다 적으면 41만원의 4.75%인 19,475원이 최소 부담액입니다.또 사업장 가입자의 기준소득월액은 전년도 소득으로 매년 7월에 정해져 다음 해 6월까지 적용되므로, 월급이 바뀐 달에도 당장 반영되지 않을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "장기요양보험료는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "내 몫 건강보험료에 장기요양보험료율 0.9448%를 건강보험료율 7.19%로 나눈 값(약 13.14%)을 곱합니다. 월 보수 300만원이면 건강보험료 107,850원 × 0.9448% ÷ 7.19% = 14,170원(10원 미만 절사)입니다. 표에 흔히 쓰는 '건강보험료의 13.14%'는 반올림한 값이라 몇 원 차이가 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사업주는 근로자보다 얼마나 더 부담하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국민연금·건강보험·장기요양·고용보험 실업급여는 근로자와 사업주가 절반씩 똑같이 냅니다. 사업주는 여기에 고용안정·직업능력개발사업 요율(150인 미만 0.25%, 우선지원 0.45%, 1,000인 미만 0.65%, 그 이상 0.85%)과 산재보험료(업종별, 전액)를 더 냅니다. 월 보수 300만원·150인 미만 기업이면 근로자 부담은 291,520원, 사업주 부담은 299,020원(산재보험 제외)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "산재보험료율은 왜 직접 입력하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "산재보험료율은 사업주가 전액 부담하고 업종에 따라 크게 다릅니다(제조·건설·운수·광업 등 업종별로 다르고, 사업장의 재해 발생에 따라 다음 해 요율도 달라집니다). 그래서 계산기는 기본 0%로 두고, 알고 있는 업종 요율을 적으면 사업주 부담 합계에 넣어 줍니다. 정확한 요율은 근로복지공단 고지서나 산재보험료율 고시에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "건강보험료에도 상한·하한이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 건강보험은 보수월액 하한 280,667원, 상한 127,725,731원이 있어 월 보험료(근로자+사업주 합계)가 하한 20,160원, 상한 9,183,480원을 벗어나지 않습니다. 이 계산기는 건강보험 보수월액의 상·하한을 반영하고, 장기요양보험료도 그 건강보험료에 연동합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1003549032202073"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+        <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="insurance.html">4대보험</a>
+      <a href="salary-rank.html">연봉 순위</a>
+      <a href="weekly-holiday.html">주휴수당</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="pension.html">국민연금</a>
+      <a href="loan.html">대출이자</a>
+      <a href="savings.html">예적금</a>
+      <a href="rent-convert.html">전월세</a>
+      <a href="brokerage.html">복비</a>
+      <a href="housing-point.html">청약가점</a>
+      <a href="dividend.html">배당</a>
+      <a href="stock-avg.html">주식 평단가</a>
+      <a href="car-tax.html">취등록세</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">급여명세서</p>
+    <h1>2026 4대보험료 계산기</h1>
+    <p class="lede">월 보수를 넣으면 국민연금·건강보험·장기요양·고용보험에서 근로자가 낼 돈과 회사(사업주)가 낼 돈을 나눠 보여 줍니다. 2026년 요율과 국민연금 기준소득월액 상·하한(41만~659만원)을 반영했습니다.</p>
+    <ul class="hero-points">
+      <li>근로자·사업주 부담 비교</li>
+      <li>2026년 7월 상·하한 반영</li>
+      <li>입력값 서버 전송 없음</li>
+    </ul>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>월 보수 입력</legend>
+        <label class="field" for="monthlyPay">
+          <span class="field-label">월 보수 (세전, 비과세 제외)</span>
+          <span class="input-wrap">
+            <input type="text" id="monthlyPay" data-num inputmode="numeric" value="300" aria-describedby="payHint">
+            <span class="unit">만원</span>
+          </span>
+        </label>
+        <p class="hint" id="payHint">식대 20만원처럼 비과세로 받는 금액은 빼고, 4대보험 부과 대상이 되는 과세 보수만 넣으세요.</p>
+        <div class="grid grid--2">
+          <label class="field" for="size">
+            <span class="field-label">사업장 규모 (사업주 고용보험)</span>
+            <select id="size">
+              <option value="small" selected>150인 미만 기업</option>
+              <option value="priority">150인 이상 우선지원대상기업</option>
+              <option value="large">150인 이상 ~ 1,000인 미만</option>
+              <option value="public">1,000인 이상·국가·지방자치단체</option>
+            </select>
+          </label>
+          <label class="field" for="industrialRate">
+            <span class="field-label">산재보험료율 (업종별, 사업주 전액)</span>
+            <span class="input-wrap"><input type="text" id="industrialRate" data-num inputmode="decimal" placeholder="0"><span class="unit">%</span></span>
+          </label>
+        </div>
+        <p class="hint">고용안정·직업능력개발 요율은 사업주만 부담합니다(150인 미만 0.25%, 우선지원 0.45%, 1,000인 미만 0.65%, 그 이상 0.85%). 산재보험은 업종마다 달라 비워 두면 0원으로 두고, 아는 요율이 있으면 적어 주세요.</p>
+      </fieldset>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title">근로자 부담 4대보험료 (월)</p>
+          <p class="receipt-sub" id="iSub">월 보수 3,000,000원 기준</p>
+        </div>
+        <span class="stamp is-cool" id="iStamp">9.7%</span>
+      </div>
+      <p class="amount" id="iAmt">291,520<span class="unit-sm">원</span></p>
+      <p class="amount-note" id="iNote">기준소득월액 3,000,000원 · 건강보험 보수월액 3,000,000원</p>
+      <dl class="mini-stats">
+        <div><dt>사업주 부담 (월)</dt><dd class="v" id="iEmployer">—</dd></div>
+        <div><dt>근로자+사업주 합계</dt><dd class="v accent" id="iTotal">—</dd></div>
+        <div><dt>급여 대비 근로자 부담률</dt><dd class="v" id="iRate">—</dd></div>
+      </dl>
+      <dl class="rows" id="iRows"></dl>
+      <p class="receipt-foot" id="iFoot"></p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rate-h">
+    <h2 id="rate-h" class="section-head">4대보험료는 이렇게 정해집니다</h2>
+    <p>4대보험료는 <strong>보수(월급) × 요율</strong>로 계산하되, 국민연금은 기준소득월액의 상·하한을, 건강보험은 보수월액의 상·하한을 적용합니다. 장기요양보험료는 건강보험료에 연동하고, 고용보험의 고용안정·직업능력개발 요율과 산재보험은 사업주만 부담합니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>2026년 4대보험 요율 (근로자·사업주)</caption>
+        <thead>
+          <tr><th scope="col">보험</th><th scope="col" class="num">전체 요율</th><th scope="col" class="num">근로자</th><th scope="col" class="num">사업주</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">국민연금</th><td class="num">9.5%</td><td class="num">4.75%</td><td class="num">4.75%</td></tr>
+          <tr><th scope="row">건강보험</th><td class="num">7.19%</td><td class="num">3.595%</td><td class="num">3.595%</td></tr>
+          <tr><th scope="row">장기요양보험</th><td class="num">0.9448% (건강보험료의 약 13.14%)</td><td class="num">절반</td><td class="num">절반</td></tr>
+          <tr><th scope="row">고용보험 (실업급여)</th><td class="num">1.8%</td><td class="num">0.9%</td><td class="num">0.9%</td></tr>
+          <tr><th scope="row">고용보험 (고용안정·직업능력개발)</th><td class="num">0.25%~0.85%</td><td class="num">없음</td><td class="num">0.25%~0.85%</td></tr>
+          <tr><th scope="row">산재보험</th><td class="num">업종별</td><td class="num">없음</td><td class="num">전액</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">국민연금은 2025년 연금개혁에 따라 2026년 9.5%를 시작으로 매년 0.5%p씩 올라 2033년 13%가 됩니다(근로자 4.75% → 6.5%). 2027년은 10%(근로자 5.0%)입니다.</p>
+
+    <h3>국민연금 기준소득월액 상·하한 (2026.7~2027.6)</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>기준소득월액 상·하한과 월 보험료 (근로자 몫 4.75%)</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col" class="num">기준소득월액</th><th scope="col" class="num">근로자 몫</th><th scope="col" class="num">전체 (9.5%)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">상한</th><td class="num">6,590,000원</td><td class="num">313,025원</td><td class="num">626,050원</td></tr>
+          <tr><th scope="row">하한</th><td class="num">410,000원</td><td class="num">19,475원</td><td class="num">38,950원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">기준소득월액은 신고 소득에서 천원 미만을 버리고 상·하한으로 자른 금액입니다. 보수가 659만원을 넘어도 연금보험료는 더 늘지 않고, 41만원보다 적어도 41만원 기준으로 냅니다.</p>
+
+    <h3>장기요양보험료 계산</h3>
+    <p>장기요양보험료 = <strong>내 몫 건강보험료 × 0.9448% ÷ 7.19%</strong>(약 13.14%)입니다. 월 보수 300만원이면 건강보험료 107,850원 → 장기요양보험료 14,170원입니다. 두 보험 모두 10원 미만은 절사합니다.</p>
+
+    <h3>고용보험 사업주 요율 (고용안정·직업능력개발)</h3>
+    <div class="table-scroll">
+      <table>
+        <caption>사업장 규모별 사업주 추가 요율</caption>
+        <thead><tr><th scope="col">사업장 규모</th><th scope="col" class="num">사업주 요율</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">150인 미만 기업</th><td class="num">0.25%</td></tr>
+          <tr><th scope="row">150인 이상 우선지원대상기업</th><td class="num">0.45%</td></tr>
+          <tr><th scope="row">150인 이상 ~ 1,000인 미만 기업</th><td class="num">0.65%</td></tr>
+          <tr><th scope="row">1,000인 이상 기업·국가·지방자치단체</th><td class="num">0.85%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">근로자는 이 항목을 부담하지 않고 실업급여분 0.9%만 냅니다. 우선지원대상기업은 업종·규모 기준(제조업 500명 이하, 건설·운수업 300명 이하 등)에 해당하는 기업입니다.</p>
+
+    <div class="callout warn">
+      <p><strong>계산기와 실제 고지서 금액이 다를 수 있습니다.</strong> 건강보험은 전년도 보수총액으로 정한 보수월액을 4월부터 다음 해 3월까지 부과하고 다음 해 4월에 정산합니다. 국민연금도 매년 7월 기준소득월액을 다시 정합니다. 퇴직·입사 월의 일할 계산, 상여금, 휴직 등에 따라 달라질 수 있으니 고지서와 차이가 나면 사업장 담당자에게 확인하세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>2026년 4대보험 요율은 얼마인가요?</summary>
+        <div class="a"><p>2026년 기준 국민연금은 9.5%(근로자 4.75% + 사업주 4.75%), 건강보험은 7.19%(각 3.595%), 장기요양보험은 건강보험료의 약 13.14%(요율 0.9448% ÷ 7.19%), 고용보험 실업급여는 1.8%(각 0.9%)입니다. 여기에 사업주만 고용안정·직업능력개발사업 0.25~0.85%와 업종별 산재보험료를 더 냅니다.</p><p>국민연금은 2025년 연금개혁에 따라 2026년 9.5%를 시작으로 매년 0.5%p씩 올라 2033년 13%가 됩니다. 그래서 2025년까지 4.5%였던 근로자 부담률이 2026년에는 4.75%입니다.</p></div>
+      </details>
+      <details>
+        <summary>국민연금이 월급의 4.75%와 다르게 나오는 이유는?</summary>
+        <div class="a"><p>국민연금은 실제 월급이 아니라 <strong>기준소득월액</strong>에 4.75%를 곱합니다. 기준소득월액은 신고 소득에서 천원 미만을 버린 금액을 2026년 7월~2027년 6월 상한 659만원, 하한 41만원으로 자른 값입니다. 그래서 월 과세 급여가 659만원을 넘으면 659만원의 4.75%인 313,025원에서 더 늘지 않고, 41만원보다 적으면 41만원의 4.75%인 19,475원이 최소 부담액입니다.</p><p>또 사업장 가입자의 기준소득월액은 전년도 소득으로 매년 7월에 정해져 다음 해 6월까지 적용되므로, 월급이 바뀐 달에도 당장 반영되지 않을 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>장기요양보험료는 어떻게 계산하나요?</summary>
+        <div class="a"><p>내 몫 건강보험료에 장기요양보험료율 0.9448%를 건강보험료율 7.19%로 나눈 값(약 13.14%)을 곱합니다. 월 보수 300만원이면 건강보험료 107,850원 × 0.9448% ÷ 7.19% = 14,170원(10원 미만 절사)입니다. 표에 흔히 쓰는 '건강보험료의 13.14%'는 반올림한 값이라 몇 원 차이가 날 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>사업주는 근로자보다 얼마나 더 부담하나요?</summary>
+        <div class="a"><p>국민연금·건강보험·장기요양·고용보험 실업급여는 근로자와 사업주가 절반씩 똑같이 냅니다. 사업주는 여기에 <strong>고용안정·직업능력개발사업 요율(150인 미만 0.25%, 우선지원 0.45%, 1,000인 미만 0.65%, 그 이상 0.85%)</strong>과 <strong>산재보험료(업종별, 전액)</strong>를 더 냅니다. 월 보수 300만원·150인 미만 기업이면 근로자 부담은 291,520원, 사업주 부담은 299,020원(산재보험 제외)입니다.</p></div>
+      </details>
+      <details>
+        <summary>산재보험료율은 왜 직접 입력하나요?</summary>
+        <div class="a"><p>산재보험료율은 사업주가 전액 부담하고 업종에 따라 크게 다릅니다(제조·건설·운수·광업 등 업종별로 다르고, 사업장의 재해 발생에 따라 다음 해 요율도 달라집니다). 그래서 계산기는 기본 0%로 두고, 알고 있는 업종 요율을 적으면 사업주 부담 합계에 넣어 줍니다. 정확한 요율은 근로복지공단 고지서나 산재보험료율 고시에서 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>건강보험료에도 상한·하한이 있나요?</summary>
+        <div class="a"><p>네. 건강보험은 보수월액 하한 280,667원, 상한 127,725,731원이 있어 월 보험료(근로자+사업주 합계)가 하한 20,160원, 상한 9,183,480원을 벗어나지 않습니다. 이 계산기는 건강보험 보수월액의 상·하한을 반영하고, 장기요양보험료도 그 건강보험료에 연동합니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">함께 쓰면 좋은 계산기</h2>
+    <div class="also">
+      <a href="salary.html">월급 실수령액 <span>4대보험·소득세 빼고</span></a>
+      <a href="pension.html">국민연금 예상수령액 <span>가입기간·평균소득</span></a>
+      <a href="weekly-holiday.html">주휴수당·시급 <span>최저임금 10,320원</span></a>
+      <a href="year-end-tax.html">연말정산 환급금 <span>2026년 귀속</span></a>
+    </div>
+  </section>
+
+  <section class="feedback" aria-labelledby="feedback-h">
+    <div class="feedback-box">
+      <h2 id="feedback-h" class="section-head">💬 오류 제보 · 새 계산기 요청</h2>
+      <p class="feedback-lede">계산 결과가 이상하거나 이런 계산기가 있었으면 싶으면 알려 주세요. 아래 버튼을 누르면 GitHub 이슈 작성 창이 열리고, 제목에 '<strong>4대보험료 계산기</strong>' 표시가 자동으로 붙습니다.</p>
+      <div class="feedback-actions">
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=bug&amp;title=[오류제보]+4대보험료+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">🐞</span><span>계산 오류 제보</span></a>
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[개선요청]+4대보험료+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">💡</span><span>기능 개선 의견</span></a>
+        <a class="fb-btn fb-btn--accent" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[새계산기]+원하는+계산기+이름" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">➕</span><span>새 계산기 요청</span></a>
+      </div>
+      <p class="hint">올리려면 GitHub 로그인이 필요합니다. 주민등록번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+        <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="insurance.html">4대보험료</a></li>
+      <li><a href="salary-rank.html">연봉 순위</a></li>
+      <li><a href="weekly-holiday.html">주휴수당</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="severance.html">퇴직금</a></li>
+      <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="pension.html">국민연금 예상수령액</a></li>
+      <li><a href="loan.html">대출이자</a></li>
+      <li><a href="savings.html">예적금</a></li>
+      <li><a href="rent-convert.html">전월세 전환</a></li>
+      <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="housing-point.html">청약가점</a></li>
+      <li><a href="dividend.html">배당소득</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="car-tax.html">자동차 취득세</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 2026년 요율과 기준소득월액 고시를 반영한 예상치이며, 실제 고지액은 공단 고지서로 확인하세요.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js?v=20261217a"></script>
+<script src="assets/insurance.js?v=20261217a"></script>
+<script>
+(function () {
+  "use strict";
+  var payEl = document.getElementById("monthlyPay");
+  var sizeEl = document.getElementById("size");
+  var indEl = document.getElementById("industrialRate");
+
+  UI.bindNumberInputs(document);
+
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function row(cls, k, v, tone) {
+    return '<div class="' + cls + '"><dt class="k">' + k + '</dt><dd class="v ' + (tone || "") + '">' + v + '</dd></div>';
+  }
+
+  function render() {
+    var pay = UI.num(payEl.value) * 10000;
+    var ind = UI.num(indEl.value);
+    var r = InsuranceCalc.compute({ monthlyPay: pay, size: sizeEl.value, industrialRate: ind });
+
+    var amtEl = document.getElementById("iAmt");
+    var subEl = document.getElementById("iSub");
+    var noteEl = document.getElementById("iNote");
+    var stampEl = document.getElementById("iStamp");
+    var rowsEl = document.getElementById("iRows");
+    var footEl = document.getElementById("iFoot");
+
+    if (!r.valid) {
+      amtEl.innerHTML = '0<span class="unit-sm">원</span>';
+      subEl.textContent = "월 보수를 입력해 주세요";
+      noteEl.textContent = "";
+      stampEl.textContent = "—";
+      rowsEl.innerHTML = row("row", "월 보수를 입력해 주세요", "", "");
+      footEl.textContent = "";
+      document.getElementById("iEmployer").textContent = "0원";
+      document.getElementById("iTotal").textContent = "0원";
+      document.getElementById("iRate").textContent = "—";
+      return;
+    }
+
+    var e = r.employee, m = r.employer;
+    amtEl.innerHTML = fmt(e.total) + '<span class="unit-sm">원</span>';
+    subEl.textContent = "월 보수 " + fmt(r.monthlyPay) + "원 기준 · " + r.sizeLabel;
+    stampEl.textContent = e.rate.toFixed(1) + "%";
+    document.getElementById("iEmployer").textContent = fmt(m.total) + "원";
+    document.getElementById("iTotal").textContent = fmt(r.total) + "원";
+    document.getElementById("iRate").textContent = e.rate.toFixed(1) + "%";
+
+    noteEl.textContent = "기준소득월액 " + fmt(r.pensionBase) + "원" + (r.pensionCapped ? " (상한 적용)" : r.pensionFloored ? " (하한 적용)" : "") +
+      " · 건강보험 보수월액 " + fmt(r.healthBase) + "원" + (r.healthCapped ? " (상한 적용)" : r.healthFloored ? " (하한 적용)" : "");
+
+    var html = "";
+    html += row("group", "근로자 부담 (월급에서 공제)", "", "");
+    html += row("row", "국민연금 4.75%", "−" + fmt(e.pension) + "원", "minus");
+    html += row("row", "건강보험 3.595%", "−" + fmt(e.health) + "원", "minus");
+    html += row("row", "장기요양보험 (건강보험료의 13.14%)", "−" + fmt(e.ltc) + "원", "minus");
+    html += row("row", "고용보험 0.9%", "−" + fmt(e.employ) + "원", "minus");
+    html += row("row total", "근로자 부담 합계", fmt(e.total) + "원", "plus");
+    html += row("group", "사업주 부담 (회사가 냄)", "", "");
+    html += row("row", "국민연금 4.75%", fmt(m.pension) + "원", "");
+    html += row("row", "건강보험 3.595%", fmt(m.health) + "원", "");
+    html += row("row", "장기요양보험 (건강보험료의 13.14%)", fmt(m.ltc) + "원", "");
+    html += row("row", "고용보험 실업급여 0.9%", fmt(m.unemployment) + "원", "");
+    html += row("row", "고용안정·직업능력개발 " + (r.stabilityRate * 100).toFixed(2).replace(/0$/, "") + "%", fmt(m.stability) + "원", "");
+    html += row("row", "산재보험 " + (r.industrialRate > 0 ? r.industrialRate + "%" : "(업종 요율 미입력)"), fmt(m.industrial) + "원", "");
+    html += row("row total", "사업주 부담 합계", fmt(m.total) + "원", "");
+    html += row("row total", "합계 (근로자 + 사업주)", fmt(r.total) + "원", "plus");
+    rowsEl.innerHTML = html;
+
+    footEl.textContent = "급여 대비 근로자 " + e.rate.toFixed(2) + "% · 사업주 " + m.rate.toFixed(2) +
+      "% · 합계 " + r.totalRate.toFixed(2) + "% · 각 보험료 10원 미만 절사(국민연금은 1원 단위)";
+  }
+
+  payEl.addEventListener("input", render);
+  sizeEl.addEventListener("change", render);
+  indEl.addEventListener("input", render);
+
+  render();
+})();
+</script>
+</body>
+</html>

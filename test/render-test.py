@@ -13,6 +13,7 @@ ASSETS = ["assets/ui.js"] + [
     "assets/tax-core.js", "assets/severance.js", "assets/unemployment.js", "assets/loan.js",
     "assets/savings.js", "assets/rent-convert.js", "assets/brokerage.js", "assets/dividend.js",
     "assets/salary-rank.js", "assets/weekly-holiday.js", "assets/car-tax.js",
+    "assets/insurance.js", "assets/pension.js", "assets/housing-point.js",
 ]
 
 PRELUDE = r"""
@@ -295,6 +296,50 @@ CASES = [
         ],
         "steps": [("__set", "salary", "12000")],
         "after": [("rTop", "상위 6.3%"), ("distBody", "1,000만원 이상")],
+    },
+    {
+        "page": "insurance.html",
+        "checks": [
+            ("iAmt", "291,520원"),
+            ("iStamp", "9.7%"),
+            ("iEmployer", "299,020원"),
+            ("iTotal", "590,540원"),
+            ("iRows", "국민연금 4.75%"),
+            ("iRows", "고용안정·직업능력개발 0.25%"),
+        ],
+        "steps": [("__set", "monthlyPay", "500"), ("__change", "size", "public"), ("__set", "industrialRate", "1")],
+        "after": [("iAmt", "원"), ("iRows", "고용안정·직업능력개발 0.85%"), ("iRows", "산재보험 1%")],
+    },
+    {
+        "page": "pension.html",
+        "checks": [
+            ("pAmt", "719,550원"),
+            ("pStamp", "100%"),
+            ("pYear", "8,634,600원"),
+            ("pRows", "기본연금액"),
+            ("pRows", "3,193,511원"),
+        ],
+        "steps": [("__set", "pay", "500")],
+        "after": [("pAmt", "880,800원")],
+    },
+    {
+        "page": "pension.html",
+        "checks": [("pAmt", "719,550원")],
+        "steps": [("__change", "timing", "-5")],
+        "after": [("pAmt", "503,680원"), ("pTiming", "70.0%")],
+    },
+    {
+        "page": "housing-point.html",
+        "checks": [
+            ("hAmt", "29점"),
+            ("hStamp", "29 / 84"),
+            ("hHouse", "12점"),
+            ("hDep", "5점"),
+            ("hAcc", "12점"),
+            ("hRows", "청약가점 총점"),
+        ],
+        "steps": [("__change", "houseType", "under30"), ("__change", "dependents", "3"), ("__change", "spouseScore", "3")],
+        "after": [("hAmt", "35점"), ("hHouse", "0점"), ("hDep", "20점"), ("hAcc", "15점")],
     },
 ]
 

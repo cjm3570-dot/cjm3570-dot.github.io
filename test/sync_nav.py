@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""모든 페이지의 상단 내비게이션·푸터 링크를 13종 기준으로 맞춘다."""
+"""모든 페이지의 상단 내비게이션·푸터 링크를 16종 기준으로 맞춘다."""
 import pathlib
 import re
 import sys
@@ -8,24 +8,27 @@ root = pathlib.Path(__file__).resolve().parent.parent
 
 LINKS = [
     ("salary.html", "월급 실수령액", "월급 실수령액"),
+    ("insurance.html", "4대보험", "4대보험료"),
     ("salary-rank.html", "연봉 순위", "연봉 순위"),
     ("weekly-holiday.html", "주휴수당", "주휴수당"),
     ("year-end-tax.html", "연말정산", "연말정산"),
     ("severance.html", "퇴직금", "퇴직금"),
     ("unemployment.html", "실업급여", "실업급여"),
+    ("pension.html", "국민연금", "국민연금 예상수령액"),
     ("loan.html", "대출이자", "대출이자"),
     ("savings.html", "예적금", "예적금"),
     ("rent-convert.html", "전월세", "전월세 전환"),
     ("brokerage.html", "복비", "중개수수료"),
+    ("housing-point.html", "청약가점", "청약가점"),
     ("dividend.html", "배당", "배당소득"),
     ("stock-avg.html", "주식 평단가", "주식 평단가"),
     ("car-tax.html", "취등록세", "자동차 취득세"),
 ]
 
 PAGES = [
-    "index.html", "salary.html", "salary-rank.html", "weekly-holiday.html",
-    "year-end-tax.html", "severance.html", "unemployment.html", "loan.html",
-    "savings.html", "rent-convert.html", "brokerage.html", "dividend.html",
+    "index.html", "salary.html", "insurance.html", "salary-rank.html", "weekly-holiday.html",
+    "year-end-tax.html", "severance.html", "unemployment.html", "pension.html", "loan.html",
+    "savings.html", "rent-convert.html", "brokerage.html", "housing-point.html", "dividend.html",
     "stock-avg.html", "car-tax.html", "privacy.html", "404.html",
 ]
 

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 청약가점 계산기 | 무주택기간·부양가족·청약통장 84점 자동 계산</title>
+<meta name="description" content="무주택기간(32점)·부양가족 수(35점)·청약통장 가입기간(17점)으로 청약가점 총점을 계산합니다. 2026년 11월 개정 주택공급에 관한 규칙 별표 1 기준, 배우자 통장 점수 반영.">
+<link rel="canonical" href="https://cjm3570-dot.github.io/housing-point.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="똑똑한 생활계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 청약가점 계산기">
+<meta property="og:description" content="무주택기간·부양가족 수·청약통장 가입기간으로 청약가점 84점 만점을 계산합니다.">
+<meta property="og:url" content="https://cjm3570-dot.github.io/housing-point.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css?v=20261217a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "똑똑한 생활계산기",
+          "item": "https://cjm3570-dot.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "청약가점 계산기",
+          "item": "https://cjm3570-dot.github.io/housing-point.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "무주택기간은 언제부터 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "청약신청자(그리고 배우자)의 나이가 만 30세가 되는 날부터 계속 무주택인 기간을 셉니다. 30세가 되기 전에 혼인했다면 혼인신고일부터 기산합니다. 주택을 소유한 적이 있으면 그 주택을 처분해 무주택자가 된 날부터 다시 셉니다(2회 이상이면 가장 최근에 무주택자가 된 날). 만 30세 미만 미혼 무주택자는 0점입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부양가족은 누구를 세나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입주자모집공고일 현재 신청자 또는 배우자와 같은 주민등록표에 등재된 세대원입니다. 배우자(분리세대 포함), 미혼 자녀, 3년 이상 계속 같은 등본에 등재된 직계존속(신청자가 세대주인 경우) 등이 해당합니다. 직계존속과 그 배우자 중 한 명이라도 주택이 있으면 둘 다 세지 않습니다. 6명 이상은 모두 35점입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "청약가점 만점은 몇 점인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "무주택기간 32점 + 부양가족 수 35점 + 주택청약종합저축 가입기간 17점으로 만점 84점입니다(주택공급에 관한 규칙 별표 1). 세 항목 점수를 더한 총점이 높은 순으로 1순위 가점제 당첨자를 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자 청약통장 가입기간 점수도 더해지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 배우자가 청약통장에 가입해 있으면 배우자 가입기간의 50%에 해당하는 기간의 점수(최대 3점)를 내 가입기간 점수에 더합니다. 다만 본인과 배우자 점수를 합쳐 17점을 넘을 수 없습니다. 배우자 2년 이상 가입이면 3점을 받습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가점제가 적용되지 않는 경우도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 입주자모집공고일 현재 세대에 주택(분양권 포함)이 있거나, 과거 2년 이내에 가점제로 다른 주택의 당첨자가 된 사람이 있는 세대원은 1순위 가점제 대상에서 빠지고 추첨제 대상으로 갑니다. 특별공급은 가점제가 아닌 별도 기준을 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "청약가점이 높으면 무조건 당첨되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가점은 가점제 적용 아파트의 1순위 경쟁에서만 쓰입니다. 같은 가점이라도 해당 지역·면적·유형의 공급 물량과 신청자 수(경쟁률)에 따라 당첨 여부가 갈리고, 가점제 비율이 낮은 경우 추첨으로도 당첨자가 나옵니다. 모집공고문의 적용 기준일(공고일)과 요건을 꼭 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1003549032202073"
+       crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" opacity=".12"/>
+        <rect x="8.5" y="8" width="15" height="4.5" rx="1.4" fill="currentColor"/>
+        <g fill="currentColor">
+          <rect x="8.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="19.5" y="15.5" width="4" height="3.6" rx="1"/>
+          <rect x="8.5" y="21" width="4" height="3.6" rx="1"/>
+          <rect x="14" y="21" width="4" height="3.6" rx="1"/>
+        </g>
+      </svg>
+      똑똑한 생활계산기
+    </a>
+        <nav class="nav" aria-label="주요 계산기">
+      <a href="salary.html">월급 실수령액</a>
+      <a href="insurance.html">4대보험</a>
+      <a href="salary-rank.html">연봉 순위</a>
+      <a href="weekly-holiday.html">주휴수당</a>
+      <a href="year-end-tax.html">연말정산</a>
+      <a href="severance.html">퇴직금</a>
+      <a href="unemployment.html">실업급여</a>
+      <a href="pension.html">국민연금</a>
+      <a href="loan.html">대출이자</a>
+      <a href="savings.html">예적금</a>
+      <a href="rent-convert.html">전월세</a>
+      <a href="brokerage.html">복비</a>
+      <a href="housing-point.html">청약가점</a>
+      <a href="dividend.html">배당</a>
+      <a href="stock-avg.html">주식 평단가</a>
+      <a href="car-tax.html">취등록세</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">내 집 마련</p>
+    <h1>2026 청약가점 계산기</h1>
+    <p class="lede">무주택기간(32점)·부양가족 수(35점)·주택청약종합저축 가입기간(17점)을 넣으면 84점 만점의 청약가점을 계산합니다. 주택공급에 관한 규칙 별표 1(2026.11.24. 개정 시행) 기준이고, 배우자 통장 점수도 더할 수 있습니다.</p>
+    <ul class="hero-points">
+      <li>84점 만점 자동 계산</li>
+      <li>배우자 통장 점수 반영</li>
+      <li>입력값 서버 전송 없음</li>
+    </ul>
+  </section>
+
+  <section aria-label="계산기">
+    <form class="card" id="calcForm" novalidate>
+      <fieldset>
+        <legend>주택 소유 상태</legend>
+        <label class="field" for="houseType">
+          <span class="field-label">내 상황</span>
+          <select id="houseType">
+            <option value="period" selected>무주택 — 무주택기간을 입력</option>
+            <option value="under30">만 30세 미만 미혼 무주택 (0점)</option>
+            <option value="owner">유주택·분양권 있음 (0점)</option>
+          </select>
+        </label>
+        <div class="field-row field-row--2">
+          <label class="field" for="houseYears">
+            <span class="field-label">무주택기간 (년)</span>
+            <span class="input-wrap"><input type="text" id="houseYears" data-num inputmode="numeric" value="5"><span class="unit">년</span></span>
+          </label>
+          <label class="field" for="houseMonths">
+            <span class="field-label">+ 개월</span>
+            <select id="houseMonths">
+              <option value="0" selected>0개월</option>
+              <option value="1">1개월</option>
+              <option value="2">2개월</option>
+              <option value="3">3개월</option>
+              <option value="4">4개월</option>
+              <option value="5">5개월</option>
+              <option value="6">6개월</option>
+              <option value="7">7개월</option>
+              <option value="8">8개월</option>
+              <option value="9">9개월</option>
+              <option value="10">10개월</option>
+              <option value="11">11개월</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">만 30세가 되는 날(30세 전 혼인은 혼인신고일)부터 계속 무주택인 기간입니다. 집을 판 적이 있으면 처분 후 무주택자가 된 날부터 셉니다.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>부양가족 · 청약통장</legend>
+        <div class="grid grid--2">
+          <label class="field" for="dependents">
+            <span class="field-label">부양가족 수 (본인 제외)</span>
+            <select id="dependents">
+              <option value="0" selected>0명</option>
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+              <option value="6">6명 이상</option>
+            </select>
+          </label>
+          <label class="field" for="spouseScore">
+            <span class="field-label">배우자 청약통장 점수 (최대 3점)</span>
+            <select id="spouseScore">
+              <option value="0" selected>0점 (배우자 없음·통장 미가입)</option>
+              <option value="1">1점 (배우자 가입 1년 미만)</option>
+              <option value="2">2점 (배우자 가입 1년~2년)</option>
+              <option value="3">3점 (배우자 가입 2년 이상)</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row field-row--2">
+          <label class="field" for="accountYears">
+            <span class="field-label">청약통장 가입기간 (년)</span>
+            <span class="input-wrap"><input type="text" id="accountYears" data-num inputmode="numeric" value="10"><span class="unit">년</span></span>
+          </label>
+          <label class="field" for="accountMonths">
+            <span class="field-label">+ 개월</span>
+            <select id="accountMonths">
+              <option value="0" selected>0개월</option>
+              <option value="1">1개월</option>
+              <option value="2">2개월</option>
+              <option value="3">3개월</option>
+              <option value="4">4개월</option>
+              <option value="5">5개월</option>
+              <option value="6">6개월</option>
+              <option value="7">7개월</option>
+              <option value="8">8개월</option>
+              <option value="9">9개월</option>
+              <option value="10">10개월</option>
+              <option value="11">11개월</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">가입기간은 주택청약종합저축 가입일부터 공고일까지입니다. 배우자 점수는 배우자 가입기간의 50%에 해당하는 점수(최대 3점)로, 내 점수와 합쳐 17점을 넘을 수 없습니다.</p>
+      </fieldset>
+    </form>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="receipt-head">
+        <div>
+          <p class="receipt-title">청약가점 총점</p>
+          <p class="receipt-sub" id="hSub">무주택 5년 · 부양가족 0명 · 통장 10년</p>
+        </div>
+        <span class="stamp" id="hStamp">— / 84</span>
+      </div>
+      <p class="amount" id="hAmt">29<span class="unit-sm">점</span></p>
+      <p class="amount-note" id="hNote">무주택기간 12점 + 부양가족 5점 + 청약통장 12점</p>
+      <dl class="mini-stats">
+        <div><dt>무주택기간 (32점)</dt><dd class="v" id="hHouse">—</dd></div>
+        <div><dt>부양가족 (35점)</dt><dd class="v" id="hDep">—</dd></div>
+        <div><dt>청약통장 (17점)</dt><dd class="v accent" id="hAcc">—</dd></div>
+      </dl>
+      <dl class="rows" id="hRows"></dl>
+      <p class="receipt-foot" id="hFoot"></p>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="how-h">
+    <h2 id="how-h" class="section-head">청약가점은 세 항목 84점</h2>
+    <p>청약가점제는 1순위 청약자 사이에 경쟁이 있을 때 <strong>무주택기간(32점)·부양가족 수(35점)·주택청약종합저축 가입기간(17점)</strong> 점수를 더해 높은 순으로 당첨자를 정하는 제도입니다. 근거는 「주택공급에 관한 규칙」 별표 1(가점제 적용기준, 2026.11.24. 개정 시행)입니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>청약가점 항목별 배점</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col" class="num">만점</th><th scope="col">점수 기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">무주택기간</th><td class="num">32점</td><td>1년 미만 2점, 1년마다 2점씩 늘어 15년 이상 32점 (만 30세 미만 미혼·유주택 0점)</td></tr>
+          <tr><th scope="row">부양가족 수</th><td class="num">35점</td><td>0명 5점, 1명마다 5점씩 늘어 6명 이상 35점 (본인 제외)</td></tr>
+          <tr><th scope="row">청약통장 가입기간</th><td class="num">17점</td><td>6개월 미만 1점, 6개월~1년 2점, 그 뒤 1년마다 1점씩 늘어 15년 이상 17점</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>무주택기간 점수표</h3>
+    <div class="table-scroll">
+      <table class="compact">
+        <caption>무주택기간(년)에 따른 점수</caption>
+        <thead><tr><th scope="col">기간</th><th scope="col" class="num">점수</th><th scope="col">기간</th><th scope="col" class="num">점수</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1년 미만</th><td class="num">2</td><th scope="row">8년 이상~9년 미만</th><td class="num">18</td></tr>
+          <tr><th scope="row">1년 이상~2년 미만</th><td class="num">4</td><th scope="row">10년 이상~11년 미만</th><td class="num">22</td></tr>
+          <tr><th scope="row">2년 이상~3년 미만</th><td class="num">6</td><th scope="row">12년 이상~13년 미만</th><td class="num">26</td></tr>
+          <tr><th scope="row">3년 이상~4년 미만</th><td class="num">8</td><th scope="row">14년 이상~15년 미만</th><td class="num">30</td></tr>
+          <tr><th scope="row">4년 이상~5년 미만</th><td class="num">10</td><th scope="row">15년 이상</th><td class="num">32</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">그 밖의 1년 구간(5~8년, 9~10년, 11~12년, 13~14년)은 1년마다 2점씩 늘어납니다(5년 12점, 9년 20점, 11년 24점, 13년 28점).</p>
+
+    <h3>부양가족 수 점수표</h3>
+    <div class="table-scroll">
+      <table class="compact">
+        <caption>부양가족 수(본인 제외)에 따른 점수</caption>
+        <thead><tr><th scope="col">부양가족</th><th scope="col" class="num">0명</th><th scope="col" class="num">1명</th><th scope="col" class="num">2명</th><th scope="col" class="num">3명</th><th scope="col" class="num">4명</th><th scope="col" class="num">5명</th><th scope="col" class="num">6명 이상</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">점수</th><td class="num">5</td><td class="num">10</td><td class="num">15</td><td class="num">20</td><td class="num">25</td><td class="num">30</td><td class="num">35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">부양가족은 공고일 현재 신청자·배우자와 같은 주민등록표에 등재된 세대원입니다. 배우자(분리세대 포함)와 미혼 자녀, 3년 이상 계속 같은 등본에 등재된 직계존속(신청자가 세대주) 등이 해당하고, 직계존속 부부 중 한 명이라도 주택이 있으면 두 명 모두 빠집니다.</p>
+
+    <h3>청약통장 가입기간 점수표</h3>
+    <div class="table-scroll">
+      <table class="compact">
+        <caption>주택청약종합저축 가입기간에 따른 점수</caption>
+        <thead><tr><th scope="col">기간</th><th scope="col" class="num">점수</th><th scope="col">기간</th><th scope="col" class="num">점수</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">6개월 미만</th><td class="num">1</td><th scope="row">8년 이상~9년 미만</th><td class="num">10</td></tr>
+          <tr><th scope="row">6개월 이상~1년 미만</th><td class="num">2</td><th scope="row">10년 이상~11년 미만</th><td class="num">12</td></tr>
+          <tr><th scope="row">1년 이상~2년 미만</th><td class="num">3</td><th scope="row">12년 이상~13년 미만</th><td class="num">14</td></tr>
+          <tr><th scope="row">5년 이상~6년 미만</th><td class="num">7</td><th scope="row">14년 이상~15년 미만</th><td class="num">16</td></tr>
+          <tr><th scope="row">—</th><td class="num">—</td><th scope="row">15년 이상</th><td class="num">17</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">배우자가 청약통장에 가입해 있으면 배우자 가입기간의 50%에 해당하는 기간의 점수(최대 3점: 6개월 미만 1점, 6개월~1년 2점, 1년 이상 3점)를 더합니다. 합계는 17점을 넘을 수 없습니다.</p>
+
+    <div class="callout warn">
+      <p><strong>공고일 기준으로 확인하세요.</strong> 무주택 여부·부양가족·가입기간은 모두 입주자모집공고일 기준으로 판정하며, 청약홈은 공고일·가입기간을 자동으로 반영합니다. 이 계산기는 입력한 기간을 그대로 점수표에 대입한 참고용 결과이므로, 신청 전 모집공고문과 청약홈 '청약가점계산'에서 꼭 확인하세요.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h" class="section-head">자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>무주택기간은 언제부터 세나요?</summary>
+        <div class="a"><p>청약신청자(그리고 배우자)의 나이가 만 30세가 되는 날부터 계속 무주택인 기간을 셉니다. 30세가 되기 전에 혼인했다면 혼인신고일부터 기산합니다. 주택을 소유한 적이 있으면 그 주택을 처분해 무주택자가 된 날부터 다시 셉니다(2회 이상이면 가장 최근에 무주택자가 된 날). 만 30세 미만 미혼 무주택자는 0점입니다.</p></div>
+      </details>
+      <details>
+        <summary>부양가족은 누구를 세나요?</summary>
+        <div class="a"><p>입주자모집공고일 현재 신청자 또는 배우자와 같은 주민등록표에 등재된 세대원입니다. 배우자(분리세대 포함), 미혼 자녀, 3년 이상 계속 같은 등본에 등재된 직계존속(신청자가 세대주인 경우) 등이 해당합니다. 직계존속과 그 배우자 중 한 명이라도 주택이 있으면 둘 다 세지 않습니다. 6명 이상은 모두 35점입니다.</p></div>
+      </details>
+      <details>
+        <summary>청약가점 만점은 몇 점인가요?</summary>
+        <div class="a"><p>무주택기간 32점 + 부양가족 수 35점 + 주택청약종합저축 가입기간 17점으로 <strong>만점 84점</strong>입니다(주택공급에 관한 규칙 별표 1). 세 항목 점수를 더한 총점이 높은 순으로 1순위 가점제 당첨자를 정합니다.</p></div>
+      </details>
+      <details>
+        <summary>배우자 청약통장 가입기간 점수도 더해지나요?</summary>
+        <div class="a"><p>네. 배우자가 청약통장에 가입해 있으면 배우자 가입기간의 50%에 해당하는 기간의 점수(최대 3점)를 내 가입기간 점수에 더합니다. 다만 본인과 배우자 점수를 합쳐 17점을 넘을 수 없습니다. 배우자 2년 이상 가입이면 3점을 받습니다.</p></div>
+      </details>
+      <details>
+        <summary>가점제가 적용되지 않는 경우도 있나요?</summary>
+        <div class="a"><p>네. 입주자모집공고일 현재 세대에 주택(분양권 포함)이 있거나, 과거 2년 이내에 가점제로 다른 주택의 당첨자가 된 사람이 있는 세대원은 1순위 가점제 대상에서 빠지고 추첨제 대상으로 갑니다. 특별공급은 가점제가 아닌 별도 기준을 씁니다.</p></div>
+      </details>
+      <details>
+        <summary>청약가점이 높으면 무조건 당첨되나요?</summary>
+        <div class="a"><p>가점은 가점제 적용 아파트의 1순위 경쟁에서만 쓰입니다. 같은 가점이라도 해당 지역·면적·유형의 공급 물량과 신청자 수(경쟁률)에 따라 당첨 여부가 갈리고, 가점제 비율이 낮은 경우 추첨으로도 당첨자가 나옵니다. 모집공고문의 적용 기준일(공고일)과 요건을 꼭 확인하세요.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h" class="section-head">함께 쓰면 좋은 계산기</h2>
+    <div class="also">
+      <a href="rent-convert.html">전월세 전환 <span>상한 5.25%</span></a>
+      <a href="brokerage.html">중개수수료 <span>매매·전세·월세</span></a>
+      <a href="loan.html">대출이자 <span>주택담보 월 상환액</span></a>
+      <a href="savings.html">예적금 이자 <span>청약·목돈 굴리기</span></a>
+    </div>
+  </section>
+
+  <section class="feedback" aria-labelledby="feedback-h">
+    <div class="feedback-box">
+      <h2 id="feedback-h" class="section-head">💬 오류 제보 · 새 계산기 요청</h2>
+      <p class="feedback-lede">계산 결과가 이상하거나 이런 계산기가 있었으면 싶으면 알려 주세요. 아래 버튼을 누르면 GitHub 이슈 작성 창이 열리고, 제목에 '<strong>청약가점 계산기</strong>' 표시가 자동으로 붙습니다.</p>
+      <div class="feedback-actions">
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=bug&amp;title=[오류제보]+청약가점+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">🐞</span><span>계산 오류 제보</span></a>
+        <a class="fb-btn" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[개선요청]+청약가점+계산기" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">💡</span><span>기능 개선 의견</span></a>
+        <a class="fb-btn fb-btn--accent" href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues/new?labels=enhancement&amp;title=[새계산기]+원하는+계산기+이름" target="_blank" rel="noopener"><span class="fb-ico" aria-hidden="true">➕</span><span>새 계산기 요청</span></a>
+      </div>
+      <p class="hint">올리려면 GitHub 로그인이 필요합니다. 주민등록번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">똑똑한 생활계산기</a>
+        <ul class="footer-links">
+      <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="insurance.html">4대보험료</a></li>
+      <li><a href="salary-rank.html">연봉 순위</a></li>
+      <li><a href="weekly-holiday.html">주휴수당</a></li>
+      <li><a href="year-end-tax.html">연말정산</a></li>
+      <li><a href="severance.html">퇴직금</a></li>
+      <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="pension.html">국민연금 예상수령액</a></li>
+      <li><a href="loan.html">대출이자</a></li>
+      <li><a href="savings.html">예적금</a></li>
+      <li><a href="rent-convert.html">전월세 전환</a></li>
+      <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="housing-point.html">청약가점</a></li>
+      <li><a href="dividend.html">배당소득</a></li>
+      <li><a href="stock-avg.html">주식 평단가</a></li>
+      <li><a href="car-tax.html">자동차 취득세</a></li>
+      <li><a href="index.html#how-h">이용안내</a></li>
+      <li><a href="privacy.html">개인정보처리방침</a></li>
+      <li><a href="https://github.com/cjm3570-dot/cjm3570-dot.github.io/issues" rel="noopener" target="_blank">오류 제보</a></li>
+    </ul>
+    <p class="fine">계산 결과는 2026년 11월 개정 주택공급에 관한 규칙 별표 1을 반영한 참고용이며, 공고일 기준 모집공고문과 청약홈에서 꼭 확인하세요.</p>
+    <p class="fine">© 2026 똑똑한 생활계산기</p>
+  </div>
+</footer>
+
+<script src="assets/ui.js?v=20261217a"></script>
+<script src="assets/housing-point.js?v=20261217a"></script>
+<script>
+(function () {
+  "use strict";
+  var houseTypeEl = document.getElementById("houseType");
+  var houseYearsEl = document.getElementById("houseYears");
+  var houseMonthsEl = document.getElementById("houseMonths");
+  var depEl = document.getElementById("dependents");
+  var spouseEl = document.getElementById("spouseScore");
+  var yearsEl = document.getElementById("accountYears");
+  var monthsEl = document.getElementById("accountMonths");
+
+  UI.bindNumberInputs(document);
+
+  function fmt(n) { return UI.comma(Math.round(n)); }
+  function row(cls, k, v, tone) {
+    return '<div class="' + cls + '"><dt class="k">' + k + '</dt><dd class="v ' + (tone || "") + '">' + v + '</dd></div>';
+  }
+
+  function render() {
+    var houseType = houseTypeEl.value;
+    var hy = UI.num(houseYearsEl.value) || 0;
+    var hm = Number(houseMonthsEl.value) || 0;
+    var dep = Number(depEl.value) || 0;
+    var ay = UI.num(yearsEl.value) || 0;
+    var am = Number(monthsEl.value) || 0;
+    var spouse = Number(spouseEl.value) || 0;
+
+    var r = HousingPointCalc.compute({
+      houseType: houseType, houseYears: hy, houseMonths: hm,
+      dependents: dep, accountYears: ay, accountMonths: am, spouseScore: spouse
+    });
+
+    // 입력에 따라 따라오는 필드는 잠근다
+    var lockHouse = houseType !== "period";
+    houseYearsEl.disabled = lockHouse;
+    houseMonthsEl.disabled = lockHouse;
+
+    var amountEl = document.getElementById("hAmt");
+    var subEl = document.getElementById("hSub");
+    var noteEl = document.getElementById("hNote");
+    var stampEl = document.getElementById("hStamp");
+    var rowsEl = document.getElementById("hRows");
+    var footEl = document.getElementById("hFoot");
+
+    amountEl.innerHTML = fmt(r.total) + '<span class="unit-sm">점</span>';
+    stampEl.textContent = r.total + " / 84";
+    stampEl.className = "stamp" + (r.total >= 60 ? "" : " is-cool");
+
+    var houseText, houseDetail;
+    if (houseType === "under30") { houseText = "만 30세 미만 미혼"; houseDetail = "무주택기간 시작 전 · 0점"; }
+    else if (houseType === "owner") { houseText = "유주택·분양권 있음"; houseDetail = "0점"; }
+    else {
+      var yr = Math.floor(r.houseMonths / 12), mo = r.houseMonths % 12;
+      houseText = yr + "년" + (mo > 0 ? " " + mo + "개월" : "");
+      houseDetail = houseText + " → " + r.houseScore + "점";
+    }
+    var depText = dep >= 6 ? "6명 이상" : dep + "명";
+    var accountText = (r.accountMonths / 12).toFixed(0) + "년 구간";
+    subEl.textContent = "무주택 " + houseText + " · 부양가족 " + depText + " · 청약통장 " + Math.floor(r.accountMonths / 12) + "년" + (r.accountMonths % 12 > 0 ? " " + (r.accountMonths % 12) + "개월" : "");
+    noteEl.textContent = "무주택기간 " + r.houseScore + "점 + 부양가족 " + r.dependentScore + "점 + 청약통장 " + r.accountScore + "점";
+
+    document.getElementById("hHouse").textContent = r.houseScore + "점";
+    document.getElementById("hDep").textContent = r.dependentScore + "점";
+    document.getElementById("hAcc").textContent = r.accountScore + "점";
+
+    var html = "";
+    html += row("group", "① 무주택기간 (32점 만점)", "", "");
+    html += row("row", "내 무주택기간", houseText, "");
+    html += row("row total", "무주택기간 점수", r.houseScore + "점", "plus");
+    html += row("group", "② 부양가족 수 (35점 만점)", "", "");
+    html += row("row", "부양가족 (본인 제외)", depText + " → " + r.dependentScore + "점", "");
+    html += row("row total", "부양가족 점수", r.dependentScore + "점", "plus");
+    html += row("group", "③ 주택청약종합저축 가입기간 (17점 만점)", "", "");
+    html += row("row", "내 가입기간", Math.floor(r.accountMonths / 12) + "년" + (r.accountMonths % 12 > 0 ? " " + (r.accountMonths % 12) + "개월" : "") + " → " + r.accountScoreMine + "점", "");
+    html += row("row", "배우자 통장 (가입기간의 50%, 최대 3점)", "+" + r.spouseScore + "점", "");
+    html += row("row", "합계 (17점 상한)", r.accountScore + "점", "");
+    html += row("row total", "청약통장 점수", r.accountScore + "점", "plus");
+    html += row("row total", "청약가점 총점 (84점 만점)", r.total + "점", "plus");
+    rowsEl.innerHTML = html;
+
+    var foot = "만점 84점의 " + r.percentOfMax.toFixed(1) + "%";
+    if (r.houseNextMonths !== null) {
+      foot += " · 다음 무주택기간 구간까지 " + r.houseNextMonths + "개월(최대 32점)";
+    }
+    if (r.accountScore < 17 && r.accountScoreMine < 17) {
+      foot += " · 다음 청약통장 구간까지 " + (12 - ((r.accountMonths) % 12)) + "개월";
+    }
+    footEl.textContent = foot;
+  }
+
+  houseTypeEl.addEventListener("change", render);
+  houseYearsEl.addEventListener("input", render);
+  houseMonthsEl.addEventListener("change", render);
+  depEl.addEventListener("change", render);
+  spouseEl.addEventListener("change", render);
+  yearsEl.addEventListener("input", render);
+  monthsEl.addEventListener("change", render);
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -13,10 +13,17 @@
     educationRate: 0.15
   };
 
-  function cardDeductionLimit(gross) {
-    if (gross <= 70000000) return { base: 3000000, extra: 1000000 };
-    if (gross <= 120000000) return { base: 2500000, extra: 1000000 };
-    return { base: 2000000, extra: 1000000 };
+  /**
+   * 신용카드 등 소득공제 기본한도·추가한도 (2026년 귀속, 조세특례제한법 제126조의2 제10·11항)
+   * - 총급여 7천만원 이하: 기본 300만원 + 자녀등 1명당 50만원(최대 100만원), 추가(전통시장·대중교통·문화체육) 300만원
+   * - 총급여 7천만원 초과: 기본 250만원 + 자녀등 1명당 25만원(최대 50만원), 추가(전통시장·대중교통) 200만원
+   */
+  function cardDeductionLimit(gross, children) {
+    var c = Math.max(0, Math.floor(Number(children) || 0));
+    if (gross <= 70000000) {
+      return { base: 3000000 + Math.min(2, c) * 500000, extra: 3000000, children: c };
+    }
+    return { base: 2500000 + Math.min(2, c) * 250000, extra: 2000000, children: c };
   }
 
   /**
@@ -30,6 +37,7 @@
     var it = input || {};
     var gross = Math.max(0, Number(it.gross) || 0);
     var dep = Math.max(0, Math.floor(Number(it.dependents) || 0));
+    var children = Math.max(0, Math.floor(Number(it.children) || 0));
     var card = Math.max(0, Number(it.card) || 0);
     var check = Math.max(0, Number(it.check) || 0);
     var market = Math.max(0, Number(it.market) || 0);
@@ -60,13 +68,17 @@
     var cardExcess = Math.max(0, card - cardUsed);
     var checkExcess = Math.max(0, check - checkUsed);
     var marketExcess = Math.max(0, market - marketUsed);
-    var lim = cardDeductionLimit(gross);
-    var cardCheckDeduct = Math.min(cardExcess * 0.15 + checkExcess * 0.3, lim.base);
-    var marketDeduct = Math.min(marketExcess * 0.4, lim.extra);
-    var cardDeduct = cardCheckDeduct + marketDeduct;
+    var lim = cardDeductionLimit(gross, children);
+    var cardBaseSum = cardExcess * 0.15 + checkExcess * 0.3 + marketExcess * 0.4; // 한도 적용 전 공제액
+    var basic = Math.min(cardBaseSum, lim.base);                                   // 기본한도까지
+    var marketDeduct = Math.min(marketExcess * 0.4, lim.extra);                    // 추가한도 후보(전통시장·대중교통)
+    var extra = Math.min(Math.max(0, cardBaseSum - lim.base), marketDeduct);       // 기본한도 초과분 중 추가
+    var cardDeduct = Math.min(basic + extra, Core.INCOME_DEDUCTION_CAP);
 
+    // 소득공제 종합한도(조특법 제132조의2)는 특별소득공제(건강보험료 제외)·신용카드 등에만 걸립니다.
+    // 인적공제·국민연금보험료·건강보험료는 종합한도 대상이 아니므로 합계 전체에 상한을 씌우지 않습니다.
     var deductionRaw = personal + pensionIns + healthIns + cardDeduct;
-    var deductionTotal = Math.min(deductionRaw, Core.INCOME_DEDUCTION_CAP);
+    var deductionTotal = deductionRaw;
     var taxBase = Math.max(0, earnedIncome - deductionTotal);
 
     // ── 3. 산출세액 ────────────────────────────────────
@@ -111,9 +123,12 @@
         pension: pensionIns,
         health: healthIns,
         card: cardDeduct,
-        cardDetail: { cardExcess: cardExcess, checkExcess: checkExcess, marketExcess: marketExcess, limitBase: lim.base },
+        cardDetail: {
+          cardExcess: cardExcess, checkExcess: checkExcess, marketExcess: marketExcess,
+          limitBase: lim.base, limitExtra: lim.extra, children: children
+        },
         total: deductionTotal,
-        capped: deductionRaw > deductionTotal
+        capped: cardDeduct >= Core.INCOME_DEDUCTION_CAP
       },
       taxBase: taxBase,
       marginalRate: Core.marginalRate(taxBase),

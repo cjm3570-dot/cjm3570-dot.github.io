@@ -10,10 +10,10 @@ import quickjs
 root = pathlib.Path(__file__).resolve().parent.parent
 
 CALCS = [
-    "year-end-tax.html", "salary.html", "salary-rank.html", "weekly-holiday.html",
-    "severance.html", "unemployment.html",
+    "year-end-tax.html", "salary.html", "insurance.html", "salary-rank.html", "weekly-holiday.html",
+    "severance.html", "unemployment.html", "pension.html",
     "loan.html", "savings.html", "rent-convert.html", "brokerage.html",
-    "dividend.html", "stock-avg.html", "car-tax.html",
+    "housing-point.html", "dividend.html", "stock-avg.html", "car-tax.html",
 ]
 pages = ["index.html"] + CALCS + ["privacy.html"]
 assets = [
@@ -21,6 +21,7 @@ assets = [
     "severance.js", "unemployment.js", "loan.js", "savings.js",
     "rent-convert.js", "brokerage.js", "dividend.js",
     "salary-rank.js", "weekly-holiday.js", "car-tax.js",
+    "insurance.js", "pension.js", "housing-point.js",
 ]
 problems = []
 
@@ -144,14 +145,16 @@ for c in CALCS:
         continue
     check(f'href="{c}"' in html, f"index.html 카드 → {c}")
 for needle in ["2026 연말정산", "실수령액", "연봉 순위", "주휴수당", "퇴직금", "실업급여", "대출이자", "예적금",
-               "전월세", "중개수수료", "배당소득", "자동차 취득세", "개인정보처리방침", "이용안내"]:
+               "전월세", "중개수수료", "배당소득", "자동차 취득세", "개인정보처리방침", "이용안내",
+               "4대보험료", "국민연금 예상수령액", "청약가점"]:
     check(needle in html, f"index.html 에 '{needle}' 포함")
-check("13종" in html or "13개" in html, "index.html 계산기 개수 표기")
+check("16종" in html or "16개" in html, "index.html 계산기 개수 표기")
 
 print("\n[K] 계산기 페이지별 계산 기준·활용 팁·FAQ 섹션")
 NEW_CALCS = ["severance.html", "unemployment.html", "loan.html", "savings.html",
              "rent-convert.html", "brokerage.html", "dividend.html",
-             "salary-rank.html", "weekly-holiday.html", "car-tax.html"]
+             "salary-rank.html", "weekly-holiday.html", "car-tax.html",
+             "insurance.html", "pension.html", "housing-point.html"]
 for page in CALCS:
     html = (root / page).read_text(encoding="utf-8")
     has_faq = 'class="faq"' in html
@@ -179,6 +182,9 @@ PAGE_NAMES = {
     "salary-rank.html": "나이별 연봉 순위 계산기",
     "weekly-holiday.html": "주휴수당 계산기",
     "car-tax.html": "자동차 취득세 계산기",
+    "insurance.html": "4대보험료 계산기",
+    "pension.html": "국민연금 예상수령액 계산기",
+    "housing-point.html": "청약가점 계산기",
 }
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 for page in ["index.html"] + CALCS:

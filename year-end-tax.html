@@ -16,7 +16,7 @@
 <meta property="og:description" content="카드·연금저축·월세·의료비·교육비를 반영한 예상 환급액을 2026년 기준으로 계산합니다.">
 <meta property="og:url" content="https://cjm3570-dot.github.io/year-end-tax.html">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/style.css?v=20261216b">
+<link rel="stylesheet" href="assets/style.css?v=20261217a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c45'/%3E%3Crect x='8' y='7' width='16' height='5' rx='1.5' fill='%23fffdf8'/%3E%3Cg fill='%23fffdf8'%3E%3Crect x='8' y='15' width='4' height='4' rx='1'/%3E%3Crect x='14' y='15' width='4' height='4' rx='1'/%3E%3Crect x='20' y='15' width='4' height='4' rx='1'/%3E%3Crect x='8' y='21' width='4' height='4' rx='1'/%3E%3Crect x='14' y='21' width='4' height='4' rx='1'/%3E%3Crect x='20' y='21' width='4' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -45,12 +45,17 @@
         {
           "@type": "Question",
           "name": "카드 공제는 왜 총급여의 25%를 넘어야 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "신용카드 등 사용액 소득공제는 총급여의 25%를 초과하는 사용분에만 적용됩니다. 그래서 연봉이 높을수록 공제를 받기 위한 기준선도 높아집니다. 기준선을 넘긴 금액에 대해 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 적용하고, 공제 한도는 총급여에 따라 300만·250만·200만원(전통시장·대중교통 100만원 추가)입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "신용카드 등 사용액 소득공제는 총급여의 25%를 초과하는 사용분에만 적용됩니다. 그래서 연봉이 높을수록 공제를 받기 위한 기준선도 높아집니다. 기준선을 넘긴 금액에 대해 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 적용합니다. 기본 한도는 총급여 7,000만원 이하 300만원, 7,000만원 초과 250만원이고, 2026년 귀속부터 20세 이하 자녀(기본공제 대상)가 있으면 1명당 50만원(7,000만원 초과 시 25만원)씩 최대 100만원(초과 시 50만원)이 늘어납니다. 기본 한도를 넘는 금액은 전통시장·대중교통 사용분에서 연 300만원(7,000만원 초과 시 200만원)까지 추가로 공제합니다." }
         },
         {
           "@type": "Question",
           "name": "연금저축과 IRP는 얼마까지 넣어야 유리한가요?",
           "acceptedAnswer": { "@type": "Answer", "text": "세액공제 한도는 연금저축과 IRP를 합쳐 연 900만원입니다(연금저축만 넣으면 600만원). 총급여 5,500만원 이하이면 15%, 초과하면 12%를 돌려받으므로 한도를 채우면 연 108만~135만원의 세금을 아낄 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 귀속 연말정산에서 달라진 점은 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "첫째, 신용카드 등 사용금액 소득공제 기본 한도가 자녀 수에 따라 늘어납니다. 총급여 7,000만원 이하면 자녀 1명 350만원·2명 이상 400만원, 7,000만원을 넘으면 1명 275만원·2명 이상 300만원입니다. 둘째, 주소지가 다른 무주택 맞벌이 부부(주말부부 등)는 각자 월세액 세액공제를 받을 수 있습니다(부부 합산 연 1,000만원 한도). 셋째, 6세 이하 자녀 보육수당 비과세 한도가 자녀 1명당 월 20만원으로 늘었고, 9세 미만 또는 초등 2학년 이하 자녀의 예능·체육 학원비도 교육비 세액공제 대상에 들어갑니다. 넷째, 자녀세액공제 대상 연령은 2026년 귀속에는 9세 이상입니다." }
         }
       ]
     }
@@ -78,17 +83,20 @@
       </svg>
       똑똑한 생활계산기
     </a>
-    <nav class="nav" aria-label="주요 계산기">
+        <nav class="nav" aria-label="주요 계산기">
       <a href="salary.html">월급 실수령액</a>
+      <a href="insurance.html">4대보험</a>
       <a href="salary-rank.html">연봉 순위</a>
       <a href="weekly-holiday.html">주휴수당</a>
       <a href="year-end-tax.html" aria-current="page">연말정산</a>
       <a href="severance.html">퇴직금</a>
       <a href="unemployment.html">실업급여</a>
+      <a href="pension.html">국민연금</a>
       <a href="loan.html">대출이자</a>
       <a href="savings.html">예적금</a>
       <a href="rent-convert.html">전월세</a>
       <a href="brokerage.html">복비</a>
+      <a href="housing-point.html">청약가점</a>
       <a href="dividend.html">배당</a>
       <a href="stock-avg.html">주식 평단가</a>
       <a href="car-tax.html">취등록세</a>
@@ -125,17 +133,28 @@
         </div>
         <p class="hint" id="grossHint">원천징수영수증의 '총급여'는 비과세(식대 등)를 뺀 금액입니다. 기납부세액은 급여명세서의 소득세+지방소득세를 12개월 더한 값입니다.</p>
 
-        <label class="field" for="dependents">
-          <span class="field-label">부양가족 수 (본인 제외)</span>
-          <select id="dependents">
-            <option value="0" selected>0명</option>
-            <option value="1">1명</option>
-            <option value="2">2명</option>
-            <option value="3">3명</option>
-            <option value="4">4명</option>
-            <option value="5">5명 이상</option>
-          </select>
-        </label>
+        <div class="grid grid--2">
+          <label class="field" for="dependents">
+            <span class="field-label">부양가족 수 (본인 제외)</span>
+            <select id="dependents">
+              <option value="0" selected>0명</option>
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명 이상</option>
+            </select>
+          </label>
+          <label class="field" for="children">
+            <span class="field-label">자녀 수 (20세 이하, 카드 공제 한도용)</span>
+            <select id="children">
+              <option value="0" selected>0명</option>
+              <option value="1">1명</option>
+              <option value="2">2명 이상</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">2026년 귀속부터 20세 이하 자녀(기본공제 대상)가 있으면 신용카드 등 소득공제 기본 한도가 1명당 50만원(총급여 7,000만원 초과 시 25만원)씩 늘어납니다(최대 100만원).</p>
       </fieldset>
 
       <details class="advanced" open>
@@ -229,7 +248,7 @@
       <li><strong>월세 세액공제 신청</strong> — 총급여 8,000만원 이하 무주택 세대주, 연 1,000만원 한도로 15~17%.</li>
       <li><strong>의료비 영수증 모으기</strong> — 총급여 3%를 넘는 금액의 15%. 안경·콘택트렌즈(1인 50만원), 보청기, 임플란트도 포함됩니다.</li>
       <li><strong>체크카드·현금영수증 비중 늘리기</strong> — 공제율이 신용카드 15%보다 두 배인 30%입니다.</li>
-      <li><strong>전통시장·대중교통 사용분 확인</strong> — 공제율 40%, 한도 100만원 추가.</li>
+      <li><strong>전통시장·대중교통 사용분 확인</strong> — 공제율 40%, 기본 한도와 별도로 총급여 7,000만원 이하 300만원·초과 200만원까지 추가 공제.</li>
       <li><strong>기부금·주택자금도 잊지 않기</strong> — 이 계산기에는 포함되어 있지 않으니 홈택스 간소화 자료로 따로 확인하세요.</li>
     </ul>
 
@@ -251,11 +270,15 @@
       </details>
       <details>
         <summary>카드 공제는 왜 총급여의 25%를 넘어야 하나요?</summary>
-        <div class="a"><p>신용카드 등 사용액 소득공제는 총급여의 25%를 초과하는 사용분에만 적용됩니다. 그래서 연봉이 높을수록 공제를 받기 위한 기준선도 높아집니다. 기준선을 넘긴 금액에 대해 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 적용하고, 공제 한도는 총급여에 따라 300만·250만·200만원(전통시장·대중교통 100만원 추가)입니다.</p></div>
+        <div class="a"><p>신용카드 등 사용액 소득공제는 총급여의 25%를 초과하는 사용분에만 적용됩니다. 그래서 연봉이 높을수록 공제를 받기 위한 기준선도 높아집니다. 기준선을 넘긴 금액에 대해 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%를 적용합니다. 기본 한도는 총급여 7,000만원 이하 300만원, 7,000만원 초과 250만원이고, 2026년 귀속부터 20세 이하 자녀(기본공제 대상)가 있으면 1명당 50만원(7,000만원 초과 시 25만원)씩 최대 100만원(초과 시 50만원)이 늘어납니다. 기본 한도를 넘는 금액은 전통시장·대중교통 사용분에서 연 300만원(7,000만원 초과 시 200만원)까지 추가로 공제합니다.</p></div>
       </details>
       <details>
         <summary>연금저축과 IRP는 얼마까지 넣어야 유리한가요?</summary>
         <div class="a"><p>세액공제 한도는 연금저축과 IRP를 합쳐 연 900만원입니다(연금저축만 넣으면 600만원). 총급여 5,500만원 이하이면 15%, 초과하면 12%를 돌려받으므로 한도를 채우면 연 108만~135만원의 세금을 아낄 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>2026년 귀속 연말정산에서 달라진 점은 무엇인가요?</summary>
+        <div class="a"><p>첫째, 신용카드 등 사용금액 소득공제 기본 한도가 자녀 수에 따라 늘어납니다. 총급여 7,000만원 이하면 자녀 1명 350만원·2명 이상 400만원, 7,000만원을 넘으면 1명 275만원·2명 이상 300만원입니다. 둘째, 주소지가 다른 무주택 맞벌이 부부(주말부부 등)는 각자 월세액 세액공제를 받을 수 있습니다(부부 합산 연 1,000만원 한도). 셋째, 6세 이하 자녀 보육수당 비과세 한도가 자녀 1명당 월 20만원으로 늘었고, 9세 미만 또는 초등 2학년 이하 자녀의 예능·체육 학원비도 교육비 세액공제 대상에 들어갑니다. 넷째, 자녀세액공제 대상 연령은 2026년 귀속에는 9세 이상입니다.</p></div>
       </details>
     </div>
   </section>
@@ -285,17 +308,20 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="index.html">똑똑한 생활계산기</a>
-    <ul class="footer-links">
+        <ul class="footer-links">
       <li><a href="salary.html">월급 실수령액</a></li>
+      <li><a href="insurance.html">4대보험료</a></li>
       <li><a href="salary-rank.html">연봉 순위</a></li>
       <li><a href="weekly-holiday.html">주휴수당</a></li>
       <li><a href="year-end-tax.html">연말정산</a></li>
       <li><a href="severance.html">퇴직금</a></li>
       <li><a href="unemployment.html">실업급여</a></li>
+      <li><a href="pension.html">국민연금 예상수령액</a></li>
       <li><a href="loan.html">대출이자</a></li>
       <li><a href="savings.html">예적금</a></li>
       <li><a href="rent-convert.html">전월세 전환</a></li>
       <li><a href="brokerage.html">중개수수료</a></li>
+      <li><a href="housing-point.html">청약가점</a></li>
       <li><a href="dividend.html">배당소득</a></li>
       <li><a href="stock-avg.html">주식 평단가</a></li>
       <li><a href="car-tax.html">자동차 취득세</a></li>
@@ -308,13 +334,13 @@
   </div>
 </footer>
 
-<script src="assets/ui.js?v=20261216b"></script>
-<script src="assets/tax-core.js?v=20261216b"></script>
-<script src="assets/year-end-tax.js?v=20261216b"></script>
+<script src="assets/ui.js?v=20261217a"></script>
+<script src="assets/tax-core.js?v=20261217a"></script>
+<script src="assets/year-end-tax.js?v=20261217a"></script>
 <script>
 (function () {
   "use strict";
-  var ids = ["gross", "paid", "dependents", "card", "check", "market", "pension", "rent", "medical", "education"];
+  var ids = ["gross", "paid", "dependents", "children", "card", "check", "market", "pension", "rent", "medical", "education"];
   var el = {};
   ids.forEach(function (id) { el[id] = document.getElementById(id); });
 
@@ -331,6 +357,7 @@
       gross: gross,
       paidTax: paidRaw > 0 ? paidRaw * 10000 : null,
       dependents: Number(el.dependents.value) || 0,
+      children: Number(el.children.value) || 0,
       card: man("card"),
       check: man("check"),
       market: man("market"),
